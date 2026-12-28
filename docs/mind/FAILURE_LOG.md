@@ -18,4 +18,4 @@
 
 **9. The forgetting test may not involve learning a second skill.** In seed 1, no configuration learned the mirrored world in 60 updates (energy stayed near 0). H8 then measures damage from interfering training, not a trade between two learned skills.
 
-**10. The language test slowed the validation runs.** It ran on the same graphics card. Three runs took about 40 minutes for tests that the fourth finished in 8. Their results do not depend on speed. Wall-clock times from this period are not used.
+**10. Four runs at once overfilled the graphics card.** Together they needed more than its 12 GB and kept swapping, made worse by a language test on the same card. Speed fell until 50 updates took about 11 minutes instead of about 70 seconds. At 19:35 the runs were restarted one at a time. Finished runs were kept; partly trained ones, none of them scored, began again. The first repeated checkpoint gave the same figures as before. Wall-clock times from the earlier period are not used.
