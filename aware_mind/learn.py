@@ -77,7 +77,7 @@ def train(variant, seed, device="cpu", rules=TRAIN, hp=None, log=None, keep=None
     see, feel, memory, own = VARIANTS[variant]
     weights, hp = (see, feel), {**HYPER, **own, **(hp or {})}
     torch.manual_seed(seed)
-    core = core or Core(hp["width"], hp["state"], memory).to(device)
+    core = (core or Core(hp["width"], hp["state"], memory).to(device)).train()  # a core that has been measured is in evaluation mode, which the GPU cannot learn in
     world, rng = Valley(hp["worlds"], rules, seed=10_000 + seed, device=device), torch.Generator(device=device).manual_seed(20_000 + seed)
     opt, hist, t0 = torch.optim.Adam(core.parameters(), lr=hp["lr"], eps=1e-5), [], time.time()
     for u in range(hp["updates"]):

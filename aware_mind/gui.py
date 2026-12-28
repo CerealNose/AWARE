@@ -240,16 +240,20 @@ class Window(W.QMainWindow):
     def _experiments(s):
         g = W.QGridLayout(); g.setSpacing(14); f = s.results / "summary.json"
         if not f.exists(): g.addWidget(pane("Stage 1 results", label("No finished experiment was found. Run the stage 1 experiment to fill this screen.", "", True))); return g
-        D = json.loads(f.read_text(encoding="utf8")); cols = {"core": A, "no prediction": B, "no memory": GUESS}
-        t = table(["", "Claim tested", "Needed", "Found", "Result"], 1); fill(t, [(h["id"], h["claim"], h["needed"], h["found"], h["result"]) for h in D["hypotheses"]], {(i, 4): OK if h["result"] == "pass" else BAD for i, h in enumerate(D["hypotheses"])}); t.horizontalHeader().setSectionResizeMode(3, W.QHeaderView.Stretch); t.horizontalHeader().setSectionResizeMode(2, W.QHeaderView.Stretch); t.verticalHeader().setSectionResizeMode(W.QHeaderView.ResizeToContents)
-        g.addWidget(pane("Stage 1: criteria fixed before the runs", t, note=D["note"]), 0, 0, 1, 2)
-        p = chart("energy per life", "million training steps", True)
-        for k, c in D["curves"].items(): p.plot(c["steps"], c["mean"], pen=pg.mkPen(cols[k], width=2), name=k)
-        for k, st in (("rules", Qt.DashLine), ("random", Qt.DotLine)): p.plot([0, max(D["curves"]["core"]["steps"])], [D["baselines"][k]] * 2, pen=pg.mkPen(DIM, width=1.5, style=st), name={"rules": "hand-written", "random": "random"}[k])
+        D = json.loads(f.read_text(encoding="utf8")); names = ["standard", "W0.1", "W0.03", "NoP"]; look = {"standard": (B, Qt.SolidLine), "W0.1": (A, Qt.SolidLine), "W0.03": (OK, Qt.DashLine), "NoP": (GUESS, Qt.DashDotLine), "no memory": (BAD, Qt.DotLine), "rules": (DIM, Qt.DashLine)}
+        by = {}
+        for h in D["hypotheses"]: by.setdefault((h["id"], h["claim"], h["needed"]), {})[h["config"]] = h
+        t = table(["", "Claim", "Needed", *names], 2); t.horizontalHeader().setSectionResizeMode(1, W.QHeaderView.Stretch)
+        for k in range(4): t.horizontalHeader().setSectionResizeMode(3 + k, W.QHeaderView.Stretch)
+        fill(t, [(*k, *(f"{v[n]['result']}\n{v[n]['found'].replace('; ', chr(10))}" for n in names)) for k, v in by.items()], {(i, 3 + j): OK if v[n]["result"] == "pass" else BAD for i, v in enumerate(by.values()) for j, n in enumerate(names)}); t.verticalHeader().setSectionResizeMode(W.QHeaderView.ResizeToContents)
+        g.addWidget(pane("Stage 1: what each configuration can do", t, note=D["note"] + f" Configuration living in this laboratory: {D['individual']['variant']}, seed {D['individual']['seed']}{'' if D['chosen'] else ' (none was validated)'}."), 0, 0, 1, 2)
+        p = chart("energy per life", "million training steps", True); top = 0
+        for k in (*names, "no memory"): c = D["curves"][k]; top = c["steps"][-1]; p.plot(c["steps"], c["mean"], pen=pg.mkPen(look[k][0], width=2, style=look[k][1]), name=k)
+        p.plot([0, top], [D["baselines"]["rules"]] * 2, pen=pg.mkPen(DIM, width=1.5, style=Qt.DashLine), name="hand-written"); p.getPlotItem().legend.setOffset((-10, -10))
         g.addWidget(pane("Learning, mean over seeds", p), 1, 0)
         p = chart("good berry chosen", "meals since the rule changed", True); p.setYRange(0, 1)
-        for k, y in D["adaptation"].items(): p.plot(list(range(1, len(y) + 1)), y, pen=pg.mkPen(cols.get(k, DIM), width=2), symbol="o", symbolSize=6, symbolBrush=cols.get(k, DIM), symbolPen=None, name={"rules": "hand-written"}.get(k, k))
-        g.addWidget(pane("Adapting to a change, new worlds", p), 1, 1); g.setRowStretch(0, 5); g.setRowStretch(1, 5)
+        for k in (*names, "no memory", "rules"): y = D["adaptation"][k]; p.plot(list(range(1, len(y) + 1)), y, pen=pg.mkPen(look[k][0], width=2, style=look[k][1]), name={"rules": "hand-written"}.get(k, k))
+        p.getPlotItem().legend.setOffset((-10, -10)); g.addWidget(pane("Adapting to a change, new lives", p), 1, 1); g.setRowStretch(0, 7); g.setRowStretch(1, 4)
         return g
 
     def _language(s):

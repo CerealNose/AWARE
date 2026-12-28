@@ -1,0 +1,56 @@
+# Research review and choice of architecture
+
+**Conclusion.** Begin with a small recurrent agent that learns to act and to predict at once, tested against the same agent without prediction and without memory. The evidence favours a plain recurrent learner as the opponent to beat, and warns that prediction can get in the way of acting.
+
+"Not read in full" marks work known only from its abstract, record or reputation. The rest were read as excerpts of their methods and results. Every reference was checked against OpenAlex or its publisher record.
+
+## What the evidence supports
+
+**Memory in a recurrent state can hold a fast learner.** A recurrent network that receives its own rewards and actions can learn, through slow training, to learn quickly within a lifetime without changing its weights ([Duan 2016](https://doi.org/10.48550/arXiv.1611.02779); [Wang 2016](https://doi.org/10.48550/arXiv.1611.05763), not read in full). This is the smallest known mechanism for adapting to a hidden rule, so stage 1 uses it.
+
+**A simple recurrent learner is a strong opponent.** Tuned carefully, it matched or beat more specialised methods in most of the partly observed tasks tested, including a method with a learned model of the world in 7 of 8 cases ([Ni 2021](https://doi.org/10.48550/arXiv.2110.05038)). Any added mechanism has to beat it on equal terms.
+
+**Extra learning goals help or hurt depending on the goal.** In [Jaderberg 2016](https://doi.org/10.48550/arXiv.1611.05397), learning to control and to predict reward sped up learning. Learning to reconstruct the input sped up early learning but made the final scores worse, which the authors put down to effort spent on irrelevant detail. This is the closest published parallel to our W sweep.
+
+**Learned world models work at scale.** Agents that plan or practise inside a learned model solve many tasks with one set of settings ([Hafner 2025](https://doi.org/10.1038/s41586-025-08744-2), not read in full; [Hafner 2020](https://doi.org/10.48550/arXiv.1912.01603), not read in full). They are larger and have more parts than stage 1 can justify. They are the natural candidate for stage 4.
+
+**Self-models can be tested by behaviour.** A robot that kept a model of its own body recovered from damage by updating it ([Bongard 2006](https://doi.org/10.1126/science.1133687), not read in full). That is the form of evidence stage 5 needs: a changed body, and better recovery than an identical agent without the model.
+
+**Forgetting is the default.** Networks trained on a second task lose the first unless something protects it ([Kirkpatrick 2017](https://doi.org/10.1073/pnas.1611835114), not read in full; [Parisi 2019](https://doi.org/10.1016/j.neunet.2019.01.012), not read in full). H8 measures this before any remedy is added.
+
+**Few seeds mislead.** Reinforcement learning results vary widely between seeds ([Henderson 2018](https://doi.org/10.1609/aaai.v32i1.11694), not read in full), and comparisons on a handful of runs need intervals ([Agarwal 2021](https://doi.org/10.48550/arXiv.2108.13264), not read in full).
+
+## Theories of consciousness, used only as sources of mechanisms
+
+A review by 19 authors turned the main theories into computational properties and found no strong candidate for consciousness among existing systems ([Butlin 2023](https://doi.org/10.48550/arXiv.2308.08708)). We take testable mechanisms from them, not claims.
+
+| Theory | Mechanism worth testing | Stage |
+|---|---|---|
+| Global workspace ([Baars 2005](https://doi.org/10.1016/S0079-6123%2805%2950004-9), not read in full) | a limited shared channel between parts | when there are several parts to coordinate |
+| Higher-order theory ([Lau 2011](https://doi.org/10.1016/j.tics.2011.05.009), not read in full); a network that bets on its own answers ([Cleeremans 2007](https://doi.org/10.1016/j.neunet.2007.09.011), not read in full) | a second network that judges the first | 6 |
+| Attention schema ([Webb 2015](https://doi.org/10.3389/fpsyg.2015.00500), not read in full) | a model of the system's own attention | 5 or 6 |
+| Predictive processing and active inference ([Friston 2010](https://doi.org/10.1038/nrn2787), not read in full; [Tschantz 2020](https://doi.org/10.48550/arXiv.2002.12636), not read in full) | learning from prediction error; acting to reduce uncertainty | 1, 4, 7 |
+| Curiosity ([Oudeyer 2007](https://doi.org/10.1109/TEVC.2006.890271), not read in full; [Pathak 2017](https://doi.org/10.1109/CVPRW.2017.70), not read in full) | reward for learning progress, or for surprise | 7 |
+
+## Candidate architectures
+
+The ratings are our judgement for a first agent on one RTX 3060, not measurements.
+
+| Candidate | For | Against | Use |
+|---|---|---|---|
+| **Recurrent agent (GRU) with prediction** ([Cho 2014](https://doi.org/10.3115/v1/D14-1179), not read in full) | small, fast, adapts within a life, prediction can be switched off cleanly | short memory, little structure to inspect | **chosen for stage 1** |
+| LSTM ([Hochreiter 1997](https://doi.org/10.1162/neco.1997.9.8.1735), not read in full) | similar | more parts for no expected gain here | alternative |
+| Transformer, state-space model ([Gu 2023](https://doi.org/10.52202/087200-0020), not read in full) | long contexts | their advantage needs longer histories than 200 steps | reconsider at stage 3 |
+| Dreamer-style world model | plans in imagination, strong results | many interacting parts, hard to ablate first | stage 4 |
+| Joint-embedding prediction ([Assran 2023](https://doi.org/10.1109/CVPR52729.2023.01499), not read in full; for agents, [Guo 2020](https://doi.org/10.48550/arXiv.2004.14646), not read in full) | predicts meaning, not every detail, which may avoid the interference seen here | can collapse; harder to read out | strong stage 4 candidate |
+| External memory network ([Graves 2016](https://doi.org/10.1038/nature20101), not read in full) | explicit reads and writes | hard to train | stage 3 candidate |
+| Spiking network ([Neftci 2019](https://doi.org/10.1109/MSP.2019.2931595), not read in full) | low energy on special hardware | no benefit on this GPU, slower training | not now |
+| Soar, ACT-R, LIDA ([Laird 2012](https://doi.org/10.7551/mitpress/7688.001.0001); [Anderson 2004](https://doi.org/10.1037/0033-295X.111.4.1036); [Franklin 2013](https://doi.org/10.1109/TAMD.2013.2277589); none read in full) | clear roles for memory, goals and decisions | knowledge is mostly programmed, which conflicts with learning by experience | source of module boundaries |
+| MicroPsi, Leabra, hierarchical temporal memory, OpenCog, NARS ([Bach 2009](https://doi.org/10.1093/acprof:oso/9780195370676.001.0001) and [Hawkins 2016](https://doi.org/10.3389/fncir.2016.00023), not read in full) | ideas on needs, biology and sequence memory | we did not find a direct comparison on tasks like ours | not reviewed in depth |
+| Neuro-symbolic ([Garcez 2023](https://doi.org/10.1007/s10462-023-10448-w), not read in full) | readable knowledge | needs concepts to exist first | stage 9 |
+
+A survey of 40 years of cognitive architectures ([Kotseruba 2018](https://doi.org/10.1007/s10462-018-9646-y), not read in full) is the starting point for a deeper comparison before stage 3.
+
+## Coverage
+
+This is the review needed to choose stage 1, not the full review in the master specification. Developmental robotics, artificial life, open-ended learning and meta-learning beyond recurrent agents still need proper reading.

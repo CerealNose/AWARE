@@ -1,5 +1,41 @@
 # AWARE
 
+> **Development branch `artificial-mind`.** Two separate lines of work live here. The published research on self-monitoring in language models (release v0.1.0) is unchanged and starts at [Language model research](#language-model-research). This first part describes **AWARE-Mind**, a new experiment that is still being validated.
+
+## AWARE-Mind
+
+A small agent that learns by experience in a simulated valley. It has no language model inside. A replaceable language interface lets you ask it questions, and the AWARE Cognitive Laboratory shows what it does. It is a study of adaptive behaviour. It is not conscious, and nothing here claims that it is.
+
+![The laboratory, showing the valley and the last decision](docs/screenshots/04-virtual-environment.png)
+
+![Asking it questions](docs/screenshots/02-communication.png)
+
+### Status of each capability
+
+| Capability | Status |
+|---|---|
+| Perceiving, acting, foraging | Implemented, validation running |
+| Predicting the next view and the outcome of a meal | Implemented, validation running |
+| Adapting within a life to a hidden change | Implemented, validation running |
+| Identity, journal, exact restart | Implemented, covered by automated tests |
+| Language interface | Implemented, covered by automated tests; benchmark pending |
+| Lasting memory, self-model, metacognition, curiosity, own goals, internet research, voice, images | Planned, not built |
+
+Criteria were fixed before the runs: [hypotheses](docs/mind/HYPOTHESES.md). See also the [results](docs/mind/RESULTS.md), [research review](docs/mind/RESEARCH.md), [architecture](docs/mind/ARCHITECTURE.md), [language interface](docs/mind/LANGUAGE_INTERFACE.md), [roadmap](docs/mind/ROADMAP.md), [decisions](docs/mind/DECISIONS.md) and [failure log](docs/mind/FAILURE_LOG.md).
+
+### Run it
+
+```
+pip install -e .[lab]
+python -m aware_mind.stage1        # train and test every configuration, resumes if stopped
+python -m aware_mind.gui           # open the laboratory
+python -m aware_mind.check         # test that the language interface changes nothing
+```
+
+Python 3.12. The full experiment takes roughly 7 to 8 hours on an RTX 3060. The laboratory runs on the processor alone. To connect a language model, open the "Language model" screen. Ollama models on the same computer need no key.
+
+## Language model research
+
 [![tests](https://github.com/CerealNose/AWARE/actions/workflows/tests.yml/badge.svg)](https://github.com/CerealNose/AWARE/actions/workflows/tests.yml)
 
 Open research into functional introspection, neural self-monitoring and privileged self-knowledge in language models.

@@ -113,6 +113,12 @@ def test_measuring_the_pulls_changes_nothing():
     assert all(torch.equal(before[k], v) for k, v in c.state_dict().items()) and all(p.grad is None for p in c.parameters())
 
 
+def test_a_measured_core_can_go_on_learning():
+    c = Core(16, 16).eval()
+    learn.train("W0.1", 1, hp=dict(worlds=8, updates=1, epochs=1, parts=1), core=c)
+    assert c.training
+
+
 def test_training_is_reproducible():
     hp = dict(worlds=8, updates=2, epochs=1, parts=2, width=16, state=16)
     a, b = (learn.train("W0.1", 3, hp=hp)[0].state_dict() for _ in range(2))
