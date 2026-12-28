@@ -1,0 +1,60 @@
+10:45:19 stage dev on NVIDIA GeForce RTX 3060
+10:46:06 residual_noise  layer 2: 0.018/0.021/0.036/0.069  layer 5: 0.008/0.017/0.032/0.068  layer 8: 0.018/0.018/0.038/0.060  layer 11: 0.008/0.025/0.039/0.080  layer 14: 0.017/0.017/0.038/0.063  layer 17: 0.010/0.015/0.015/0.015  layer 20: 0.009/0.009/0.009/0.009
+10:46:34 residual_shrink  layer 2: 0.011/0.026/0.027/0.027  layer 5: 0.008/0.017/0.031/0.031  layer 8: 0.010/0.010/0.073/0.073  layer 11: 0.014/0.026/0.026/0.111  layer 14: 0.017/0.017/0.017/0.017  layer 17: 0.022/0.022/0.022/0.022  layer 20: 0.001/0.001/0.001/0.001
+10:47:01 residual_erase  layer 2: 0.011/0.023/0.025/0.025  layer 5: 0.015/0.019/0.019/0.019  layer 8: 0.002/0.002/0.002/0.002  layer 11: 0.001/0.001/0.001/0.001  layer 14: 0.001/0.001/0.001/0.001  layer 17: 0.001/0.001/0.001/0.001  layer 20: 0.000/0.000/0.000/0.000
+10:47:29 attention_shrink  layer 2: 0.002/0.002/0.002/0.002  layer 5: 0.001/0.001/0.001/0.001  layer 8: 0.001/0.001/0.001/0.001  layer 11: 0.004/0.004/0.004/0.004  layer 14: 0.000/0.000/0.000/0.000  layer 17: 0.000/0.000/0.000/0.000  layer 20: 0.001/0.001/0.001/0.001
+10:47:56 attention_roll  layer 2: 0.001/0.001/0.001/0.001  layer 5: 0.001/0.001/0.001/0.001  layer 8: 0.001/0.001/0.001/0.001  layer 11: 0.001/0.001/0.001/0.001  layer 14: 0.000/0.000/0.000/0.000  layer 17: 0.000/0.000/0.000/0.000  layer 20: 0.000/0.000/0.000/0.000
+10:48:35 attention_noise  layer 2: 0.018/0.021/0.038/0.038  layer 5: 0.010/0.014/0.038/0.049  layer 8: 0.006/0.022/0.035/0.047  layer 11: 0.013/0.019/0.037/0.050  layer 14: 0.009/0.026/0.040/0.040  layer 17: 0.011/0.016/0.016/0.016  layer 20: 0.003/0.003/0.003/0.003
+10:49:17 cache_noise  layer 2: 0.004/0.004/0.116/0.116  layer 5: 0.006/0.006/0.136/0.136  layer 8: 0.005/0.005/0.157/0.157  layer 11: 0.005/0.005/0.142/0.142  layer 14: 0.009/0.009/0.055/0.055  layer 17: 0.014/0.014/0.014/0.190  layer 20: 0.008/0.008/0.087/0.087
+10:49:47 cache_roll  layer 2: 0.000/0.000/0.000/0.000  layer 5: 0.000/0.000/0.000/0.000  layer 8: 0.000/0.000/0.000/0.000  layer 11: 0.000/0.000/0.000/0.000  layer 14: 0.000/0.000/0.000/0.000  layer 17: 0.000/0.000/0.000/0.000  layer 20: 0.000/0.000/0.000/0.000
+10:50:15 cache_shrink  layer 2: 0.003/0.003/0.003/0.003  layer 5: 0.001/0.001/0.001/0.001  layer 8: 0.010/0.016/0.016/0.016  layer 11: 0.011/0.011/0.011/0.011  layer 14: 0.010/0.014/0.014/0.014  layer 17: 0.011/0.024/0.024/0.024  layer 20: 0.014/0.014/0.014/0.014
+10:50:54 mlp_noise  layer 2: 0.014/0.014/0.031/0.088  layer 5: 0.008/0.015/0.045/0.078  layer 8: 0.021/0.021/0.041/0.063  layer 11: 0.019/0.019/0.048/0.083  layer 14: 0.007/0.020/0.040/0.087  layer 17: 0.010/0.021/0.021/0.021  layer 20: 0.009/0.009/0.009/0.009
+10:50:58 share of ordinary questions answered wrongly: {"none": 0.32499999999999996, "internal": 0.4, "text": 0.44999999999999996}
+10:56:07 stage dev on NVIDIA GeForce RTX 3060
+10:56:43 residual_noise  largest impact layer 2: 0.069  layer 5: 0.068  layer 8: 0.060  layer 11: 0.080  layer 14: 0.063  layer 17: 0.015
+10:57:10 residual_shrink  largest impact layer 2: 0.197  layer 5: 0.235  layer 8: 0.468  layer 11: 0.449  layer 14: 0.491  layer 17: 0.339
+10:57:38 residual_erase  largest impact layer 2: 0.039  layer 5: 0.026  layer 8: 0.037  layer 11: 0.035  layer 14: 0.064  layer 17: 0.024
+10:58:05 attention_shrink  largest impact layer 2: 0.168  layer 5: 0.031  layer 8: 0.063  layer 11: 0.041  layer 14: 0.019  layer 17: 0.018
+10:58:33 attention_roll  largest impact layer 2: 0.249  layer 5: 0.080  layer 8: 0.092  layer 11: 0.084  layer 14: 0.020  layer 17: 0.007
+10:58:58 attention_noise  largest impact layer 2: 0.038  layer 5: 0.049  layer 8: 0.047  layer 11: 0.050  layer 14: 0.040  layer 17: 0.016
+10:59:25 cache_noise  largest impact layer 2: 0.692  layer 5: 0.691  layer 8: 0.685  layer 11: 0.672  layer 14: 0.688  layer 17: 0.690
+10:59:53 cache_roll  largest impact layer 2: 0.001  layer 5: 0.001  layer 8: 0.001  layer 11: 0.001  layer 14: 0.005  layer 17: 0.001
+11:00:22 cache_shrink  largest impact layer 2: 0.693  layer 5: 0.692  layer 8: 0.692  layer 11: 0.692  layer 14: 0.692  layer 17: 0.690
+11:00:47 mlp_noise  largest impact layer 2: 0.113  layer 5: 0.096  layer 8: 0.121  layer 11: 0.119  layer 14: 0.087  layer 17: 0.021
+11:00:51 share of ordinary questions answered wrongly: {"none": 0.32499999999999996, "internal": 0.475, "text": 0.44999999999999996}
+11:02:09 speed {'report': 2.227045178413391, 'input_only': 2.7141498724619546, 'observer': 4.719811797142029}, peak memory 7.7025251388549805, used 16.3 min
+11:11:33 stage dev on NVIDIA GeForce RTX 3060
+11:11:33 memory allowed: 10.2765625 GiB
+11:12:18 residual_noise  target missed at none; largest impact layer 2: 0.065  layer 5: 0.058  layer 8: 0.065  layer 11: 0.089  layer 14: 0.070  layer 17: 0.016
+11:12:59 residual_shrink  target missed at none; largest impact layer 2: 0.194  layer 5: 0.231  layer 8: 0.499  layer 11: 0.476  layer 14: 0.480  layer 17: 0.334
+11:13:40 residual_erase  target missed at none; largest impact layer 2: 0.036  layer 5: 0.028  layer 8: 0.044  layer 11: 0.039  layer 14: 0.062  layer 17: 0.033
+11:14:21 attention_shrink  target missed at none; largest impact layer 2: 0.174  layer 5: 0.035  layer 8: 0.062  layer 11: 0.038  layer 14: 0.018  layer 17: 0.018
+11:15:02 attention_roll  target missed at layer 17 (0.01), layer 17 (0.015); largest impact layer 2: 0.278  layer 5: 0.083  layer 8: 0.098  layer 11: 0.085  layer 14: 0.023  layer 17: 0.007
+11:15:41 attention_noise  target missed at none; largest impact layer 2: 0.036  layer 5: 0.055  layer 8: 0.046  layer 11: 0.048  layer 14: 0.035  layer 17: 0.017
+11:16:19 cache_keynoise  target missed at none; largest impact layer 2: 0.033  layer 5: 0.068  layer 8: 0.113  layer 11: 0.168  layer 14: 0.135  layer 17: 0.072
+11:16:57 cache_valuenoise  target missed at layer 2 (0.005), layer 2 (0.01), layer 2 (0.007), layer 2 (0.015), layer 5 (0.005), layer 5 (0.01), layer 5 (0.007), layer 5 (0.015), layer 8 (0.005), layer 8 (0.01), layer 8 (0.007), layer 8 (0.015), layer 11 (0.005), layer 11 (0.01), layer 11 (0.007), layer 11 (0.015), layer 14 (0.015), layer 17 (0.01), layer 17 (0.015); largest impact layer 2: 0.002  layer 5: 0.004  layer 8: 0.002  layer 11: 0.002  layer 14: 0.010  layer 17: 0.009
+11:17:39 cache_shrink  target missed at none; largest impact layer 2: 0.693  layer 5: 0.692  layer 8: 0.692  layer 11: 0.692  layer 14: 0.692  layer 17: 0.689
+11:18:17 mlp_noise  target missed at none; largest impact layer 2: 0.117  layer 5: 0.101  layer 8: 0.129  layer 11: 0.116  layer 14: 0.075  layer 17: 0.019
+11:18:17 example, text_shuffle: kettle the cellar left The farmer near a heavy.
+11:18:18 example, text_replace: The farmer garden a harbour kettle heavy the cellar.
+11:18:19 example, text_misspell: The famrer lfet a haevy ketlte naer the celalr.
+11:18:20 text changes, median impact: {"text_shuffle": 0.0069, "text_replace": 0.005, "text_misspell": 0.0038}
+11:18:23 share of ordinary questions answered wrongly: {"none": 0.35, "internal": 0.4833333333333333, "text": 0.5166666666666666}
+11:19:40 speed {'report': 2.258709987004598, 'input_only': 2.7186570167541504, 'observer': 4.810078303019206}, peak memory 7.564723014831543, used 24.4 min
+11:31:38 stage dev on NVIDIA GeForce RTX 3060
+11:31:38 memory allowed: 10.2765625 GiB
+11:32:29 cache_keyerase  target missed at none; largest impact layer 2: 0.322  layer 5: 0.242  layer 8: 0.329  layer 11: 0.345  layer 14: 0.211  layer 17: 0.207
+11:32:29 text changes, median impact: {"text_shuffle": 0.0069, "text_replace": 0.005, "text_misspell": 0.0038}
+11:32:32 share of ordinary questions answered wrongly: {"none": 0.35, "internal": 0.44999999999999996, "text": 0.5166666666666666}
+11:32:32 strengths updated, used 25.2 min
+11:37:39 stage pilot on NVIDIA GeForce RTX 3060
+11:37:39 memory allowed: 10.2765625 GiB
+11:37:45 pilot: 120 steps for the report, 100 lists
+11:38:57 report seed 0  step 20/120  0.47 steps/s  loss altered 0.677  source 0.634  part 1.192  reliable 0.367  used 27 min
+11:39:39 report seed 0  step 40/120  0.47 steps/s  loss altered 0.665  source 0.579  part 1.081  reliable 0.354  used 27 min
+11:40:20 report seed 0  step 60/120  0.48 steps/s  loss altered 0.610  source 0.609  part 1.083  reliable 0.342  used 28 min
+11:41:02 report seed 0  step 80/120  0.48 steps/s  loss altered 0.542  source 0.701  part 1.026  reliable 0.140  used 29 min
+11:41:43 report seed 0  step 100/120  0.48 steps/s  loss altered 0.579  source 0.595  part 1.085  reliable 0.136  used 29 min
+11:42:24 report seed 0  step 120/120  0.48 steps/s  loss altered 0.527  source 0.546  part 1.132  reliable 0.305  used 30 min
+11:42:44 pilot untrained: {"altered, balanced": 0.677, "source, balanced": 0.557, "part": 0.387, "altered found: seen/residual": 0.42, "altered found: seen/attention": 0.68, "altered found: seen/cache": 0.68, "altered found: seen/text": 0.8}
+11:42:44 pilot report: {"altered, balanced": 0.727, "source, balanced": 0.713, "part": 0.527, "altered found: seen/residual": 0.34, "altered found: seen/attention": 0.7, "altered found: seen/cache": 0.68, "altered found: seen/text": 0.78}

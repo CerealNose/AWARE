@@ -1,4 +1,42 @@
 {
+ "others_before": {
+  "dwm.exe": [
+   3012,
+   0
+  ],
+  "chrome.exe": [
+   327,
+   0
+  ],
+  "ChatGPT.exe": [
+   151,
+   0
+  ],
+  "claude.exe": [
+   134,
+   0
+  ],
+  "explorer.exe": [
+   81,
+   0
+  ],
+  "WindowsTerminal.exe": [
+   66,
+   0
+  ],
+  "csrss.exe": [
+   39,
+   38
+  ],
+  "svchost.exe": [
+   28,
+   0
+  ],
+  "steamwebhelper.exe": [
+   23,
+   0
+  ]
+ },
  "variants": {
   "reference: 16-bit, pieces of 24": {
    "steps": 6,

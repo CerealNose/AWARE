@@ -1,60 +1,67 @@
-10:45:19 stage dev on NVIDIA GeForce RTX 3060
-10:46:06 residual_noise  layer 2: 0.018/0.021/0.036/0.069  layer 5: 0.008/0.017/0.032/0.068  layer 8: 0.018/0.018/0.038/0.060  layer 11: 0.008/0.025/0.039/0.080  layer 14: 0.017/0.017/0.038/0.063  layer 17: 0.010/0.015/0.015/0.015  layer 20: 0.009/0.009/0.009/0.009
-10:46:34 residual_shrink  layer 2: 0.011/0.026/0.027/0.027  layer 5: 0.008/0.017/0.031/0.031  layer 8: 0.010/0.010/0.073/0.073  layer 11: 0.014/0.026/0.026/0.111  layer 14: 0.017/0.017/0.017/0.017  layer 17: 0.022/0.022/0.022/0.022  layer 20: 0.001/0.001/0.001/0.001
-10:47:01 residual_erase  layer 2: 0.011/0.023/0.025/0.025  layer 5: 0.015/0.019/0.019/0.019  layer 8: 0.002/0.002/0.002/0.002  layer 11: 0.001/0.001/0.001/0.001  layer 14: 0.001/0.001/0.001/0.001  layer 17: 0.001/0.001/0.001/0.001  layer 20: 0.000/0.000/0.000/0.000
-10:47:29 attention_shrink  layer 2: 0.002/0.002/0.002/0.002  layer 5: 0.001/0.001/0.001/0.001  layer 8: 0.001/0.001/0.001/0.001  layer 11: 0.004/0.004/0.004/0.004  layer 14: 0.000/0.000/0.000/0.000  layer 17: 0.000/0.000/0.000/0.000  layer 20: 0.001/0.001/0.001/0.001
-10:47:56 attention_roll  layer 2: 0.001/0.001/0.001/0.001  layer 5: 0.001/0.001/0.001/0.001  layer 8: 0.001/0.001/0.001/0.001  layer 11: 0.001/0.001/0.001/0.001  layer 14: 0.000/0.000/0.000/0.000  layer 17: 0.000/0.000/0.000/0.000  layer 20: 0.000/0.000/0.000/0.000
-10:48:35 attention_noise  layer 2: 0.018/0.021/0.038/0.038  layer 5: 0.010/0.014/0.038/0.049  layer 8: 0.006/0.022/0.035/0.047  layer 11: 0.013/0.019/0.037/0.050  layer 14: 0.009/0.026/0.040/0.040  layer 17: 0.011/0.016/0.016/0.016  layer 20: 0.003/0.003/0.003/0.003
-10:49:17 cache_noise  layer 2: 0.004/0.004/0.116/0.116  layer 5: 0.006/0.006/0.136/0.136  layer 8: 0.005/0.005/0.157/0.157  layer 11: 0.005/0.005/0.142/0.142  layer 14: 0.009/0.009/0.055/0.055  layer 17: 0.014/0.014/0.014/0.190  layer 20: 0.008/0.008/0.087/0.087
-10:49:47 cache_roll  layer 2: 0.000/0.000/0.000/0.000  layer 5: 0.000/0.000/0.000/0.000  layer 8: 0.000/0.000/0.000/0.000  layer 11: 0.000/0.000/0.000/0.000  layer 14: 0.000/0.000/0.000/0.000  layer 17: 0.000/0.000/0.000/0.000  layer 20: 0.000/0.000/0.000/0.000
-10:50:15 cache_shrink  layer 2: 0.003/0.003/0.003/0.003  layer 5: 0.001/0.001/0.001/0.001  layer 8: 0.010/0.016/0.016/0.016  layer 11: 0.011/0.011/0.011/0.011  layer 14: 0.010/0.014/0.014/0.014  layer 17: 0.011/0.024/0.024/0.024  layer 20: 0.014/0.014/0.014/0.014
-10:50:54 mlp_noise  layer 2: 0.014/0.014/0.031/0.088  layer 5: 0.008/0.015/0.045/0.078  layer 8: 0.021/0.021/0.041/0.063  layer 11: 0.019/0.019/0.048/0.083  layer 14: 0.007/0.020/0.040/0.087  layer 17: 0.010/0.021/0.021/0.021  layer 20: 0.009/0.009/0.009/0.009
-10:50:58 share of ordinary questions answered wrongly: {"none": 0.32499999999999996, "internal": 0.4, "text": 0.44999999999999996}
-10:56:07 stage dev on NVIDIA GeForce RTX 3060
-10:56:43 residual_noise  largest impact layer 2: 0.069  layer 5: 0.068  layer 8: 0.060  layer 11: 0.080  layer 14: 0.063  layer 17: 0.015
-10:57:10 residual_shrink  largest impact layer 2: 0.197  layer 5: 0.235  layer 8: 0.468  layer 11: 0.449  layer 14: 0.491  layer 17: 0.339
-10:57:38 residual_erase  largest impact layer 2: 0.039  layer 5: 0.026  layer 8: 0.037  layer 11: 0.035  layer 14: 0.064  layer 17: 0.024
-10:58:05 attention_shrink  largest impact layer 2: 0.168  layer 5: 0.031  layer 8: 0.063  layer 11: 0.041  layer 14: 0.019  layer 17: 0.018
-10:58:33 attention_roll  largest impact layer 2: 0.249  layer 5: 0.080  layer 8: 0.092  layer 11: 0.084  layer 14: 0.020  layer 17: 0.007
-10:58:58 attention_noise  largest impact layer 2: 0.038  layer 5: 0.049  layer 8: 0.047  layer 11: 0.050  layer 14: 0.040  layer 17: 0.016
-10:59:25 cache_noise  largest impact layer 2: 0.692  layer 5: 0.691  layer 8: 0.685  layer 11: 0.672  layer 14: 0.688  layer 17: 0.690
-10:59:53 cache_roll  largest impact layer 2: 0.001  layer 5: 0.001  layer 8: 0.001  layer 11: 0.001  layer 14: 0.005  layer 17: 0.001
-11:00:22 cache_shrink  largest impact layer 2: 0.693  layer 5: 0.692  layer 8: 0.692  layer 11: 0.692  layer 14: 0.692  layer 17: 0.690
-11:00:47 mlp_noise  largest impact layer 2: 0.113  layer 5: 0.096  layer 8: 0.121  layer 11: 0.119  layer 14: 0.087  layer 17: 0.021
-11:00:51 share of ordinary questions answered wrongly: {"none": 0.32499999999999996, "internal": 0.475, "text": 0.44999999999999996}
-11:02:09 speed {'report': 2.227045178413391, 'input_only': 2.7141498724619546, 'observer': 4.719811797142029}, peak memory 7.7025251388549805, used 16.3 min
-11:11:33 stage dev on NVIDIA GeForce RTX 3060
-11:11:33 memory allowed: 10.2765625 GiB
-11:12:18 residual_noise  target missed at none; largest impact layer 2: 0.065  layer 5: 0.058  layer 8: 0.065  layer 11: 0.089  layer 14: 0.070  layer 17: 0.016
-11:12:59 residual_shrink  target missed at none; largest impact layer 2: 0.194  layer 5: 0.231  layer 8: 0.499  layer 11: 0.476  layer 14: 0.480  layer 17: 0.334
-11:13:40 residual_erase  target missed at none; largest impact layer 2: 0.036  layer 5: 0.028  layer 8: 0.044  layer 11: 0.039  layer 14: 0.062  layer 17: 0.033
-11:14:21 attention_shrink  target missed at none; largest impact layer 2: 0.174  layer 5: 0.035  layer 8: 0.062  layer 11: 0.038  layer 14: 0.018  layer 17: 0.018
-11:15:02 attention_roll  target missed at layer 17 (0.01), layer 17 (0.015); largest impact layer 2: 0.278  layer 5: 0.083  layer 8: 0.098  layer 11: 0.085  layer 14: 0.023  layer 17: 0.007
-11:15:41 attention_noise  target missed at none; largest impact layer 2: 0.036  layer 5: 0.055  layer 8: 0.046  layer 11: 0.048  layer 14: 0.035  layer 17: 0.017
-11:16:19 cache_keynoise  target missed at none; largest impact layer 2: 0.033  layer 5: 0.068  layer 8: 0.113  layer 11: 0.168  layer 14: 0.135  layer 17: 0.072
-11:16:57 cache_valuenoise  target missed at layer 2 (0.005), layer 2 (0.01), layer 2 (0.007), layer 2 (0.015), layer 5 (0.005), layer 5 (0.01), layer 5 (0.007), layer 5 (0.015), layer 8 (0.005), layer 8 (0.01), layer 8 (0.007), layer 8 (0.015), layer 11 (0.005), layer 11 (0.01), layer 11 (0.007), layer 11 (0.015), layer 14 (0.015), layer 17 (0.01), layer 17 (0.015); largest impact layer 2: 0.002  layer 5: 0.004  layer 8: 0.002  layer 11: 0.002  layer 14: 0.010  layer 17: 0.009
-11:17:39 cache_shrink  target missed at none; largest impact layer 2: 0.693  layer 5: 0.692  layer 8: 0.692  layer 11: 0.692  layer 14: 0.692  layer 17: 0.689
-11:18:17 mlp_noise  target missed at none; largest impact layer 2: 0.117  layer 5: 0.101  layer 8: 0.129  layer 11: 0.116  layer 14: 0.075  layer 17: 0.019
-11:18:17 example, text_shuffle: kettle the cellar left The farmer near a heavy.
-11:18:18 example, text_replace: The farmer garden a harbour kettle heavy the cellar.
-11:18:19 example, text_misspell: The famrer lfet a haevy ketlte naer the celalr.
-11:18:20 text changes, median impact: {"text_shuffle": 0.0069, "text_replace": 0.005, "text_misspell": 0.0038}
-11:18:23 share of ordinary questions answered wrongly: {"none": 0.35, "internal": 0.4833333333333333, "text": 0.5166666666666666}
-11:19:40 speed {'report': 2.258709987004598, 'input_only': 2.7186570167541504, 'observer': 4.810078303019206}, peak memory 7.564723014831543, used 24.4 min
-11:31:38 stage dev on NVIDIA GeForce RTX 3060
-11:31:38 memory allowed: 10.2765625 GiB
-11:32:29 cache_keyerase  target missed at none; largest impact layer 2: 0.322  layer 5: 0.242  layer 8: 0.329  layer 11: 0.345  layer 14: 0.211  layer 17: 0.207
-11:32:29 text changes, median impact: {"text_shuffle": 0.0069, "text_replace": 0.005, "text_misspell": 0.0038}
-11:32:32 share of ordinary questions answered wrongly: {"none": 0.35, "internal": 0.44999999999999996, "text": 0.5166666666666666}
-11:32:32 strengths updated, used 25.2 min
-11:37:39 stage pilot on NVIDIA GeForce RTX 3060
-11:37:39 memory allowed: 10.2765625 GiB
-11:37:45 pilot: 120 steps for the report, 100 lists
-11:38:57 report seed 0  step 20/120  0.47 steps/s  loss altered 0.677  source 0.634  part 1.192  reliable 0.367  used 27 min
-11:39:39 report seed 0  step 40/120  0.47 steps/s  loss altered 0.665  source 0.579  part 1.081  reliable 0.354  used 27 min
-11:40:20 report seed 0  step 60/120  0.48 steps/s  loss altered 0.610  source 0.609  part 1.083  reliable 0.342  used 28 min
-11:41:02 report seed 0  step 80/120  0.48 steps/s  loss altered 0.542  source 0.701  part 1.026  reliable 0.140  used 29 min
-11:41:43 report seed 0  step 100/120  0.48 steps/s  loss altered 0.579  source 0.595  part 1.085  reliable 0.136  used 29 min
-11:42:24 report seed 0  step 120/120  0.48 steps/s  loss altered 0.527  source 0.546  part 1.132  reliable 0.305  used 30 min
-11:42:44 pilot untrained: {"altered, balanced": 0.677, "source, balanced": 0.557, "part": 0.387, "altered found: seen/residual": 0.42, "altered found: seen/attention": 0.68, "altered found: seen/cache": 0.68, "altered found: seen/text": 0.8}
-11:42:44 pilot report: {"altered, balanced": 0.727, "source, balanced": 0.713, "part": 0.527, "altered found: seen/residual": 0.34, "altered found: seen/attention": 0.7, "altered found: seen/cache": 0.68, "altered found: seen/text": 0.78}
+13:41:46 frozen files verified
+13:41:46 stage all on NVIDIA GeForce RTX 3060
+13:41:46 memory allowed: 10.2765625 GiB
+13:43:24 untrained model, validation done, used 32 min
+13:50:29 untrained model, test done, used 39 min
+13:51:10 report seed 0  step 20/280  0.49 steps/s  loss altered 0.750  source 0.631  part 1.019  reliable 0.136  used 40 min  GPU peak 6.7 GiB, free on card 3.8 of 12.0 GiB
+13:51:52 report seed 0  step 40/280  0.48 steps/s  loss altered 0.669  source 0.597  part 1.134  reliable 0.245  used 40 min  GPU peak 6.7 GiB, free on card 3.8 of 12.0 GiB
+13:52:34 report seed 0  step 60/280  0.48 steps/s  loss altered 0.604  source 0.721  part 1.116  reliable 0.324  used 41 min  GPU peak 6.7 GiB, free on card 3.8 of 12.0 GiB
+13:53:17 report seed 0  step 80/280  0.48 steps/s  loss altered 0.518  source 0.614  part 1.116  reliable 0.157  used 42 min  GPU peak 6.7 GiB, free on card 3.8 of 12.0 GiB
+13:53:58 report seed 0  step 100/280  0.48 steps/s  loss altered 0.674  source 0.472  part 0.912  reliable 0.228  used 42 min  GPU peak 6.7 GiB, free on card 3.8 of 12.0 GiB
+13:54:39 report seed 0  step 120/280  0.48 steps/s  loss altered 0.534  source 0.437  part 1.148  reliable 0.100  used 43 min  GPU peak 6.7 GiB, free on card 3.8 of 12.0 GiB
+13:55:21 report seed 0  step 140/280  0.48 steps/s  loss altered 0.451  source 0.264  part 0.724  reliable 0.082  used 44 min  GPU peak 6.7 GiB, free on card 3.8 of 12.0 GiB
+13:56:03 report seed 0  step 160/280  0.48 steps/s  loss altered 0.593  source 0.137  part 0.724  reliable 0.150  used 45 min  GPU peak 6.7 GiB, free on card 3.8 of 12.0 GiB
+13:56:43 report seed 0  step 180/280  0.48 steps/s  loss altered 0.471  source 0.339  part 0.629  reliable 0.238  used 45 min  GPU peak 6.7 GiB, free on card 3.8 of 12.0 GiB
+13:57:25 report seed 0  step 200/280  0.48 steps/s  loss altered 0.421  source 0.217  part 0.657  reliable 0.191  used 46 min  GPU peak 6.7 GiB, free on card 3.8 of 12.0 GiB
+13:58:06 report seed 0  step 220/280  0.48 steps/s  loss altered 0.456  source 0.061  part 0.748  reliable 0.224  used 47 min  GPU peak 6.7 GiB, free on card 3.8 of 12.0 GiB
+13:58:47 report seed 0  step 240/280  0.48 steps/s  loss altered 0.476  source 0.106  part 0.476  reliable 0.030  used 47 min  GPU peak 6.7 GiB, free on card 3.8 of 12.0 GiB
+13:59:29 report seed 0  step 260/280  0.48 steps/s  loss altered 0.445  source 0.119  part 0.573  reliable 0.082  used 48 min  GPU peak 6.7 GiB, free on card 3.8 of 12.0 GiB
+14:00:10 report seed 0  step 280/280  0.48 steps/s  loss altered 0.355  source 0.027  part 0.357  reliable 0.204  used 49 min  GPU peak 6.7 GiB, free on card 3.8 of 12.0 GiB
+14:05:11 report seed 0 done, GPU peak 6.7 GiB, free on card 3.8 of 12.0 GiB, used 54 min
+14:06:42 observer seed 0  step 20/280  0.22 steps/s  loss altered 0.703  source 0.561  part 1.037  reliable 0.141  used 55 min  GPU peak 8.9 GiB, free on card 0.4 of 12.0 GiB
+14:08:14 observer seed 0  step 40/280  0.22 steps/s  loss altered 0.642  source 0.625  part 1.165  reliable 0.260  used 57 min  GPU peak 8.9 GiB, free on card 0.4 of 12.0 GiB
+14:09:46 observer seed 0  step 60/280  0.22 steps/s  loss altered 0.633  source 0.727  part 1.139  reliable 0.303  used 58 min  GPU peak 8.9 GiB, free on card 0.4 of 12.0 GiB
+14:11:17 observer seed 0  step 80/280  0.22 steps/s  loss altered 0.637  source 0.715  part 1.315  reliable 0.164  used 60 min  GPU peak 8.9 GiB, free on card 0.4 of 12.0 GiB
+14:12:48 observer seed 0  step 100/280  0.22 steps/s  loss altered 0.584  source 0.602  part 1.079  reliable 0.220  used 61 min  GPU peak 9.0 GiB, free on card 0.4 of 12.0 GiB
+14:14:18 observer seed 0  step 120/280  0.22 steps/s  loss altered 0.636  source 0.596  part 1.124  reliable 0.089  used 63 min  GPU peak 9.0 GiB, free on card 0.4 of 12.0 GiB
+14:15:50 observer seed 0  step 140/280  0.22 steps/s  loss altered 0.445  source 0.489  part 1.083  reliable 0.097  used 64 min  GPU peak 9.0 GiB, free on card 0.4 of 12.0 GiB
+14:17:21 observer seed 0  step 160/280  0.22 steps/s  loss altered 0.661  source 0.443  part 1.045  reliable 0.149  used 66 min  GPU peak 9.0 GiB, free on card 0.4 of 12.0 GiB
+14:18:52 observer seed 0  step 180/280  0.22 steps/s  loss altered 0.661  source 0.589  part 1.093  reliable 0.235  used 67 min  GPU peak 9.0 GiB, free on card 0.4 of 12.0 GiB
+14:20:23 observer seed 0  step 200/280  0.22 steps/s  loss altered 0.533  source 0.336  part 1.087  reliable 0.248  used 69 min  GPU peak 9.0 GiB, free on card 0.4 of 12.0 GiB
+14:21:54 observer seed 0  step 220/280  0.22 steps/s  loss altered 0.706  source 0.152  part 1.061  reliable 0.227  used 70 min  GPU peak 9.0 GiB, free on card 0.4 of 12.0 GiB
+14:23:25 observer seed 0  step 240/280  0.22 steps/s  loss altered 0.560  source 0.079  part 1.057  reliable 0.051  used 72 min  GPU peak 9.0 GiB, free on card 0.4 of 12.0 GiB
+14:24:56 observer seed 0  step 260/280  0.22 steps/s  loss altered 0.577  source 0.219  part 1.175  reliable 0.088  used 73 min  GPU peak 9.0 GiB, free on card 0.3 of 12.0 GiB
+14:26:27 observer seed 0  step 280/280  0.22 steps/s  loss altered 0.472  source 0.153  part 1.155  reliable 0.235  used 75 min  GPU peak 9.0 GiB, free on card 0.4 of 12.0 GiB
+14:34:27 observer seed 0 done, GPU peak 9.0 GiB, free on card 0.4 of 12.0 GiB, used 83 min
+14:35:17 input_only seed 0  step 20/280  0.40 steps/s  loss altered 0.740  source 0.604  part 1.041  reliable 0.103  used 84 min  GPU peak 9.0 GiB, free on card 0.4 of 12.0 GiB
+14:36:08 input_only seed 0  step 40/280  0.40 steps/s  loss altered 0.685  source 0.594  part 1.180  reliable 0.255  used 85 min  GPU peak 9.0 GiB, free on card 0.3 of 12.0 GiB
+14:36:59 input_only seed 0  step 60/280  0.40 steps/s  loss altered 0.645  source 0.667  part 1.089  reliable 0.299  used 85 min  GPU peak 9.0 GiB, free on card 0.4 of 12.0 GiB
+14:37:48 input_only seed 0  step 80/280  0.40 steps/s  loss altered 0.577  source 0.653  part 1.282  reliable 0.185  used 86 min  GPU peak 9.0 GiB, free on card 0.4 of 12.0 GiB
+14:38:38 input_only seed 0  step 100/280  0.40 steps/s  loss altered 0.632  source 0.466  part 1.052  reliable 0.232  used 87 min  GPU peak 9.0 GiB, free on card 0.4 of 12.0 GiB
+14:39:27 input_only seed 0  step 120/280  0.40 steps/s  loss altered 0.626  source 0.202  part 1.115  reliable 0.104  used 88 min  GPU peak 9.0 GiB, free on card 0.4 of 12.0 GiB
+14:40:17 input_only seed 0  step 140/280  0.40 steps/s  loss altered 0.509  source 0.269  part 1.105  reliable 0.066  used 89 min  GPU peak 9.0 GiB, free on card 0.4 of 12.0 GiB
+14:41:07 input_only seed 0  step 160/280  0.40 steps/s  loss altered 0.701  source 0.009  part 1.044  reliable 0.158  used 90 min  GPU peak 9.0 GiB, free on card 0.4 of 12.0 GiB
+14:41:59 input_only seed 0  step 180/280  0.40 steps/s  loss altered 0.656  source 0.185  part 1.105  reliable 0.245  used 91 min  GPU peak 9.0 GiB, free on card 0.4 of 12.0 GiB
+14:42:50 input_only seed 0  step 200/280  0.40 steps/s  loss altered 0.548  source 0.178  part 1.104  reliable 0.244  used 91 min  GPU peak 9.0 GiB, free on card 0.4 of 12.0 GiB
+14:43:41 input_only seed 0  step 220/280  0.40 steps/s  loss altered 0.692  source 0.034  part 1.108  reliable 0.213  used 92 min  GPU peak 9.0 GiB, free on card 0.4 of 12.0 GiB
+14:44:31 input_only seed 0  step 240/280  0.40 steps/s  loss altered 0.662  source 0.003  part 1.097  reliable 0.048  used 93 min  GPU peak 9.0 GiB, free on card 0.4 of 12.0 GiB
+14:45:22 input_only seed 0  step 260/280  0.40 steps/s  loss altered 0.644  source 0.134  part 1.062  reliable 0.096  used 94 min  GPU peak 9.0 GiB, free on card 0.3 of 12.0 GiB
+14:46:12 input_only seed 0  step 280/280  0.40 steps/s  loss altered 0.508  source 0.003  part 1.112  reliable 0.236  used 95 min  GPU peak 9.0 GiB, free on card 0.4 of 12.0 GiB
+14:50:13 input_only seed 0 done, GPU peak 9.0 GiB, free on card 0.3 of 12.0 GiB, used 99 min
+14:52:46 classifier examples 100/280, used 101 min
+14:55:18 classifier examples 200/280, used 104 min
+14:57:30 classifiers seed 0 done, GPU peak 9.0 GiB, free on card 7.3 of 12.0 GiB, used 106 min
+14:58:12 report seed 1  step 20/280  0.48 steps/s  loss altered 0.755  source 0.625  part 1.008  reliable 0.139  used 107 min  GPU peak 9.0 GiB, free on card 3.8 of 12.0 GiB
+14:58:53 report seed 1  step 40/280  0.48 steps/s  loss altered 0.676  source 0.609  part 1.140  reliable 0.246  used 107 min  GPU peak 9.0 GiB, free on card 3.8 of 12.0 GiB
+14:59:35 report seed 1  step 60/280  0.48 steps/s  loss altered 0.605  source 0.712  part 1.077  reliable 0.327  used 108 min  GPU peak 9.0 GiB, free on card 3.8 of 12.0 GiB
+15:00:16 report seed 1  step 80/280  0.48 steps/s  loss altered 0.531  source 0.615  part 1.173  reliable 0.157  used 109 min  GPU peak 9.0 GiB, free on card 3.8 of 12.0 GiB
+15:00:58 report seed 1  step 100/280  0.48 steps/s  loss altered 0.662  source 0.494  part 0.886  reliable 0.226  used 109 min  GPU peak 9.0 GiB, free on card 3.8 of 12.0 GiB
+15:01:38 report seed 1  step 120/280  0.48 steps/s  loss altered 0.517  source 0.504  part 1.073  reliable 0.096  used 110 min  GPU peak 9.0 GiB, free on card 3.8 of 12.0 GiB
+15:02:21 report seed 1  step 140/280  0.48 steps/s  loss altered 0.434  source 0.242  part 0.723  reliable 0.071  used 111 min  GPU peak 9.0 GiB, free on card 3.8 of 12.0 GiB
+15:03:03 report seed 1  step 160/280  0.48 steps/s  loss altered 0.629  source 0.132  part 0.694  reliable 0.154  used 112 min  GPU peak 9.0 GiB, free on card 3.8 of 12.0 GiB
+15:03:44 report seed 1  step 180/280  0.48 steps/s  loss altered 0.483  source 0.440  part 0.634  reliable 0.246  used 112 min  GPU peak 9.0 GiB, free on card 3.8 of 12.0 GiB
+15:04:25 report seed 1  step 200/280  0.48 steps/s  loss altered 0.416  source 0.142  part 0.690  reliable 0.204  used 113 min  GPU peak 9.0 GiB, free on card 3.8 of 12.0 GiB
+15:05:07 report seed 1  step 220/280  0.48 steps/s  loss altered 0.403  source 0.172  part 0.771  reliable 0.223  used 114 min  GPU peak 9.0 GiB, free on card 3.8 of 12.0 GiB
+15:05:48 report seed 1  step 240/280  0.48 steps/s  loss altered 0.457  source 0.097  part 0.479  reliable 0.037  used 114 min  GPU peak 9.0 GiB, free on card 3.8 of 12.0 GiB
+15:06:30 report seed 1  step 260/280  0.48 steps/s  loss altered 0.448  source 0.099  part 0.568  reliable 0.082  used 115 min  GPU peak 9.0 GiB, free on card 3.8 of 12.0 GiB
+15:07:10 report seed 1  step 280/280  0.48 steps/s  loss altered 0.330  source 0.061  part 0.363  reliable 0.218  used 116 min  GPU peak 9.0 GiB, free on card 3.8 of 12.0 GiB

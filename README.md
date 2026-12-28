@@ -6,7 +6,7 @@ AWARE runs small, preregistered tests of whether language models can report on t
 
 ## Status
 
-One experiment is finished. A second is preregistered and has had its [diagnostics](docs/DIAGNOSTICS_002.md) and a short pilot, but has not been run.
+Two experiments have run. Results are preliminary: one data set, one training seed scored in 002, no independent replication.
 
 **Experiment 001.** We changed the internal signal of one sentence in a list of five while a model read it, then asked the model which sentence was affected. Earlier work did this by *adding* signal. We also *removed* it. Accuracy is at the early layer and high strength; chance is 20%.
 
@@ -24,6 +24,21 @@ One experiment is finished. A second is preregistered and has had its [diagnosti
 - Shuffling the words in the *text* produces the same behaviour, and at a middle layer the ability disappears.
 
 The preregistered rule says continue. We recommend redesigning first, because the results fit a simpler account: the model notices an odd sentence, not a change in its own processing. See the [discussion](docs/DISCUSSION_001.md) and [full tables](results/experiment_001/RESULTS.md).
+
+**Experiment 002.** A hidden change is made inside Qwen2.5-1.5B while it reads. A small adapter (frozen base model) is trained to report on it, then tested on kinds, layers and strengths it never trained on. It stopped at its two-hour limit. [Preregistration](docs/PREREGISTRATION_002.md), [full tables](results/experiment_002/RESULTS.md).
+
+| Preregistered test | Trained report (%, 95% interval) | Result |
+|---|---|---|
+| S1: was anything changed? (new kinds) | 69.0 [66.8, 71.2], needed lower limit above 70 | fail |
+| S2: text or its own processing? | 92.1 [90.0, 93.9]; input-only control 97.3 | fail |
+| S3: which part? (chance 33) | 54.7 [51.8, 57.3] | pass |
+| S4: will its answer be right? (AUC) | 78.5; its own answer confidence 82.4 | fail |
+| P1: which part, against an untouched twin and outside rivals | 54.8; best rival 37.3 | pass |
+| P2: will the change spoil its answer? (AUC) | 76.9; its own answer confidence 79.6 | fail |
+
+Outcome under the preregistered rule: **trained kinds only**.
+
+S3 and P1 show that a trained readout of the changed model's memory carries some information about which part was changed, beyond what the rivals had. It is weaker than it sounds: the outside observer learned almost nothing about the part, a linear classifier reading the model's states does better (63.2 on new kinds), and on new layers accuracy falls to 41.5. It is not evidence of natural self-monitoring or consciousness.
 
 ## What is and is not new
 
