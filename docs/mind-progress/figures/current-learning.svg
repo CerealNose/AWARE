@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="915" viewBox="0 0 1120 915" font-family="Arial, sans-serif"><rect width="1120" height="915" fill="#091828" rx="18"/>
 <text x="32" y="45" font-size="28" fill="#f3f8ff" text-anchor="start" font-weight="700">Learning during training</text>
-<text x="1088" y="43" font-size="20" fill="#6bf4c8" text-anchor="end" font-weight="400">180 checkpoints</text>
+<text x="1088" y="43" font-size="20" fill="#6bf4c8" text-anchor="end" font-weight="400">181 checkpoints</text>
 <text x="32" y="80" font-size="19" fill="#b7cbe0" text-anchor="start" font-weight="400">Good choices (%) by update   /   Thin lines show individual seeds. The bold line shows their mean.</text>
 <rect x="32" y="107" width="514" height="187" rx="10" fill="#10263b"/>
 <text x="50" y="136" font-size="20" fill="#f3f8ff" text-anchor="start" font-weight="700">Standard</text>
@@ -75,6 +75,7 @@
 <polyline points="98.0,405.00 180.0,380.00 262.0,371.00 344.0,370.00 426.0,369.00 508.0,368.00" fill="none" stroke="#a5bfff" stroke-width="1.5" stroke-linejoin="round"/>
 <polyline points="98.0,405.00 180.0,392.00 262.0,375.00 344.0,372.00 426.0,369.00 508.0,368.00" fill="none" stroke="#a5bfff" stroke-width="1.5" stroke-linejoin="round"/>
 <polyline points="98.0,405.00 180.0,396.00 262.0,370.00 344.0,366.00 426.0,364.00 508.0,364.00" fill="none" stroke="#a5bfff" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="98.0,405.00" fill="none" stroke="#a5bfff" stroke-width="1.5" stroke-linejoin="round"/>
 <polyline points="98.0,405.00 180.0,388.50 262.0,372.25 344.0,369.75 426.0,367.75 508.0,367.00" fill="none" stroke="#6bf4c8" stroke-width="3.5" stroke-linejoin="round"/>
 <circle cx="98.0" cy="405.00" r="4" fill="#6bf4c8"/>
 <circle cx="180.0" cy="388.50" r="4" fill="#6bf4c8"/>
