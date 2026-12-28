@@ -1,0 +1,21 @@
+configuration,seed,reported_energy,good_after_change_pct,outcome_foreseen_pct,source
+No memory,1,23.0,57,55,log
+No memory,2,23.4,57,56,log
+No memory,3,25.0,58,55,log
+NoP,1,42.5,94,74,snapshot
+NoP,2,42.6,94,73,log
+NoP,3,42.7,94,73,log
+NoP large batch,2,39.8,90,71,log
+NoP large batch,3,39.0,89,71,log
+Outcome only,1,35.6,82,80,log
+Outcome only,2,33.9,80,76,log
+Outcome only,3,33.9,80,77,log
+Standard,2,27.8,64,71,log
+Standard,3,35.7,83,77,log
+Standard large batch,1,19.5,51,53,log
+Standard large batch,2,20.3,52,56,log
+Standard large batch,3,18.9,51,54,log
+W0.03,2,40.9,90,73,log
+W0.03,3,40.2,89,74,log
+W0.1,2,40.7,91,76,log
+W0.1,3,37.9,85,75,log

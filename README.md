@@ -1,22 +1,20 @@
-# AWARE
+![AWARE — In a five-sentence task, a language model located a signal removal **68.5%** of the time. An outside observer reading its output scored **71.2%**. What information, if any, was available only to the model?
 
-[![tests](https://github.com/CerealNose/AWARE/actions/workflows/tests.yml/badge.svg)](https://github.com/CerealNose/AWARE/actions/workflows/tests.yml)
+AWARE tests that question with controlled interventions in language models. A separate project, AWARE-Mind, studies how an agent learns when its environment changes. Neither track establishes consciousness or subjective experience.
 
-Open research into functional introspection, neural self-monitoring and privileged self-knowledge in language models.
-
-**Can a language model tell what is happening inside it, or does it only look that way?**
-
-AWARE runs small, preregistered tests of whether language models can report on their own computation. It studies function. It cannot show consciousness or experience, and makes no claim about either.
+**Help test the findings.** [Report a replication or propose a stronger control](https://github.com/CerealNose/AWARE/issues/new). Include the experiment, commit, seed and observed result. Failed replications are especially useful.
 
 ## AWARE-Mind: experimental cognitive agent
 
 A separate research track investigates learning, memory, adaptation and, ultimately, functional self-modelling in a small cognitive agent. An external language interface is planned for communication; it is not the cognitive core. The original LLM experiments below retain their original conclusions.
 
-**Latest research update — 28 December 2026 (interim):** [Stage 1 progress report, learning curves, comparisons and data](docs/mind-progress/2026-12-28.md). NoP reported 94% adaptation after a change on three displayed seeds; the full validation programme is still running. These owner-supplied observations have not independently established self-awareness.
+**[Stage 1 update](docs/mind-progress/stage1-supplement.md) · 20 reported evaluations across eight configurations.** On seeds 1–3, NoP made 94% good choices after a change on each seed. The no-memory variant scored 57%, 57% and 58%. The comparison alone cannot isolate the effect of memory. [Original interim report](docs/mind-progress/2026-12-28.md).
 
-![Stage 1 adaptation comparison across seeds 2 and 3](docs/mind-progress/figures/adaptation-seeds-2-3.svg)
+![Seed 2 training checkpoints from updates 50 to 300](docs/assets/learning.gif)
 
-## Status
+At update 300, NoP made 91% good choices and the no-memory variant made 57%. This animation uses [recorded training percentages](docs/mind-progress/data/training-seed-2.csv) from one seed. The 94% above comes from a separate adaptation evaluation. The public code covers the language-model experiments. The agent implementation is not included.
+
+## Language-model experiments
 
 Two experiments have run. Results are preliminary: one data set and no independent replication. The preregistered result of 002 rests on one training seed; a second was scored after the time limit.
 
@@ -38,6 +36,8 @@ Two experiments have run. Results are preliminary: one data set and no independe
 The preregistered rule says continue. We recommend redesigning first, because the results fit a simpler account: the model notices an odd sentence, not a change in its own processing. See the [discussion](docs/DISCUSSION_001.md) and [full tables](results/experiment_001/RESULTS.md).
 
 **Experiment 002.** A hidden change is made inside Qwen2.5-1.5B while it reads. A small adapter (frozen base model) is trained to report on it, then tested on kinds, layers and strengths it never trained on. It stopped at its two-hour limit. [Report](docs/REPORT_002.md), [preregistration](docs/PREREGISTRATION_002.md), [full tables](results/experiment_002/RESULTS.md).
+
+![Experiment 002 architecture with frozen model, adapter, untouched twin and controls](docs/assets/architecture.svg)
 
 | Preregistered test | Trained report (%, 95% interval) | Result |
 |---|---|---|
@@ -76,7 +76,9 @@ Asking a model to locate a disturbed sentence, random-vector controls, probe com
 ## Quick start
 
 ```
-pip install -e .[dev]
+git clone https://github.com/CerealNose/AWARE.git
+cd AWARE
+python -m pip install -e ".[dev]"
 pytest -q
 ```
 
