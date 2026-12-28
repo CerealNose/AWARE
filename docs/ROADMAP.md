@@ -6,7 +6,7 @@ Progress reflects public evidence. Future tests are proposals until their protoc
 
 - [x] [Experiment 001](DISCUSSION_001.md) tested localisation after adding and removing signal.
 - [x] [Experiment 002](REPORT_002.md) compared a trained adapter with an untouched twin and outside baselines. Two of six criteria passed.
-- [x] [Stage 1 interim observations](mind-progress/stage1-supplement.md) cover 21 agent evaluations. The complete validation programme remains open.
+- [x] [Stage 1 interim observations](mind-progress/current.md) track main and longer runs separately.
 
 ## Next evidence needed
 
