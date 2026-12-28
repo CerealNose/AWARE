@@ -1,0 +1,11 @@
+{
+  "models": {
+    "qwen2.5-0.5b": {"name": "Qwen/Qwen2.5-0.5B-Instruct", "revision": "7ae557604adf67be50417f59c2c2f167def9a775", "layers": [2, 12], "probe_layer": 18},
+    "qwen2.5-1.5b": {"name": "Qwen/Qwen2.5-1.5B-Instruct", "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306", "layers": [2, 14], "probe_layer": 21}
+  },
+  "lists": {"dev": 40, "train": 160, "test": 200},
+  "batch": 20,
+  "impact": {"low": 0.005, "high": 0.02},
+  "grid": {"add": [0.5, 1, 2, 3, 4, 6, 8], "remove": [0.2, 0.4, 0.6, 0.8, 0.9, 1.0]},
+  "seed": 1
+}
