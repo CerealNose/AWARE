@@ -12,9 +12,9 @@
 <p>We alter a language model’s internal signals and compare its answers with what an outside observer can infer. A separate agent study tracks learning after environmental changes.</p></div></header>
 <section id="data"><small>01 / AWARE-MIND · INTERIM</small><h2>How well do agents adapt?</h2>
 <p>NoP made 94% good choices after a change on all three reported seeds. The no-memory variant scored 57%, 57% and 58%. Other differences between configurations could contribute to this gap.</p>
-<article><div class="row"><label>Measure<select id="metric"><option>Good choices after change (%)</option><option>Outcome foreseen (%)</option><option>Energy</option><option>Training choices (%)</option><option>Development score</option></select></label><label id="seedLabel">Seed<select id="seed"><option>3</option><option>2</option><option>1</option></select></label><label id="stepLabel" style="display:none">Update<select id="step"><option>300</option><option>250</option><option>200</option><option>150</option><option>100</option><option>50</option></select></label></div>
+<article><div class="row"><label>Measure<select id="metric"><option>Good choices after change (%)</option><option>Outcome foreseen (%)</option><option>Energy</option><option>Training choices (%)</option><option>Development score</option></select></label><label id="seedLabel">Seed<select id="seed"><option>3</option><option>2</option><option>1</option><option>4</option></select></label><label id="stepLabel" style="display:none">Update<select id="step"><option>300</option><option>250</option><option>200</option><option>150</option><option>100</option><option>50</option></select></label></div>
 <div id="plot" aria-live="polite">Loading observations…</div><p id="note"></p><a id="download" download href="mind-progress/data/stage1-combined.csv">Download source CSV ↓</a></article>
-<p>20 evaluations and 99 training checkpoints from project logs and the earlier snapshot. Observations are rounded and validation continues. These tests cannot establish consciousness.</p>
+<p>21 evaluations and 106 training checkpoints from project logs and the earlier snapshot. Observations are rounded and validation continues. These tests cannot establish consciousness.</p>
 <a href="https://github.com/CerealNose/AWARE/blob/main/docs/mind-progress/stage1-supplement.md">Read the log supplement ↗</a> · <a href="https://github.com/CerealNose/AWARE/blob/main/docs/mind-progress/2026-12-28.md">Original report</a></section>
 <section id="experiments"><small>02 / LANGUAGE MODELS</small><h2>What can an observer infer?</h2>
 <p><a href="https://github.com/CerealNose/AWARE/blob/main/docs/DISCUSSION_001.md">Experiment 001</a> · After signal removal, Qwen2.5-1.5B located the affected sentence 68.5% of the time. An observer reading its output reached 71.2%. Detecting an unusual sentence could explain the result.</p>
@@ -46,7 +46,7 @@ Promise.all(files.map(async f=>{
  row.append(name,bar,v)
  $('plot').append(row)
  }
- $('note').textContent='Scale 0–'+max+(pct?'%. ':'. ')+(dev?'Exploratory single-seed sweep. Scores are separate from evaluation energy.':t?'Training only. Large-batch logs stop at update 150.':'Only available results are shown. Missing runs are omitted.')+' Mint marks the highest displayed value.'
+ $('note').textContent='Scale 0–'+max+(pct?'%. ':'. ')+(dev?'Exploratory single-seed sweep. Scores are separate from evaluation energy.':t?'Training only. Large-batch logs stop at update 150.':'Only available results are shown. Missing runs are omitted.')+(!dev&&$('seed').value==='4'?' Seed 4 is partial. Only Standard has finished. W0.1 has one training checkpoint at update 50.':'')+' Mint marks the highest displayed value.'
  $('download').href=files[ix]
  }
  document.querySelectorAll('select').forEach(el=>el.onchange=draw)

@@ -16,7 +16,7 @@ AWARE tests that question with controlled interventions in language models. A se
 
 A separate research track investigates learning, memory, adaptation and, ultimately, functional self-modelling in a small cognitive agent. An external language interface is planned for communication; it is not the cognitive core. The original LLM experiments below retain their original conclusions.
 
-**[Stage 1 update](docs/mind-progress/stage1-supplement.md) · 20 reported evaluations across eight configurations.** On seeds 1–3, NoP made 94% good choices after a change on each seed. The no-memory variant scored 57%, 57% and 58%. The comparison alone cannot isolate the effect of memory. [Original interim report](docs/mind-progress/2026-12-28.md).
+**[Stage 1 update](docs/mind-progress/stage1-supplement.md) · 21 reported evaluations across eight configurations.** Standard reached 71% after a change on seed 4. On seeds 1–3, NoP made 94% good choices after a change on each seed. The no-memory variant scored 57%, 57% and 58%. The comparison alone cannot isolate the effect of memory. [Original interim report](docs/mind-progress/2026-12-28.md).
 
 ![Seed 2 training checkpoints from updates 50 to 300](docs/assets/learning.gif)
 
