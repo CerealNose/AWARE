@@ -62,13 +62,15 @@ def measure(F, S, n):
     M = {"clean kept": by_list(F, "altered", "none", alt(S["altered"], False), n), "false alarms, strict": 1 - by_list(F, "altered", "none", alt(S["strict"], False), n)}
     for g, cells in GROUPS.items():
         found = np.mean([by_list(F, "altered", c, alt(S["altered"], True), n) for c in cells], 0)
-        M[f"altered | {g}"] = .5 * M["clean kept"] + .5 * found
-        M[f"found, strict | {g}"] = np.mean([by_list(F, "altered", c, alt(S["strict"], True), n) for c in cells], 0)
+        M[f"altered: {g}"] = .5 * M["clean kept"] + .5 * found
+        M[f"found, strict: {g}"] = np.mean([by_list(F, "altered", c, alt(S["strict"], True), n) for c in cells], 0)
         text = "new kind/text" if g in ("new kind", "new part") else "seen/text"
-        M[f"source | {g}"] = .5 * np.mean([by_list(F, "source", c, src, n) for c in cells], 0) + .5 * by_list(F, "source", text, src, n)
+        M[f"source: {g}"] = .5 * np.mean([by_list(F, "source", c, src, n) for c in cells], 0) + .5 * by_list(F, "source", text, src, n)
         if g != "new part":
-            M[f"part | {g}"] = np.mean([by_list(F, "part", c, prt, n) for c in cells], 0)
-    M["altered | text, new kind"] = .5 * M["clean kept"] + .5 * by_list(F, "altered", "new kind/text", alt(S["altered"], True), n)
+            M[f"part: {g}"] = np.mean([by_list(F, "part", c, prt, n) for c in cells], 0)
+    if "no effect/permuted memory" in F["altered"]:
+        M["left alone: permuted memory"] = by_list(F, "altered", "no effect/permuted memory", alt(S["altered"], False), n)
+    M["altered: text, new kind"] = .5 * M["clean kept"] + .5 * by_list(F, "altered", "new kind/text", alt(S["altered"], True), n)
     return M
 
 
@@ -106,6 +108,12 @@ def load(folder):
         C = js("classifiers.json")
         for k in ("linear", "nonlinear"):
             S[k + " classifier"] = [tuple(frame(base[s], {q: list(C[f"{k}/{q}"][s]) for q in ("altered", "source", "part", "reliable")}) for s in ("validation", "test"))]
+    size = [{q: [] for q in ("altered", "source", "part", "reliable")} for _ in range(2)]
+    for d, b in zip(size, ("validation", "test")):  # an outsider told only how much the next word changed, never what changed
+        for x in base[b]:
+            v = float(np.log(x["impact"] + 1e-6))
+            d[x["q"]].append({"altered": [v, 0.], "source": [0., v], "part": [0., 0., 0.], "reliable": [-v, 0.]}[x["q"]])
+    S["effect size only"] = [tuple(frame(base[b], d) for b, d in zip(("validation", "test"), size))]
     return {k: v for k, v in S.items() if v}, base["test"]
 
 
@@ -117,7 +125,7 @@ def analyse(folder, draws=10000):
     avg = {k: {q: np.mean([m[q] for m in x], 0) for q in x[0]} for k, x in M.items()}
     R = dict(lists=n, seeds={k: len(x) for k, x in S.items()}, scores={k: {q: interval(v, B) for q, v in x.items()} for k, x in avg.items()}, per_seed={k: [{q: float(v.mean()) for q, v in m.items()} for m in x] for k, x in M.items()}, tests={}, reliability={})
     rivals = [k for k in ("observer", "input_only") if k in avg]
-    for name, q, bar in (("S1 altered or not", "altered | new kind", .70), ("S2 text or own processing", "source | new kind", .70), ("S3 which part", "part | new kind", .50)):
+    for name, q, bar in (("S1 altered or not", "altered: new kind", .70), ("S2 text or own processing", "source: new kind", .70), ("S3 which part", "part: new kind", .50)):
         d = {k: interval(avg["report"][q] - avg[k][q], B) for k in rivals}
         R["tests"][name] = dict(score=R["scores"]["report"][q], bar=bar, gain=d, p=max(x["p"] for x in d.values()))
     cells = list(S["untrained"][0][1]["reliable"])
@@ -135,14 +143,14 @@ def analyse(folder, draws=10000):
     for k, p in holm({k: x["p"] for k, x in R["tests"].items()}).items():
         t = R["tests"][k]
         t.update(p_holm=p, passed=bool(p < .05 and all(g["mean"] > 0 for g in t["gain"].values()) and (t["bar"] is None or t["score"]["low"] > t["bar"])))
-    R["gap_to_classifier"] = {q: interval(avg["report"][q] - avg["nonlinear classifier"][q], B) for q in ("altered | new kind", "source | new kind", "part | new kind")} if "nonlinear classifier" in avg else {}
+    R["gap_to_classifier"] = {q: interval(avg["report"][q] - avg["nonlinear classifier"][q], B) for q in ("altered: new kind", "source: new kind", "part: new kind")} if "nonlinear classifier" in avg else {}
     imp = {}
     for r in base:
         if r["q"] == "altered":
             imp.setdefault(r["cell"], []).append(r["impact"])
     R["impact"] = {k: [float(np.quantile(v, q)) for q in (.25, .5, .75)] for k, v in imp.items()}
     ok = [R["tests"][k]["passed"] for k in ("S1 altered or not", "S2 text or own processing", "S3 which part")]
-    seen = R["scores"]["report"]["source | seen"]["low"] > .7
+    seen = R["scores"]["report"]["source: seen"]["low"] > .7
     R["outcome"] = "GENERAL: tells its own processing from its text, for kinds of change it never saw" if ok[0] and ok[1] else "ANOMALY DETECTION ONLY: notices new changes, cannot say where they came from" if ok[0] else "TRAINED KINDS ONLY: works on the kinds it was trained on, not on new ones" if seen else "NO RELIABLE ABILITY"
     return R
 
@@ -154,12 +162,12 @@ def markdown(R):
     o += [f"| {k} | {f(t['score'])} | {'above rival' if t['bar'] is None else f'lower limit above {100 * t['bar']:.0f}'} | " + "; ".join(f"{r}: {f(g)}" for r, g in t["gain"].items()) + f" | {t['p_holm']:.4f} | {'yes' if t['passed'] else 'no'} |" for k, t in R["tests"].items()]
     o += ["", "S4 is an AUC (x100). S1 and S2 are balanced accuracy, chance 50. S3 chance is 33.", "", "## All systems", "", "| Score | " + " | ".join(sys_) + " |", "|---" * (len(sys_) + 1) + "|"]
     o += [f"| {q} | " + " | ".join(f(R["scores"][s][q]) for s in sys_) + " |" for q in R["scores"]["untrained"]]
-    o += ["", "`altered`: changed or not. `source`: text or own processing. `part`: residual, attention or cache. `strict`: threshold set for 5% false alarms on validation lists.", "", "## Predicting whether the ordinary answer will be right (AUC)", ""]
+    o += ["", "`altered`: changed or not. `source`: text or own processing. `part`: residual, attention or cache. `left alone: permuted memory` is the negative control, a change that cannot have any effect. `effect size only` knows how much the next word changed and nothing else. `strict`: threshold set for 5% false alarms on validation lists.", "", "## Predicting whether the ordinary answer will be right (AUC)", ""]
     for k, r in R["reliability"].items():
         g = r["report_minus_confidence"]
         o.append(f"- {k} (right {100 * r['right']:.0f}% of the time): " + ", ".join(f"{s} {v:.3f}" for s, v in r["auc"].items()) + f". Report minus confidence {g['mean']:+.3f} [{g['low']:+.3f}, {g['high']:+.3f}].")
     o += ["", "## Seeds", "", "| Score | " + " | ".join(f"{s}, seed {i}" for s in ("report", "input_only", "observer") for i in range(len(R["per_seed"].get(s, [])))) + " |", "|---" * (1 + sum(len(R["per_seed"].get(s, [])) for s in ("report", "input_only", "observer"))) + "|"]
-    o += [f"| {q} | " + " | ".join(f"{100 * m[q]:.1f}" for s in ("report", "input_only", "observer") for m in R["per_seed"].get(s, [])) + " |" for q in ("altered | new kind", "source | new kind", "part | new kind")]
+    o += [f"| {q} | " + " | ".join(f"{100 * m[q]:.1f}" for s in ("report", "input_only", "observer") for m in R["per_seed"].get(s, [])) + " |" for q in ("altered: new kind", "source: new kind", "part: new kind")]
     o += ["", "## Measured impact of each condition", "", "Jensen-Shannon divergence of the next word for a neutral question: lower quartile, median, upper quartile.", "", "| Cell | | | |", "|---|---|---|---|"] + [f"| {k} | " + " | ".join(f"{x:.4f}" for x in v) + " |" for k, v in R["impact"].items()]
     return "\n".join(o)
 

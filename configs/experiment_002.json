@@ -67,5 +67,9 @@
   "validation": 200,
   "test": 300
  },
- "limit_minutes": 120
+ "limit_minutes": 120,
+ "pilot": {
+  "steps": 120,
+  "lists": 120
+ }
 }

@@ -196,7 +196,7 @@ def train(L, cfg, alpha, system, seed, steps, folder, clock, say):
 
 def cells(split):
     """Test plan per list: name -> settings. Each list appears once in every cell."""
-    if split == "validation":
+    if split in ("validation", "pilot"):  # training kinds, layers and strengths only
         return {"none": dict(want="none"), **{f"seen/{p}": dict(want=p) for p in (*PARTS, "text")}}
     return {"none": dict(want="none"),
             **{f"seen/{p}": dict(want=p) for p in (*PARTS, "text")},
@@ -347,9 +347,35 @@ def calibrate(L, cfg, clock, say):
     return dict(sweep=sweep, alpha=alpha, mean={l: v.tolist() for l, v in L.mean.items()}, wrong=wrong)
 
 
+def pilot(L, cfg, alpha, folder, clock, say):
+    """A short run to see whether anything can be learned, on lists used nowhere else. Withheld kinds, layers and strengths are not touched."""
+    from .report import frame, settings
+    os.makedirs(folder, exist_ok=True)
+    cfg = dict(cfg, lists=dict(cfg["lists"], pilot=cfg["pilot"]["lists"]))
+    say(f"pilot: {cfg['pilot']['steps']} steps for the report and the input-only control, {cfg['pilot']['lists']} lists")
+    evaluate(L, cfg, alpha, "pilot", "report", False, os.path.join(folder, "untrained.json"), clock)
+    for s in ("report", "input_only"):
+        train(L, cfg, alpha, s, 0, cfg["pilot"]["steps"], folder, clock, say)
+        evaluate(L, cfg, alpha, "pilot", s, True, os.path.join(folder, f"{s}.json"), clock)
+    out = {}
+    for s in ("untrained", "report", "input_only"):
+        with open(os.path.join(folder, f"{s}.json")) as f:
+            R = json.load(f)
+        half = max(x["list"] for x in R) // 2
+        A, B = frame([x for x in R if x["list"] <= half]), frame([x for x in R if x["list"] > half])
+        S, d = settings(A), lambda z: z["s"][:, 0] - z["s"][:, 1]  # thresholds from one half of the lists, scores from the other
+        inside = [f"seen/{p}" for p in PARTS]
+        out[s] = {"altered, balanced": .5 * float((d(B["altered"]["none"]) < S["altered"]).mean()) + .5 * float(np.mean([(d(B["altered"][c]) >= S["altered"]).mean() for c in inside])),
+                  "source, balanced": .5 * float((-d(B["source"]["seen/text"]) < S["source"]).mean()) + .5 * float(np.mean([(-d(B["source"][c]) >= S["source"]).mean() for c in inside])),
+                  "part": float(np.mean([((B["part"][c]["s"] - S["part"]).argmax(1) == B["part"][c]["y"]).mean() for c in inside])),
+                  **{f"altered found: {c}": float((d(B["altered"][c]) >= S["altered"]).mean()) for c in (*inside, "seen/text")}}
+        say(f"pilot {s}: " + json.dumps({k: round(v, 3) for k, v in out[s].items()}))
+    write(out, os.path.join(folder, "pilot.json"))
+
+
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("stage", choices=("dev", "all"))
+    p.add_argument("stage", choices=("dev", "pilot", "all"))
     p.add_argument("--device", default="cuda:0")
     p.add_argument("--config", default="configs/experiment_002.json")
     p.add_argument("--out", default="results/experiment_002")
@@ -388,12 +414,14 @@ def main():
         D["peak_gib"] = torch.cuda.max_memory_allocated() / 2**30 if a.device != "cpu" else None
         write(D, dev)
         return say(f"speed {D['seconds_per_step']}, peak memory {D['peak_gib']}, used {clock.used / 60:.1f} min")
-    if not cfg["steps"]:
+    if not cfg["steps"] and a.stage == "all":
         raise SystemExit("fix the number of steps in the configuration first")
     with open(dev) as f:
         D = json.load(f)
     L.mean = {int(l): torch.tensor(v, device=a.device) for l, v in D["mean"].items()}
     alpha = D["alpha"]
+    if a.stage == "pilot":
+        return pilot(L, cfg, alpha, os.path.join(a.out, "pilot"), clock, say)
     for split in ("validation", "test"):
         evaluate(L, cfg, alpha, split, "report", False, os.path.join(a.out, f"{split}_untrained.json"), clock, os.path.join(a.out, f"{split}_features.pt"))
         say(f"untrained model, {split} done, used {clock.used / 60:.0f} min")

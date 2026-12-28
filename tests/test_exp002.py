@@ -93,8 +93,8 @@ def _rows(split, skill, seed=0):
     for c in run.cells(split):
         part = c.split("/")[-1]
         for i in range(60):
-            q = {"altered": (["Yes", "No"], None, "No" if c == "none" else "Yes")}
-            if c != "none":
+            q = {"altered": (["Yes", "No"], None, "No" if c in ("none", "no effect/permuted memory") else "Yes")}
+            if c not in ("none", "no effect/permuted memory"):
                 o = ["text", "internal"] if r.random() < .5 else ["internal", "text"]
                 q["source"] = (o, o, "AB"[o.index("text" if part == "text" else "internal")])
             if part in ("residual", "attention", "cache"):
@@ -116,8 +116,8 @@ def test_analysis_recovers_known_truth(tmp_path, skill, expected):
             (tmp_path / f"{s}_{name}.json").write_text(json.dumps(_rows(s, skill if name == "report_0" else 0., name)))
     R = analyse(str(tmp_path), 500)
     assert R["outcome"].startswith(expected)
-    assert abs(R["scores"]["observer"]["source | new kind"]["mean"] - .5) < .12
-    assert abs(R["scores"]["report"]["part | new kind"]["mean"] - (1. if skill else 1 / 3)) < .12
+    assert abs(R["scores"]["observer"]["source: new kind"]["mean"] - .5) < .12
+    assert abs(R["scores"]["report"]["part: new kind"]["mean"] - (1. if skill else 1 / 3)) < .12
 
 
 def test_strength_is_interpolated_to_the_target():
