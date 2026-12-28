@@ -1,12 +1,16 @@
 # AWARE
 
+[![tests](https://github.com/CerealNose/AWARE/actions/workflows/tests.yml/badge.svg)](https://github.com/CerealNose/AWARE/actions/workflows/tests.yml)
+
+Open research into functional introspection, neural self-monitoring and privileged self-knowledge in language models.
+
 **Can a language model tell what is happening inside it, or does it only look that way?**
 
 AWARE runs small, preregistered tests of whether language models can report on their own computation. It studies function. It cannot show consciousness or experience, and makes no claim about either.
 
 ## Status
 
-Two experiments have run. Results are preliminary: one data set, one training seed scored in 002, no independent replication.
+Two experiments have run. Results are preliminary: one data set and no independent replication. The preregistered result of 002 rests on one training seed; a second was scored after the time limit.
 
 **Experiment 001.** We changed the internal signal of one sentence in a list of five while a model read it, then asked the model which sentence was affected. Earlier work did this by *adding* signal. We also *removed* it. Accuracy is at the early layer and high strength; chance is 20%.
 
@@ -25,7 +29,7 @@ Two experiments have run. Results are preliminary: one data set, one training se
 
 The preregistered rule says continue. We recommend redesigning first, because the results fit a simpler account: the model notices an odd sentence, not a change in its own processing. See the [discussion](docs/DISCUSSION_001.md) and [full tables](results/experiment_001/RESULTS.md).
 
-**Experiment 002.** A hidden change is made inside Qwen2.5-1.5B while it reads. A small adapter (frozen base model) is trained to report on it, then tested on kinds, layers and strengths it never trained on. It stopped at its two-hour limit. [Preregistration](docs/PREREGISTRATION_002.md), [full tables](results/experiment_002/RESULTS.md).
+**Experiment 002.** A hidden change is made inside Qwen2.5-1.5B while it reads. A small adapter (frozen base model) is trained to report on it, then tested on kinds, layers and strengths it never trained on. It stopped at its two-hour limit. [Report](docs/REPORT_002.md), [preregistration](docs/PREREGISTRATION_002.md), [full tables](results/experiment_002/RESULTS.md).
 
 | Preregistered test | Trained report (%, 95% interval) | Result |
 |---|---|---|
@@ -36,7 +40,7 @@ The preregistered rule says continue. We recommend redesigning first, because th
 | P1: which part, against an untouched twin and outside rivals | 54.8; best rival 37.3 | pass |
 | P2: will the change spoil its answer? (AUC) | 76.9; its own answer confidence 79.6 | fail |
 
-Outcome under the preregistered rule: **trained kinds only**.
+Outcome under the preregistered rule: **trained kinds only**. The table is the preregistered run. A second seed, scored after the time limit, gives the same pass or fail on all six ([comparison](results/experiment_002_post_budget/COMPARISON.md)).
 
 S3 and P1 show that a trained readout of the changed model's memory carries some information about which part was changed, beyond what the rivals had. It is weaker than it sounds: the outside observer learned almost nothing about the part, a linear classifier reading the model's states does better (63.2 on new kinds), and on new layers accuracy falls to 41.5. It is not evidence of natural self-monitoring or consciousness.
 
@@ -54,9 +58,12 @@ Asking a model to locate a disturbed sentence, random-vector controls, probe com
 | [docs/LIMITATIONS.md](docs/LIMITATIONS.md) | Known limitations |
 | [docs/PREREGISTRATION_002.md](docs/PREREGISTRATION_002.md) | Experiment 002: can a model tell a change inside it from a change in its text? |
 | [docs/DIAGNOSTICS_002.md](docs/DIAGNOSTICS_002.md) | Checks of the interventions and the computation before 002 |
+| [docs/HARDWARE.md](docs/HARDWARE.md) | Hardware and computing requirements |
+| [docs/LITERATURE_REVIEW.md](docs/LITERATURE_REVIEW.md) | Academic references, with what was and was not read in full |
 | [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md) | Model and software licences |
 | `aware/`, `tests/`, `configs/` | Code, tests and settings |
-| `results/` | Tables and every raw model answer |
+| [docs/REPORT_002.md](docs/REPORT_002.md) | Experiment 002 report: successes and failures |
+| `results/` | Tables and raw model answers |
 
 ## Quick start
 
@@ -66,6 +73,16 @@ pytest -q
 ```
 
 Python 3.12 or later. The tests need no download or GPU.
+
+## Key references
+
+- [Hahami et al. 2025](https://doi.org/10.48550/arXiv.2512.12411): localising disturbances in a model's processing, and the question wording reused in experiment 001.
+
+The [literature review](docs/LITERATURE_REVIEW.md) gives the full list and says which papers were not read in full.
+
+## Citing
+
+Use [CITATION.cff](CITATION.cff) (GitHub's "Cite this repository" button), and give the release or commit. Please also report which results are preliminary.
 
 ## Licence
 

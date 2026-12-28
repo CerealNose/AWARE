@@ -33,3 +33,12 @@ python -m aware.exp002.report
 ```
 
 `all` refuses to start if any file listed in `docs/FROZEN_002.json` differs from the frozen version (tag `prereg-002-frozen`). The run stops at the time limit in `configs/experiment_002.json`, counting all earlier stages. The published run reached it after report seed 1 had trained and before that seed was scored on the test lists. Run `report` on a copy of `results/experiment_002` to leave the published tables intact.
+
+The post-budget scoring of seed 1 and the seed comparison (both added after the preregistration, not part of it):
+
+```
+python -m aware.exp002.posthoc_seed1
+python -m aware.exp002.posthoc_compare
+```
+
+The first needs `report_1.pt`, which training produces. Adapter weights and saved activations are not in the repository.

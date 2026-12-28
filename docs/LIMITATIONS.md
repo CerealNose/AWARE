@@ -13,7 +13,10 @@
 
 ## Experiment 002
 
-- **Stopped at the time limit.** The second report seed finished training but was not scored on the test lists. All trained-system scores come from one seed.
+- **Pilot files** in `results/experiment_002/pilot/` are development runs that shaped the design. They are not test results.
+
+- **Stopped at the time limit.** Preregistered scores for the trained report come from one seed. The second seed was scored after the limit and is labelled post-budget. Each control has one seed.
+- **Seeds are not replications.** Both share the model, data and training examples. Intervals cover test lists only.
 - **S2 is confounded.** A text change can be seen in the text, so a system that never sees the internal change can answer "text or processing". The input-only control beats the trained report.
 - **Weak outside observer on "which part".** Its training loss stayed near chance. Beating it says little about what a better observer could do.
 - **The report is trained.** It is a learned readout, not an ability the model had before training.

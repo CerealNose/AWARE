@@ -1,0 +1,4 @@
+15:18:30 POST-BUDGET evaluation, no training, limit 15 min; frozen files verified
+15:18:30 checkpoint report_1.pt sha256 d1e84451c883e1ae359a43f86fce89fb7bc33397a3582d8fe9f7da864d357c2c
+15:18:31 NVIDIA GeForce RTX 3060, torch 2.14.1+cu126, memory allowed 10.2765625 GiB
+15:22:55 finished, GPU peak 3.5 GiB, free on card 7.0 of 12.0 GiB, used 4.4 min
