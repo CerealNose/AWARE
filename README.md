@@ -1,4 +1,12 @@
-![AWARE — In a five-sentence task, a language model located a signal removal **68.5%** of the time. An outside observer reading its output scored **71.2%**. What information, if any, was available only to the model?
+![AWARE — Open research into introspection, memory and adaptation](docs/assets/aware.svg)
+
+# Can a model tell when its own processing changes?
+
+[![tests](https://github.com/CerealNose/AWARE/actions/workflows/tests.yml/badge.svg)](https://github.com/CerealNose/AWARE/actions/workflows/tests.yml)
+
+[Interactive charts](https://cerealnose.github.io/AWARE/) · [Reproduce the experiments](docs/REPRODUCE.md) · [Roadmap](docs/ROADMAP.md) · [Contribute](CONTRIBUTING.md)
+
+In a five-sentence task, a language model located a signal removal **68.5%** of the time. An outside observer reading its output scored **71.2%**. What information, if any, was available only to the model?
 
 AWARE tests that question with controlled interventions in language models. A separate project, AWARE-Mind, studies how an agent learns when its environment changes. Neither track establishes consciousness or subjective experience.
 
