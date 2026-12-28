@@ -17,3 +17,7 @@ Local_*.bat
 results/experiment_002/*.pt
 results/experiment_002_errors.txt
 results/experiment_002/clock.json
+mind_state/
+*.db
+results/mind_stage1/*_[0-9].pt
+dev_*

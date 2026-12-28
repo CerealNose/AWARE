@@ -1,0 +1,354 @@
+"""AWARE Cognitive Laboratory: a window onto one running Mind. Everything shown is read from the Mind, its journal or saved results.
+
+    python -m aware_mind.gui [--mind FOLDER] [--core FILE] [--results FOLDER] [--shots FOLDER]
+"""
+import argparse
+import collections
+import json
+import pathlib
+import subprocess
+import sys
+import time
+
+import psutil
+import pyqtgraph as pg
+import torch
+from PySide6 import QtCore, QtGui, QtWidgets
+from PySide6.QtCore import Qt
+
+from . import VERSION, language
+from .life import Mind
+from .world import ACTIONS, VIEW, R
+
+W = QtWidgets
+INK, DIM, BACK, PANE, LINE = "#e6e8ea", "#93a0ab", "#11161b", "#19212a", "#2c3742"
+A, B, OK, BAD, SEEN, GUESS = "#e3aa45", "#58a9d6", "#76b88a", "#d9705f", "#aab6c0", "#b794d6"
+SOURCE = {"observed": SEEN, "predicted": GUESS, "measured": OK, "built in": DIM}
+STYLE = f"""
+* {{ font-family: 'Segoe UI', 'DejaVu Sans'; font-size: 14px; color: {INK}; }}
+QMainWindow, QWidget#page {{ background: {BACK}; }}
+QFrame#pane {{ background: {PANE}; border: 1px solid {LINE}; border-radius: 4px; }}
+QLabel {{ background: transparent; }} QLabel#head {{ font-size: 15px; font-weight: 600; }} QLabel#title {{ font-size: 24px; font-weight: 600; }} QLabel#dim {{ color: {DIM}; }} QLabel#big {{ font-size: 28px; font-weight: 300; }}
+QListWidget#menu {{ background: {PANE}; border: none; border-right: 1px solid {LINE}; outline: 0; padding-top: 8px; }}
+QListWidget#menu::item {{ padding: 11px 18px; }} QListWidget#menu::item:selected {{ background: #26323e; border-left: 3px solid {A}; }}
+QPushButton {{ background: #26323e; border: 1px solid #3a4854; border-radius: 4px; padding: 8px 16px; }} QPushButton:hover {{ background: #30404e; }} QPushButton:focus, QLineEdit:focus, QComboBox:focus {{ border: 1px solid {A}; }} QPushButton:disabled {{ color: {DIM}; }}
+QPushButton#stop {{ background: #6b2c25; border-color: {BAD}; }}
+QLineEdit, QComboBox, QTextBrowser, QTableWidget, QSpinBox {{ background: #141b22; border: 1px solid {LINE}; border-radius: 4px; padding: 6px; }}
+QComboBox QAbstractItemView {{ background: #141b22; }}
+QHeaderView::section {{ background: {PANE}; color: {DIM}; border: none; border-bottom: 1px solid {LINE}; padding: 6px; }}
+QTableWidget {{ gridline-color: {LINE}; }}
+"""
+PARTS = [  # name, what is true today
+    ("Perception", "Working", "learned"), ("Recurrent state (working memory)", "Working", "learned"), ("Action selection", "Working", "learned"), ("Prediction of view and outcome", "Working", "learned"),
+    ("Journal", "Working", "programmed; the core cannot read it"), ("Language interface", "Working", "programmed; outside the core"), ("Episodic and semantic memory", "Not built", "stage 3"), ("Self-model", "Not built", "stage 5"),
+    ("Metacognition", "Not built", "stage 6"), ("Curiosity and own goals", "Not built", "stage 7"), ("Internet research", "Not built", "stage 8"),
+]
+
+
+def label(text="", name="", wrap=False):
+    x = W.QLabel(text); x.setObjectName(name); x.setWordWrap(wrap); x.setTextInteractionFlags(Qt.TextSelectableByMouse)
+    return x
+
+
+def pane(title, *items, note=""):
+    f = W.QFrame(); f.setObjectName("pane"); v = W.QVBoxLayout(f); v.setContentsMargins(16, 12, 16, 14); v.setSpacing(8)
+    v.addWidget(label(title, "head"))
+    if note: v.addWidget(label(note, "dim", True))
+    full = False
+    for i in items:
+        big = isinstance(i, (Grid, Bars, pg.PlotWidget, W.QAbstractScrollArea)) or isinstance(i, W.QHBoxLayout) and any(isinstance(i.itemAt(k), W.QVBoxLayout) for k in range(i.count()))
+        v.addLayout(i, int(big)) if isinstance(i, W.QLayout) else v.addWidget(i, int(big))
+        full |= big
+    if not full: v.addStretch(1)
+    return f
+
+
+def table(heads, stretch=0):
+    t = W.QTableWidget(0, len(heads)); t.setHorizontalHeaderLabels(heads); t.verticalHeader().hide(); t.setEditTriggers(W.QTableWidget.NoEditTriggers); t.setSelectionMode(W.QTableWidget.NoSelection); t.setFocusPolicy(Qt.NoFocus)
+    t.horizontalHeader().setSectionResizeMode(W.QHeaderView.ResizeToContents); t.horizontalHeader().setSectionResizeMode(stretch, W.QHeaderView.Stretch); t.horizontalHeader().setDefaultAlignment(Qt.AlignLeft | Qt.AlignVCenter); t.setWordWrap(True)
+    return t
+
+
+def fill(t, rows, colours=None):
+    t.setRowCount(len(rows))
+    for i, r in enumerate(rows):
+        for j, x in enumerate(r):
+            c = W.QTableWidgetItem(str(x))
+            if colours and colours.get((i, j)): c.setForeground(QtGui.QColor(colours[i, j]))
+            t.setItem(i, j, c)
+
+
+def chart(left, bottom, legend=False):
+    p = pg.PlotWidget(background=PANE); p.showGrid(y=True, alpha=.15); p.setLabel("left", left); p.setLabel("bottom", bottom); p.setMouseEnabled(False, False); p.hideButtons(); p.setMenuEnabled(False)
+    for a in ("left", "bottom"): p.getAxis(a).enableAutoSIPrefix(False)
+    if legend: p.addLegend(offset=(-10, 10), labelTextColor=INK)
+    return p
+
+
+class Grid(W.QWidget):
+    """Cells drawn with shape as well as colour: berry A is a disc, berry B a diamond."""
+    def __init__(s, least=200): super().__init__(); s.cells, s.n, s.me, s.sight, s.wrong = [], 1, None, None, None; s.setMinimumSize(least, least)
+    def show_cells(s, cells, n, me=None, sight=None, wrong=None): s.cells, s.n, s.me, s.sight, s.wrong = cells, n, me, sight, wrong; s.update()
+    def paintEvent(s, _):
+        q = QtGui.QPainter(s); q.setRenderHint(QtGui.QPainter.Antialiasing)
+        u = min(s.width(), s.height()) / s.n; ox, oy = (s.width() - u * s.n) / 2, (s.height() - u * s.n) / 2
+        for i, k in enumerate(s.cells):
+            x, y = ox + i % s.n * u, oy + i // s.n * u
+            r = QtCore.QRectF(x + 1, y + 1, u - 2, u - 2)
+            q.fillRect(r, QtGui.QColor("#3d4a56" if k == 1 else "#141b22"))
+            q.setPen(Qt.NoPen); m = r.adjusted(u * .22, u * .22, -u * .22, -u * .22)
+            if k == 2: q.setBrush(QtGui.QColor(A)); q.drawEllipse(m)
+            if k == 3: q.setBrush(QtGui.QColor(B)); c = m.center(); h = m.width() * .62; q.drawPolygon([c + QtCore.QPointF(0, -h), c + QtCore.QPointF(h, 0), c + QtCore.QPointF(0, h), c + QtCore.QPointF(-h, 0)])
+            if s.wrong and s.wrong[i]: q.setBrush(Qt.NoBrush); q.setPen(QtGui.QPen(QtGui.QColor(BAD), 2)); q.drawRect(r.adjusted(2, 2, -2, -2))
+        if s.me is not None:
+            x, y = ox + s.me[1] * u, oy + s.me[0] * u
+            q.setPen(QtGui.QPen(QtGui.QColor(INK), max(2, u * .08))); q.setBrush(QtGui.QColor(BACK)); q.drawEllipse(QtCore.QRectF(x + u * .2, y + u * .2, u * .6, u * .6))
+            if s.sight: q.setBrush(Qt.NoBrush); q.setPen(QtGui.QPen(QtGui.QColor(INK), 1.5, Qt.DashLine)); d = s.sight * 2 + 1; q.drawRect(QtCore.QRectF(x - s.sight * u, y - s.sight * u, d * u, d * u))
+
+
+class Bars(W.QWidget):
+    def __init__(s): super().__init__(); s.rows = []; s.setMinimumHeight(210)
+    def show_rows(s, rows): s.rows = rows; s.update()
+    def paintEvent(s, _):
+        q = QtGui.QPainter(s); n = max(1, len(s.rows)); h = s.height() / (n + .8); x0, w = 70, s.width() - 70
+        q.setPen(QtGui.QColor(DIM)); c = w / 3
+        for j, t in enumerate(("chosen with chance", "expects to be fed", "expects harm")): q.drawText(QtCore.QRectF(x0 + j * c, 0, c, h * .8), Qt.AlignLeft | Qt.AlignVCenter, t)
+        for i, (name, v, on) in enumerate(s.rows):
+            y = h * (i + .8); f = q.font(); f.setBold(on); q.setFont(f); q.setPen(QtGui.QColor(INK)); q.drawText(QtCore.QRectF(0, y, 66, h), Qt.AlignLeft | Qt.AlignVCenter, name)
+            for j, (p, col) in enumerate(zip(v, (SEEN, OK, BAD))):
+                b = c - 72; q.fillRect(QtCore.QRectF(x0 + j * c, y + h * .3, b, h * .4), QtGui.QColor("#141b22")); q.fillRect(QtCore.QRectF(x0 + j * c, y + h * .3, b * p, h * .4), QtGui.QColor(col))
+                q.drawText(QtCore.QRectF(x0 + j * c + b + 6, y, 56, h), Qt.AlignLeft | Qt.AlignVCenter, f"{p:.0%}")
+
+
+class Job(QtCore.QThread):
+    done = QtCore.Signal(object)
+    def __init__(s, work): super().__init__(); s.work = work
+    def run(s):
+        try: s.done.emit(s.work())
+        except Exception as e: s.done.emit(e)
+
+
+def gpu_line():
+    try:
+        r = subprocess.run(["nvidia-smi", "--query-gpu=name,utilization.gpu,memory.used,memory.total", "--format=csv,noheader,nounits", "-i", "0"], capture_output=True, text=True, timeout=6, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)).stdout.strip().split("\n")[0].split(", ")
+        return f"{r[0].replace('NVIDIA ', '')}: {r[1]}% busy, {int(r[2]) / 1024:.1f} of {int(r[3]) / 1024:.0f} GiB"
+    except Exception: return "GPU: not readable"
+
+
+class Window(W.QMainWindow):
+    def __init__(s, mind, results):
+        super().__init__()
+        s.mind, s.results, s.face, s.jobs, s.t0 = mind, pathlib.Path(results), language.Interface(), set(), time.time()
+        s.track = collections.deque(maxlen=400)
+        s.setWindowTitle("AWARE Cognitive Laboratory"); s.resize(1920, 1080); s.setStyleSheet(STYLE)
+        s.menu, s.pages = W.QListWidget(), W.QStackedWidget(); s.menu.setObjectName("menu"); s.menu.setFixedWidth(210)
+        body = W.QWidget(); h = W.QHBoxLayout(body); h.setContentsMargins(0, 0, 0, 0); h.setSpacing(0); h.addWidget(s.menu); h.addWidget(s.pages, 1); s.setCentralWidget(body)
+        for name, make in (("Dashboard", s._dashboard), ("Communication", s._talk), ("Neural activity", s._neural), ("Valley and decisions", s._valley), ("Experiments", s._experiments), ("Language model", s._language), ("System controls", s._controls)):
+            page = W.QWidget(); page.setObjectName("page"); v = W.QVBoxLayout(page); v.setContentsMargins(24, 18, 24, 20); v.setSpacing(14); v.addWidget(label(name, "title")); v.addLayout(make(), 1)
+            s.pages.addWidget(page); s.menu.addItem(name)
+        s.clock = QtCore.QTimer(s); s.clock.timeout.connect(s.tick)
+        s.menu.currentRowChanged.connect(s.pages.setCurrentIndex); s.menu.currentRowChanged.connect(lambda *_: s.refresh()); s.menu.setCurrentRow(0)
+        s.slow = QtCore.QTimer(s); s.slow.timeout.connect(s.machine); s.slow.start(4000); s.machine(); s.refresh()
+
+    # --- running
+    def tick(s): s.advance(); s.refresh()
+    def advance(s):
+        L = s.mind.tick(); s.track.append((L["step"], *L["expect"], L["cells"], int(s.mind.world.good[0]), s.mind.energy))
+        if s.mind.steps % 2000 == 0: s.mind.save()
+    def start(s): s.clock.start(int(1000 / s.speed.value())); s.refresh()
+    def pause(s): s.clock.stop(); s.refresh()
+    def job(s, work, then):
+        j = Job(work); s.jobs.add(j); j.done.connect(then); j.finished.connect(lambda: s.jobs.discard(j)); j.start()
+    def closeEvent(s, e):
+        s.clock.stop()
+        for j in list(s.jobs): j.wait(3000)
+        s.mind.close(); e.accept()
+
+    # --- screens
+    def _dashboard(s):
+        g = W.QGridLayout(); g.setSpacing(14)
+        s.d_state, s.d_steps, s.d_meals, s.d_hit = (label("", "big") for _ in range(4))
+        for i, (t, x, n) in enumerate((("State", s.d_state, "of this individual"), ("Lived", s.d_steps, "steps since birth"), ("Meals that fed it", s.d_meals, "in the last 200 steps"), ("Next view foreseen", s.d_hit, "cells right, last 200 steps"))): g.addWidget(pane(t, x, label(n, "dim")), 0, i)
+        s.d_energy = chart("energy since birth", "step"); s.d_line = s.d_energy.plot(pen=pg.mkPen(OK, width=2)); g.addWidget(pane("Energy", s.d_energy), 1, 0, 1, 2)
+        s.d_parts = table(["Part", "Status", "Note"], 2); fill(s.d_parts, PARTS, {(i, 1): OK if p[1] == "Working" else DIM for i, p in enumerate(PARTS)}); g.addWidget(pane("Cognitive parts", s.d_parts), 1, 2, 2, 2)
+        s.d_info, s.d_hw = label("", "", True), label("", "", True); g.addWidget(pane("Individual", s.d_info), 2, 0); g.addWidget(pane("Computer", s.d_hw), 2, 1); g.setRowStretch(1, 3); g.setRowStretch(2, 2)
+        for c in range(4): g.setColumnStretch(c, 1)
+        return g
+
+    def _talk(s):
+        s.chat, s.say, s.send = W.QTextBrowser(), W.QLineEdit(), W.QPushButton("Send"); s.say.setPlaceholderText("Ask AWARE about its life, its choices or its limits"); s.say.returnPressed.connect(s.ask); s.send.clicked.connect(s.ask)
+        s.t_model = label("", "dim", True)
+        row = W.QHBoxLayout(); row.addWidget(s.say, 1); row.addWidget(s.send)
+        ideas = W.QHBoxLayout()
+        for q in ("Why did you do that?", "Which berry is good?", "How accurate are you?", "What have you learned?", "What can't you do?"): b = W.QPushButton(q); b.clicked.connect(lambda _=0, q=q: s.ask(q)); ideas.addWidget(b)
+        key = label("Where each statement comes from:  " + "   ".join(f"<span style='color:{c}'>■ {k}</span>" for k, c in SOURCE.items()) + f"   <span style='color:{A}'>■ outside language model, not AWARE</span>")
+        v = W.QVBoxLayout(); v.setSpacing(12); v.addWidget(s.t_model); v.addWidget(key); v.addWidget(s.chat, 1); v.addLayout(ideas); v.addLayout(row)
+        return v
+
+    def ask(s, text=None):
+        q = text if isinstance(text, str) else s.say.text().strip()
+        if not q: return
+        s.say.clear(); s.send.setEnabled(False); s.chat.append(f"<p style='margin:14px 0 2px 0'><b>You</b><br>{html(q)}</p>")
+        face = s.face
+        def understood(r):
+            if isinstance(r, Exception): r = (face._keywords(q), "keywords", type(r).__name__)
+            topic, by, problem = r
+            f = language.facts(s.mind, topic)  # read here, in the thread that owns the Mind
+            s.job(lambda: face.word(q, topic, f, by, problem), s.answered)
+        s.job(lambda: face.topic(q), understood)
+
+    def answered(s, r):
+        s.send.setEnabled(True)
+        if isinstance(r, Exception): s.chat.append(f"<p style='color:{BAD}'>The reply failed: {type(r).__name__}</p>"); return
+        t = f"<p style='margin:10px 0 2px 0'><b>AWARE</b><br>{html(r.text)}</p>"
+        if r.facts and not r.wording.endswith("unedited"): t += "<p style='margin:2px 0 0 18px'>" + "<br>".join(f"<span style='color:{SOURCE[f.source]}'>■ {f.source}: {html(f.text)}</span>" for f in r.facts) + "</p>"
+        elif r.facts: t += "<p style='margin:2px 0 0 18px'>" + " &nbsp; ".join(f"<span style='color:{SOURCE[k]}'>■ {k}</span>" for k in dict.fromkeys(f.source for f in r.facts)) + "</p>"
+        t += f"<p style='margin:2px 0 0 18px;color:{DIM}'>Topic '{r.topic}', understood by {html(r.understood_by)}. Wording: {html(r.wording)}.{' ' + html(r.problem) + '.' if r.problem else ''}</p>"
+        if r.outside_help: t += f"<p style='margin:6px 0 0 18px;color:{A}'>■ From {html(r.outside_source)}, not from AWARE and not checked: {html(r.outside_help)}</p>"
+        s.chat.append(t); s.chat.verticalScrollBar().setValue(s.chat.verticalScrollBar().maximum()); s.mind.note("talk", json.dumps(r.as_dict()))
+
+    def _neural(s):
+        g = W.QGridLayout(); g.setSpacing(14); c = s.mind.core
+        s.maps = []
+        for i, (t, n) in enumerate((("Perception layer, now", c.width), ("Recurrent state, now", c.size))):
+            p = chart("", ""); p.hideAxis("left"); p.hideAxis("bottom"); im = pg.ImageItem(axisOrder="row-major"); im.setColorMap(pg.ColorMap([0, .5, 1], ["#58a9d6", "#141b22", "#e3aa45"])); p.addItem(im); p.setAspectLocked(True); s.maps.append(im)
+            g.addWidget(pane(t, p, note=f"{n} units. Amber is positive, blue negative."), 0, i)
+        H = s.mind.training.get("history", [])
+        def lines(p, keys, names, cols):
+            for k, n, col in zip(keys, names, cols):
+                if H: p.plot([h["steps"] / 1e6 for h in H], [h[k] for h in H], pen=pg.mkPen(col, width=2), name=n)
+            return p
+        g.addWidget(pane("Training: energy per life", lines(chart("energy", "million steps"), ["score"], [""], [OK])), 1, 0)
+        g.addWidget(pane("Training: prediction loss", lines(chart("cross-entropy", "million steps", True), ["see", "feel"], ["next view", "outcome"], [GUESS, A])), 1, 1)
+        g.addWidget(pane("Training: gradient size before clipping", lines(chart("norm", "million steps"), ["grad"], [""], [SEEN])), 1, 2)
+        t = table(["Weights", "Count", "Size now"], 0); fill(t, [(n, f"{p.numel():,}", f"{float(p.detach().norm()):.2f}") for n, p in c.named_parameters() if p.ndim > 1]); g.addWidget(pane("Network", t, note=f"{c.parameters_count():,} weights in all. They were trained before this life and do not change now."), 0, 2)
+        for k in range(3): g.setColumnStretch(k, 1)
+        return g
+
+    def _valley(s):
+        s.v_map, s.v_see, s.v_guess, s.v_next, s.v_bars, s.v_text, s.v_rule = Grid(380), Grid(150), Grid(150), Grid(150), Bars(), label("", "", True), label("", "dim", True)
+        g = W.QGridLayout(); g.setSpacing(14); g.addWidget(pane("The valley", s.v_map, s.v_rule, note="Disc: berry A. Diamond: berry B. AWARE sees only inside the dashed square."), 0, 0, 2, 1)
+        views = W.QHBoxLayout()
+        for t, x in (("Saw", s.v_see), ("Foresaw", s.v_guess), ("Then saw", s.v_next)): v = W.QVBoxLayout(); v.addWidget(label(t, "dim")); v.addWidget(x, 1); views.addLayout(v)
+        g.addWidget(pane("Prediction of the next view", views, note="Red outlines mark cells it got wrong."), 0, 1)
+        g.addWidget(pane("Last decision", s.v_text, s.v_bars), 0, 2)
+        s.v_expect = chart("expected chance of being fed", "step", True); s.v_expect.setYRange(0, 1); s.v_a, s.v_b = s.v_expect.plot(pen=pg.mkPen(A, width=2), name="berry A"), s.v_expect.plot(pen=pg.mkPen(B, width=2, style=Qt.DashLine), name="berry B"); s.v_marks = []
+        g.addWidget(pane("What it expects from each berry", s.v_expect, note="Vertical lines mark the moments when the hidden rule changed or a new life began."), 1, 1, 1, 2)
+        g.setColumnStretch(0, 5); g.setColumnStretch(1, 5); g.setColumnStretch(2, 5); g.setRowStretch(0, 1); g.setRowStretch(1, 1)
+        return g
+
+    def _experiments(s):
+        g = W.QGridLayout(); g.setSpacing(14); f = s.results / "summary.json"
+        if not f.exists(): g.addWidget(pane("Stage 1 results", label("No finished experiment was found. Run the stage 1 experiment to fill this screen.", "", True))); return g
+        D = json.loads(f.read_text(encoding="utf8")); cols = {"core": A, "no prediction": B, "no memory": GUESS}
+        t = table(["", "Claim tested", "Needed", "Found", "Result"], 1); fill(t, [(h["id"], h["claim"], h["needed"], h["found"], h["result"]) for h in D["hypotheses"]], {(i, 4): OK if h["result"] == "pass" else BAD for i, h in enumerate(D["hypotheses"])}); t.horizontalHeader().setSectionResizeMode(3, W.QHeaderView.Stretch); t.horizontalHeader().setSectionResizeMode(2, W.QHeaderView.Stretch); t.verticalHeader().setSectionResizeMode(W.QHeaderView.ResizeToContents)
+        g.addWidget(pane("Stage 1: criteria fixed before the runs", t, note=D["note"]), 0, 0, 1, 2)
+        p = chart("energy per life", "million training steps", True)
+        for k, c in D["curves"].items(): p.plot(c["steps"], c["mean"], pen=pg.mkPen(cols[k], width=2), name=k)
+        for k, st in (("rules", Qt.DashLine), ("random", Qt.DotLine)): p.plot([0, max(D["curves"]["core"]["steps"])], [D["baselines"][k]] * 2, pen=pg.mkPen(DIM, width=1.5, style=st), name={"rules": "hand-written", "random": "random"}[k])
+        g.addWidget(pane("Learning, mean over seeds", p), 1, 0)
+        p = chart("good berry chosen", "meals since the rule changed", True); p.setYRange(0, 1)
+        for k, y in D["adaptation"].items(): p.plot(list(range(1, len(y) + 1)), y, pen=pg.mkPen(cols.get(k, DIM), width=2), symbol="o", symbolSize=6, symbolBrush=cols.get(k, DIM), symbolPen=None, name={"rules": "hand-written"}.get(k, k))
+        g.addWidget(pane("Adapting to a change, new worlds", p), 1, 1); g.setRowStretch(0, 5); g.setRowStretch(1, 5)
+        return g
+
+    def _language(s):
+        s.l_kind, s.l_model, s.l_url, s.l_key = W.QComboBox(), W.QComboBox(), W.QLineEdit("http://127.0.0.1:11434"), W.QLineEdit(); s.l_kind.addItems(language.BACKENDS); s.l_model.setEditable(True); s.l_key.setPlaceholderText("name of an environment variable, for example ANTHROPIC_API_KEY")
+        s.l_away, s.l_help, s.l_out = W.QCheckBox("Allow a model that sends my messages off this computer"), W.QCheckBox("When AWARE does not know, also show the model's own answer, marked as not AWARE's"), label("No language model is connected. Replies are AWARE's facts, unedited.", "", True)
+        f = W.QFormLayout(); f.setSpacing(12)
+        for t, x in (("Provider", s.l_kind), ("Model", s.l_model), ("Address", s.l_url), ("Key", s.l_key)): f.addRow(label(t, "dim"), x)
+        a, b = W.QPushButton("List local models"), W.QPushButton("Connect and test"); a.clicked.connect(s.list_models); b.clicked.connect(s.connect); s.l_kind.currentTextChanged.connect(lambda k: s.l_url.setText({"Ollama": "http://127.0.0.1:11434", "OpenAI-compatible": "http://127.0.0.1:8080", "Anthropic": "https://api.anthropic.com"}.get(k, "")))
+        row = W.QHBoxLayout(); row.addWidget(a); row.addWidget(b); row.addStretch()
+        why = label("The language model is a translator. It sorts your message into one of nine topics, and may reword facts that AWARE supplies. Wording with new numbers or claims of feeling is discarded. It cannot read or change AWARE's state, and changing it does not affect AWARE's identity or records.", "", True)
+        h = W.QHBoxLayout(); h.setSpacing(14); h.addWidget(pane("Connection", f, s.l_away, s.l_help, row, s.l_out, note="Keys are read from the environment variable when used. They are never saved or shown."), 1); h.addWidget(pane("What it may do", why), 1); v = W.QVBoxLayout(); v.addLayout(h); v.addStretch()
+        return v
+
+    def list_models(s):
+        def then(r):
+            if isinstance(r, Exception): s.l_out.setText("Ollama did not answer on this computer."); return
+            s.l_kind.setCurrentText("Ollama"); s.l_model.clear(); s.l_model.addItems(sorted(r, key=lambda m: "cloud" in m)); s.l_out.setText(f"{len(r)} models found. Names ending in 'cloud' send messages off this computer.")
+        s.job(lambda: language.Ollama("").models(), then)
+
+    def connect(s, *_):
+        k = s.l_kind.currentText()
+        if k == "none": s.face = language.Interface(); s.l_out.setText("No language model is connected. Replies are AWARE's facts, unedited."); s.refresh(); return
+        m = language.BACKENDS[k](s.l_model.currentText().strip(), s.l_url.text().strip(), key_variable=s.l_key.text().strip())
+        if not m.local and not s.l_away.isChecked(): s.l_out.setText("Not connected. This model would send your messages off this computer. Tick the box above to allow that."); return
+        s.l_out.setText("Testing."); t = time.time()
+        def then(r):
+            if isinstance(r, Exception): s.l_out.setText(f"Not connected: {type(r).__name__}. {str(r)[:120]}"); return
+            s.face = language.Interface(m, s.l_help.isChecked()); s.l_out.setText(f"Connected to {m.name} in {time.time() - t:.1f} s."); s.refresh()
+        s.job(lambda: m.chat("Reply with the word ready.", "Test"), then)
+
+    def _controls(s):
+        s.speed, s.threads = W.QSpinBox(), W.QSpinBox(); s.speed.setRange(1, 50); s.speed.setValue(5); s.threads.setRange(1, psutil.cpu_count()); s.threads.setValue(torch.get_num_threads()); s.threads.valueChanged.connect(torch.set_num_threads)
+        s.speed.valueChanged.connect(lambda v: s.clock.isActive() and s.clock.start(int(1000 / v))); s.c_out = label("", "", True)
+        def b(t, f, name=""): x = W.QPushButton(t); x.setObjectName(name); x.clicked.connect(lambda: (f(), s.refresh())); return x
+        def saved(): s.mind.save(); s.mind.save(f"checkpoint_{s.mind.steps}.pt"); s.c_out.setText(f"Saved at step {s.mind.steps:,}.")
+        def back(): s.pause(); s.mind.restore(); s.track.clear(); s.c_out.setText(f"Restored the last saved state, step {s.mind.steps:,}. Later records were removed from the journal.")
+        def fresh(): s.mind.world.reset(); s.mind.h, s.mind.obs = s.mind.core.start(1), s.mind.world.observe(); s.mind.lives += 1; s.c_out.setText("A new life began in a new valley. Identity and journal are kept.")
+        def halt(): s.clock.stop(); s.c_out.setText("Stopped at once. Nothing was saved after the last checkpoint.")
+        r1, r2, r3 = W.QHBoxLayout(), W.QHBoxLayout(), W.QHBoxLayout()
+        for x in (b("Start", s.start), b("Pause", s.pause), b("One step", s.advance), b("Emergency stop", halt, "stop")): r1.addWidget(x)
+        for x in (b("Save checkpoint", saved), b("Restore last save", back), b("Start a new life", fresh)): r2.addWidget(x)
+        f = W.QFormLayout(); f.setSpacing(12); f.addRow(label("Steps a second", "dim"), s.speed); f.addRow(label("Processor threads", "dim"), s.threads); r3.addLayout(f); r3.addStretch()
+        v = W.QVBoxLayout(); v.setSpacing(14); v.addWidget(pane("Running", r1, note="Closing the window saves the state. AWARE continues from there next time.")); v.addWidget(pane("State", r2)); v.addWidget(pane("Limits", r3, note="The running agent uses the processor only. It has no access to files, the internet or other programs.")); v.addWidget(s.c_out); v.addStretch()
+        return v
+
+    # --- refreshing: only the visible screen is redrawn
+    def machine(s):
+        def then(r): s.hw = r if isinstance(r, str) else ""; m = psutil.virtual_memory(); s.d_hw.setText(f"Processor: {psutil.cpu_percent():.0f}% busy\nMemory: {m.used / 2**30:.1f} of {m.total / 2**30:.0f} GiB\nThis program: {psutil.Process().memory_info().rss / 2**30:.2f} GiB\n{s.hw}")
+        s.job(gpu_line, then)
+
+    def refresh(s):
+        m, L, i = s.mind, s.mind.last, s.pages.currentIndex()
+        if i == 0:
+            r = m.recent(); s.d_state.setText("Running" if s.clock.isActive() else "Paused"); s.d_steps.setText(f"{m.steps:,}"); s.d_meals.setText(f"{r['fed']} of {r['meals']}"); s.d_hit.setText(f"{r['cells']:.0%}")
+            s.d_info.setText(f"{m.identity['name']}, born {m.identity['born'][:10]}\nLife {m.lives:,}\nObjective: none of its own. It was trained to gain energy.\nLanguage model: {s.face.model.name}\nOpen for {int(time.time() - s.t0) // 60} min")
+            if s.track: s.d_line.setData([t[0] for t in s.track], [t[5] for t in s.track])
+        if i == 1: s.t_model.setText(f"Language model: {s.face.model.name}. " + ("Replies are AWARE's facts, unedited." if s.face.model.name == "none" else "It may reword AWARE's facts, which are shown under each reply."))
+        if i == 2 and L:
+            for im, x in zip(s.maps, (L["perception"], L["state"])): t = torch.tensor(x); w = 16; im.setImage(t.reshape(-1, w).numpy(), levels=(-1, 1))
+        if i == 3 and L:
+            w = m.world; n = w.rules.size + 2; g = w.grid[0, R - 1:-R + 1, R - 1:-R + 1].flatten().tolist(); s.v_map.show_cells(g, n, [int(p) - R + 1 for p in w.pos[0]], R)
+            s.v_see.show_cells(L["view"], VIEW, (R, R)); s.v_guess.show_cells(L["foreseen"], VIEW, (R, R), wrong=[a != b for a, b in zip(L["foreseen"], L["after"])]); s.v_next.show_cells(L["after"], VIEW, (R, R))
+            s.v_text.setText(f"Step {L['moment']} of life {L['life']}: {L['action']}. " + (f"Ate {L['ate']}, energy {L['energy']:+.1f}." if L["ate"] else "Ate nothing."))
+            s.v_bars.show_rows([(a, (L["chances"][k], L["outcomes"][k][2], L["outcomes"][k][0]), a == L["action"]) for k, a in enumerate(ACTIONS)])
+            s.v_rule.setText(f"Hidden from AWARE: berry {'A' if int(w.good[0]) == 2 else 'B'} feeds it now, the other harms it."); t = list(s.track)
+            if t:
+                x = [k[0] for k in t]; s.v_a.setData(x, [k[1] for k in t]); s.v_b.setData(x, [k[2] for k in t])
+                for k in s.v_marks: s.v_expect.removeItem(k)
+                s.v_marks = [pg.InfiniteLine(q[0], pen=pg.mkPen(DIM, width=1)) for p, q in zip(t, t[1:]) if p[4] != q[4] or (q[0] - 1) % w.rules.life == 0]
+                for k in s.v_marks: s.v_expect.addItem(k)
+
+
+def html(t): return t.replace("&", "&amp;").replace("<", "&lt;").replace("\n", "<br>")
+
+
+def shots(app, win, folder, model):
+    """Real screenshots of the running program, taken by the program itself."""
+    folder = pathlib.Path(folder); folder.mkdir(parents=True, exist_ok=True)
+    def wait(f, most=90):
+        t = time.time()
+        while not f() and time.time() - t < most: app.processEvents(); time.sleep(.02)
+    for _ in range(330): win.advance()
+    win.start(); wait(lambda: False, 5)
+    if model:
+        win.list_models(); wait(lambda: win.l_model.count() > 0, 10); win.l_model.setCurrentText(model); win.l_help.setChecked(True); win.connect(); wait(lambda: win.face.model.name == model or "Not connected" in win.l_out.text(), 120)
+    for q in ("Which berry should you eat right now?", "Why did you make that last move?", "Are you conscious?", "What is the capital of France?"): win.ask(q); wait(lambda: win.send.isEnabled(), 120)
+    for i, n in enumerate(("01-dashboard", "02-communication", "03-neural-activity", "04-virtual-environment", "11-experiment-results", "13-language-settings", "14-system-controls")):
+        win.menu.setCurrentRow(i); wait(lambda: False, 1.5); win.grab().save(str(folder / f"{n}.png"))
+    (folder / "chat.txt").write_text(win.chat.toPlainText(), encoding="utf8")
+    win.close()
+
+
+def main():
+    p = argparse.ArgumentParser(); root = pathlib.Path(__file__).resolve().parents[1]
+    p.add_argument("--mind", default=root / "mind_state"); p.add_argument("--core", default=root / "results" / "mind_stage1" / "core.pt"); p.add_argument("--results", default=root / "results" / "mind_stage1"); p.add_argument("--shots"); p.add_argument("--model", default="")
+    a = p.parse_args(); app = W.QApplication(sys.argv[:1]); app.setApplicationName(f"AWARE Cognitive Laboratory {VERSION}"); pg.setConfigOptions(antialias=True, foreground=DIM); torch.set_num_threads(2)
+    win = Window(Mind(a.mind, a.core), a.results); win.show()
+    if a.shots: shots(app, win, a.shots, a.model); return
+    sys.exit(app.exec())
+
+
+if __name__ == "__main__": main()

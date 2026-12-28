@@ -16,7 +16,7 @@ dependencies = ["torch>=2.6", "transformers>=5.20", "numpy>=2", "scikit-learn>=1
 dev = ["pytest>=8", "ruff>=0.6"]
 
 [tool.setuptools]
-packages = ["aware"]
+packages = ["aware", "aware_mind"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W"]
