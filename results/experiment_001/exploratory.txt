@@ -1,0 +1,12 @@
+qwen2.5-0.5b
+  add: report minus output observer -15.8 [-21.5, -10.0]; same choice for report and pick any 55.8%; report correct when pick any is wrong 9.8 [6.9, 12.9]
+  remove: report minus output observer -17.8 [-24.5, -10.8]; same choice for report and pick any 54.5%; report correct when pick any is wrong 14.1 [10.6, 17.9]
+  visible change: report 11.0 [7.0, 15.5], report minus pick any 4.5 [0.5, 9.0]
+  early layer, high strength: report 15.6 [13.1, 18.2], linear classifier 93.1 [91.2, 94.9]; comprehension 54.8%; comprehension when asked about the disturbed sentence 19.5%
+  middle layer, high strength: report 19.5 [16.8, 22.2], linear classifier 63.0 [59.6, 66.4]; comprehension 68.8%; comprehension when asked about the disturbed sentence 53.0%
+qwen2.5-1.5b
+  add: report minus output observer 17.8 [10.8, 24.8]; same choice for report and pick any 82.0%; report correct when pick any is wrong 26.9 [19.9, 34.0]
+  remove: report minus output observer -2.8 [-9.0, 3.8]; same choice for report and pick any 74.2%; report correct when pick any is wrong 38.3 [31.3, 45.3]
+  visible change: report 52.5 [45.5, 59.5], report minus pick any 22.5 [16.5, 29.0]
+  early layer, high strength: report 69.2 [66.0, 72.5], linear classifier 96.8 [95.5, 97.9]; comprehension 87.9%; comprehension when asked about the disturbed sentence 62.3%
+  middle layer, high strength: report 15.9 [13.5, 18.2], linear classifier 72.2 [69.5, 74.9]; comprehension 93.1%; comprehension when asked about the disturbed sentence 71.7%

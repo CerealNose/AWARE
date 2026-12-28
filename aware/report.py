@@ -148,7 +148,7 @@ def main(folder="results/experiment_001"):
     R = {os.path.basename(d): analyse(d) for d in sorted(glob.glob(os.path.join(folder, "*"))) if glob.glob(os.path.join(d, "raw", "test_*.json"))}
     verdict = decide(R)
     with open(os.path.join(folder, "results.json"), "w") as f:
-        json.dump(dict(verdict=verdict, models=R), f, indent=1)
+        json.dump(dict(verdict=verdict, models=R), f, indent=1, default=lambda x: x.item())
     with open(os.path.join(folder, "RESULTS.md"), "w") as f:
         f.write(markdown(R, verdict) + "\n")
     print(markdown(R, verdict))
