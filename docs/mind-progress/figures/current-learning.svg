@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="915" viewBox="0 0 1120 915" font-family="Arial, sans-serif"><rect width="1120" height="915" fill="#091828" rx="18"/>
 <text x="32" y="45" font-size="28" fill="#f3f8ff" text-anchor="start" font-weight="700">Learning during training</text>
-<text x="1088" y="43" font-size="20" fill="#6bf4c8" text-anchor="end" font-weight="400">168 checkpoints</text>
+<text x="1088" y="43" font-size="20" fill="#6bf4c8" text-anchor="end" font-weight="400">174 checkpoints</text>
 <text x="32" y="80" font-size="19" fill="#b7cbe0" text-anchor="start" font-weight="400">Good choices (%) by update   /   Thin lines show individual seeds. The bold line shows their mean.</text>
 <rect x="32" y="107" width="514" height="187" rx="10" fill="#10263b"/>
 <text x="50" y="136" font-size="20" fill="#f3f8ff" text-anchor="start" font-weight="700">Standard</text>
@@ -16,18 +16,19 @@
 <text x="344.0" y="281" font-size="15" fill="#b7cbe0" text-anchor="middle" font-weight="400">200</text>
 <text x="426.0" y="281" font-size="15" fill="#b7cbe0" text-anchor="middle" font-weight="400">250</text>
 <text x="508.0" y="281" font-size="15" fill="#b7cbe0" text-anchor="middle" font-weight="400">300</text>
-<text x="522" y="136" font-size="17" fill="#6bf4c8" text-anchor="end" font-weight="400">72.5% at 300</text>
+<text x="522" y="136" font-size="17" fill="#6bf4c8" text-anchor="end" font-weight="400">72.6% at 300</text>
 <polyline points="98.0,206.00 180.0,206.00 262.0,191.00 344.0,186.00 426.0,182.00 508.0,181.00" fill="none" stroke="#a5bfff" stroke-width="1.5" stroke-linejoin="round"/>
 <polyline points="98.0,206.00 180.0,206.00 262.0,202.00 344.0,198.00 426.0,194.00 508.0,191.00" fill="none" stroke="#a5bfff" stroke-width="1.5" stroke-linejoin="round"/>
 <polyline points="98.0,206.00 180.0,206.00 262.0,202.00 344.0,186.00 426.0,179.00 508.0,177.00" fill="none" stroke="#a5bfff" stroke-width="1.5" stroke-linejoin="round"/>
 <polyline points="98.0,206.00 180.0,205.00 262.0,203.00 344.0,198.00 426.0,189.00 508.0,185.00" fill="none" stroke="#a5bfff" stroke-width="1.5" stroke-linejoin="round"/>
-<polyline points="98.0,206.00 180.0,205.75 262.0,199.50 344.0,192.00 426.0,186.00 508.0,183.50" fill="none" stroke="#6bf4c8" stroke-width="3.5" stroke-linejoin="round"/>
+<polyline points="98.0,206.00 180.0,205.00 262.0,198.00 344.0,193.00 426.0,187.00 508.0,183.00" fill="none" stroke="#a5bfff" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="98.0,206.00 180.0,205.60 262.0,199.20 344.0,192.20 426.0,186.20 508.0,183.40" fill="none" stroke="#6bf4c8" stroke-width="3.5" stroke-linejoin="round"/>
 <circle cx="98.0" cy="206.00" r="4" fill="#6bf4c8"/>
-<circle cx="180.0" cy="205.75" r="4" fill="#6bf4c8"/>
-<circle cx="262.0" cy="199.50" r="4" fill="#6bf4c8"/>
-<circle cx="344.0" cy="192.00" r="4" fill="#6bf4c8"/>
-<circle cx="426.0" cy="186.00" r="4" fill="#6bf4c8"/>
-<circle cx="508.0" cy="183.50" r="4" fill="#6bf4c8"/>
+<circle cx="180.0" cy="205.60" r="4" fill="#6bf4c8"/>
+<circle cx="262.0" cy="199.20" r="4" fill="#6bf4c8"/>
+<circle cx="344.0" cy="192.20" r="4" fill="#6bf4c8"/>
+<circle cx="426.0" cy="186.20" r="4" fill="#6bf4c8"/>
+<circle cx="508.0" cy="183.40" r="4" fill="#6bf4c8"/>
 <rect x="575" y="107" width="514" height="187" rx="10" fill="#10263b"/>
 <text x="593" y="136" font-size="20" fill="#f3f8ff" text-anchor="start" font-weight="700">W0.1</text>
 <text x="626" y="261" font-size="15" fill="#b7cbe0" text-anchor="end" font-weight="400">0</text>

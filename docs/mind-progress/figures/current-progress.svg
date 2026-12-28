@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="235" viewBox="0 0 1120 235" font-family="Arial,sans-serif">
 <rect width="1120" height="235" rx="20" fill="#10263b"/>
-<g fill="#b7cbe0" font-size="19"><text x="36" y="41" letter-spacing="2">STAGE 1   /   EXPERIMENTS</text><text x="1084" y="41" text-anchor="end">Last result   28 Dec 2026  23:26 UTC</text></g>
-<g font-size="35" font-weight="bold"><text x="36" y="96" fill="#f3f8ff">32 of 52 complete<tspan dx="24" fill="#6bf4c8">61.5%</tspan></text><text x="1084" y="96" fill="#6bf4c8" text-anchor="end">About 3h 59m left</text></g>
+<g fill="#b7cbe0" font-size="19"><text x="36" y="41" letter-spacing="2">STAGE 1   /   EXPERIMENTS</text><text x="1084" y="41" text-anchor="end">Last result   28 Dec 2026  23:35 UTC</text></g>
+<g font-size="35" font-weight="bold"><text x="36" y="96" fill="#f3f8ff">33 of 52 complete<tspan dx="24" fill="#6bf4c8">63.5%</tspan></text><text x="1084" y="96" fill="#6bf4c8" text-anchor="end">About 3h 51m left</text></g>
 <rect x="36" y="125" width="1048" height="22" rx="11" fill="#29445c"/>
-<rect x="36" y="125" width="644.92" height="22" rx="11" fill="#6bf4c8"/>
-<g fill="#d4e4f4" font-size="21"><text x="36" y="199">Main   32/40<tspan dx="36">Longer   0/12</tspan></text><text x="1084" y="199" text-anchor="end">Estimated finish   29 Dec  03:25 UTC</text></g></svg>
+<rect x="36" y="125" width="665.08" height="22" rx="11" fill="#6bf4c8"/>
+<g fill="#d4e4f4" font-size="21"><text x="36" y="199">Main   33/40<tspan dx="36">Longer   0/12</tspan></text><text x="1084" y="199" text-anchor="end">Estimated finish   29 Dec  03:26 UTC</text></g></svg>
