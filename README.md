@@ -16,13 +16,28 @@ AWARE tests that question with controlled interventions in language models. A se
 
 A separate research track investigates learning, memory, adaptation and, ultimately, functional self-modelling in a small cognitive agent. An external language interface is planned for communication; it is not the cognitive core. The original LLM experiments below retain their original conclusions.
 
-[**Current Stage 1 results**](docs/mind-progress/current.md) · <!--stage1-->28/40 main evaluations · 0/12 longer evaluations · 150 training checkpoints<!--/stage1-->
+[**Current Stage 1 results**](docs/mind-progress/current.md) · <!--stage1-->28/40 main evaluations · 0/12 longer evaluations · 150 training checkpoints
 
-On seeds 1–3, NoP made 94% good choices after a change on each seed. The no-memory variant scored 57%, 57% and 58%. The comparison alone cannot isolate the effect of memory. [Original interim report](docs/mind-progress/2026-12-28.md).
+### Good choices after an environmental change
+
+| Configuration | Seed 1 | Seed 2 | Seed 3 | Seed 4 | Seed 5 |
+|---|---:|---:|---:|---:|---:|
+| Standard | 78% | 64% | 83% | 71% | — |
+| W0.1 | 88% | 91% | 85% | 88% | — |
+| W0.03 | 89% | 90% | 89% | 94% | — |
+| NoP | 94% | 94% | 94% | 93% | — |
+| Outcome only | 82% | 80% | 80% | — | — |
+| No memory | 57% | 57% | 58% | — | — |
+| Standard large batch | 51% | 52% | 51% | — | — |
+| NoP large batch | 92% | 90% | 89% | — | — |
+
+Each column shows one seed for the main runs. A dash marks an unavailable result. The scores alone cannot isolate the effect of memory. [Longer runs and full metrics](docs/mind-progress/current.md) · [Original interim report](docs/mind-progress/2026-12-28.md)
+
+<!--/stage1-->
 
 ![Seed 2 training checkpoints from updates 50 to 300](docs/assets/learning.gif)
 
-At update 300, NoP made 91% good choices and the no-memory variant made 57%. This animation uses [recorded training percentages](docs/mind-progress/data/training-seed-2.csv) from one seed. The 94% above comes from a separate adaptation evaluation. The public code covers the language-model experiments. The agent implementation is not included.
+At update 300, NoP made 91% good choices and the no-memory variant made 57%. This animation uses [recorded training percentages](docs/mind-progress/data/training-seed-2.csv) from one seed. The table above measures adaptation after a change in a separate evaluation. The public code covers the language-model experiments. The agent implementation is not included.
 
 ## Language-model experiments
 
