@@ -1,6 +1,6 @@
 # Plan 002: odd text or altered processing?
 
-**Status: proposal. Not preregistered, not run.** It becomes a preregistration when its settings are fixed on development data and committed, before the test split is generated.
+**Status: superseded on 28 December 2026 by [preregistration 002](PREREGISTRATION_002.md). Never run. Kept for the record.**
 
 ## Hypothesis
 

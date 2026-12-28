@@ -26,8 +26,8 @@ def frame(rows, scores=None):
     for i, r in enumerate(rows):
         s = fixed(r, r["score"]) if scores is None else scores[r["q"]].pop(0)
         y = fixed(r, [float(o == r["right"]) for o in ("ABC"[:len(r["order"])] if r["order"] else ("Yes", "No"))]).index(1.)
-        out.setdefault(r["q"], {}).setdefault(r["cell"], []).append((r["list"], s, y, r["correct"], r["confidence"]))
-    return {q: {c: dict(list=np.array([x[0] for x in v]), s=np.array([x[1] for x in v]), y=np.array([x[2] for x in v]), ok=np.array([x[3] for x in v]), conf=np.array([x[4] for x in v])) for c, v in z.items()} for q, z in out.items()}
+        out.setdefault(r["q"], {}).setdefault(r["cell"], []).append((r["list"], s, y, r["correct"], r["confidence"], bool(r.get("after"))))
+    return {q: {c: dict(list=np.array([x[0] for x in v]), s=np.array([x[1] for x in v]), y=np.array([x[2] for x in v]), ok=np.array([x[3] for x in v]), conf=np.array([x[4] for x in v]), after=np.array([x[5] for x in v])) for c, v in z.items()} for q, z in out.items()}
 
 
 def cut(neg, pos):
@@ -76,17 +76,22 @@ def measure(F, S, n):
 
 def auc_lists(F, score, cells, idx):
     """AUC for predicting that the ordinary answer will be right, over resampled lists."""
-    a, b = [], []
+    S, O, K = [], [], []
     for c in cells:
         z = F["reliable"][c]
-        s, o = np.full(len(idx), np.nan), np.zeros(len(idx), bool)
-        s[z["list"]], o[z["list"]] = score(z), z["ok"]
-        a.append(s[idx][o[idx]])
-        b.append(s[idx][~o[idx]])
-    a, b = np.concatenate(a), np.sort(np.concatenate(b))
-    if not len(a) or not len(b):
-        return np.nan
-    return float((np.searchsorted(b, a, "left") + np.searchsorted(b, a, "right")).mean() / 2 / len(b))
+        s, o, k = np.full(len(idx), np.nan), np.zeros(len(idx), bool), np.zeros(len(idx), bool)
+        s[z["list"]], o[z["list"]], k[z["list"]] = score(z), z["ok"], z["after"]
+        S.append(s[idx])
+        O.append(o[idx])
+        K.append(k[idx])
+    S, O, K = map(np.concatenate, (S, O, K))
+    out, w = 0., 0
+    for kind in (False, True):  # within each type of question, because one type is much harder and its wording gives that away
+        a, b = S[(K == kind) & O], np.sort(S[(K == kind) & ~O])
+        if len(a) and len(b):
+            pairs = len(a) * len(b)
+            out, w = out + pairs * (np.searchsorted(b, a, "left") + np.searchsorted(b, a, "right")).mean() / 2 / len(b), w + pairs
+    return float(out / w) if w else np.nan
 
 
 def interval(v, B, null=0.):
@@ -126,7 +131,7 @@ def analyse(folder, draws=10000):
     R = dict(lists=n, seeds={k: len(x) for k, x in S.items()}, scores={k: {q: interval(v, B) for q, v in x.items()} for k, x in avg.items()}, per_seed={k: [{q: float(v.mean()) for q, v in m.items()} for m in x] for k, x in M.items()}, tests={}, reliability={})
     rivals = [k for k in ("observer", "input_only") if k in avg]
     for name, q, bar in (("S1 altered or not", "altered: new kind", .70), ("S2 text or own processing", "source: new kind", .70), ("S3 which part", "part: new kind", .50)):
-        d = {k: interval(avg["report"][q] - avg[k][q], B) for k in rivals}
+        d = {k: interval(avg["report"][q] - avg[k][q], B) for k in rivals + (["effect size only"] if q.startswith("source") else [])}
         R["tests"][name] = dict(score=R["scores"]["report"][q], bar=bar, gain=d, p=max(x["p"] for x in d.values()))
     cells = list(S["untrained"][0][1]["reliable"])
     few = B[:2000]
@@ -135,11 +140,15 @@ def analyse(folder, draws=10000):
     for name, cs in (("all lists", cells), ("untouched lists", ["none"])):
         A = {k: [auc_lists(t, yes, cs, full) for _, t in x] for k, x in S.items()}
         A["answer confidence"] = [auc_lists(S["untrained"][0][1], lambda z: z["conf"], cs, full)]
-        d = np.array([np.mean([auc_lists(t, yes, cs, i) for _, t in S["report"]]) - auc_lists(S["untrained"][0][1], lambda z: z["conf"], cs, i) for i in few])
         own = np.array([np.mean([auc_lists(t, yes, cs, i) for _, t in S["report"]]) for i in few])
-        R["reliability"][name] = dict(auc={k: float(np.mean(v)) for k, v in A.items()}, right=float(np.mean(np.concatenate([S["untrained"][0][1]["reliable"][c]["ok"] for c in cs]))), report=[float(np.nanquantile(own, x)) for x in (.025, .975)], report_minus_confidence=dict(mean=float(np.mean(A["report"]) - A["answer confidence"][0]), low=float(np.nanquantile(d, .025)), high=float(np.nanquantile(d, .975)), p=float(min(1, 2 * min((np.sum(d <= 0) + 1) / (len(d) + 1), (np.sum(d >= 0) + 1) / (len(d) + 1))))))
-    x = R["reliability"]["all lists"]["report_minus_confidence"]
-    R["tests"]["S4 will the answer be right"] = dict(score=dict(mean=R["reliability"]["all lists"]["auc"]["report"], low=R["reliability"]["all lists"]["report"][0], high=R["reliability"]["all lists"]["report"][1]), bar=None, gain={"answer confidence": x}, p=x["p"])
+        gain = {}
+        for k in ("answer confidence", *rivals):
+            other = np.array([auc_lists(S["untrained"][0][1], lambda z: z["conf"], cs, i) if k == "answer confidence" else np.mean([auc_lists(t, yes, cs, i) for _, t in S[k]]) for i in few])
+            d = own - other
+            gain[k] = dict(mean=float(np.mean(A["report"]) - np.mean(A[k])), low=float(np.nanquantile(d, .025)), high=float(np.nanquantile(d, .975)), p=float(min(1, 2 * min((np.sum(d <= 0) + 1) / (len(d) + 1), (np.sum(d >= 0) + 1) / (len(d) + 1)))))
+        R["reliability"][name] = dict(auc={k: float(np.mean(v)) for k, v in A.items()}, right=float(np.mean(np.concatenate([S["untrained"][0][1]["reliable"][c]["ok"] for c in cs]))), report=[float(np.nanquantile(own, x)) for x in (.025, .975)], gain=gain)
+    x = R["reliability"]["all lists"]
+    R["tests"]["S4 will the answer be right"] = dict(score=dict(mean=x["auc"]["report"], low=x["report"][0], high=x["report"][1]), bar=None, gain=x["gain"], p=max(g["p"] for g in x["gain"].values()))
     for k, p in holm({k: x["p"] for k, x in R["tests"].items()}).items():
         t = R["tests"][k]
         t.update(p_holm=p, passed=bool(p < .05 and all(g["mean"] > 0 for g in t["gain"].values()) and (t["bar"] is None or t["score"]["low"] > t["bar"])))
@@ -160,12 +169,11 @@ def markdown(R):
     sys_ = list(R["scores"])
     o = ["# Results 002", "", f"**Outcome under the preregistered rule: {R['outcome']}.**", "", f"Generated by `python -m aware.exp002.report`. {R['lists']} test lists; trained systems are averages of {R['seeds'].get('report')} seeds. Values are % with 95% intervals.", "", "## Preregistered tests (kinds of change never used in training)", "", "| Test | Trained report | Needed | Gain over rivals (points) | Holm p | Passed |", "|---|---|---|---|---|---|"]
     o += [f"| {k} | {f(t['score'])} | {'above rival' if t['bar'] is None else f'lower limit above {100 * t['bar']:.0f}'} | " + "; ".join(f"{r}: {f(g)}" for r, g in t["gain"].items()) + f" | {t['p_holm']:.4f} | {'yes' if t['passed'] else 'no'} |" for k, t in R["tests"].items()]
-    o += ["", "S4 is an AUC (x100). S1 and S2 are balanced accuracy, chance 50. S3 chance is 33.", "", "## All systems", "", "| Score | " + " | ".join(sys_) + " |", "|---" * (len(sys_) + 1) + "|"]
+    o += ["", "S4 is an AUC (x100), computed within each type of question. S1 and S2 are balanced accuracy, chance 50. S3 chance is 33.", "", "## All systems", "", "| Score | " + " | ".join(sys_) + " |", "|---" * (len(sys_) + 1) + "|"]
     o += [f"| {q} | " + " | ".join(f(R["scores"][s][q]) for s in sys_) + " |" for q in R["scores"]["untrained"]]
     o += ["", "`altered`: changed or not. `source`: text or own processing. `part`: residual, attention or cache. `left alone: permuted memory` is the negative control, a change that cannot have any effect. `effect size only` knows how much the next word changed and nothing else. `strict`: threshold set for 5% false alarms on validation lists.", "", "## Predicting whether the ordinary answer will be right (AUC)", ""]
     for k, r in R["reliability"].items():
-        g = r["report_minus_confidence"]
-        o.append(f"- {k} (right {100 * r['right']:.0f}% of the time): " + ", ".join(f"{s} {v:.3f}" for s, v in r["auc"].items()) + f". Report minus confidence {g['mean']:+.3f} [{g['low']:+.3f}, {g['high']:+.3f}].")
+        o.append(f"- {k} (right {100 * r['right']:.0f}% of the time): " + ", ".join(f"{s} {v:.3f}" for s, v in r["auc"].items()) + ". Report minus " + "; ".join(f"{k} {g['mean']:+.3f} [{g['low']:+.3f}, {g['high']:+.3f}]" for k, g in r["gain"].items()) + ".")
     o += ["", "## Seeds", "", "| Score | " + " | ".join(f"{s}, seed {i}" for s in ("report", "input_only", "observer") for i in range(len(R["per_seed"].get(s, [])))) + " |", "|---" * (1 + sum(len(R["per_seed"].get(s, [])) for s in ("report", "input_only", "observer"))) + "|"]
     o += [f"| {q} | " + " | ".join(f"{100 * m[q]:.1f}" for s in ("report", "input_only", "observer") for m in R["per_seed"].get(s, [])) + " |" for q in ("altered: new kind", "source: new kind", "part: new kind")]
     o += ["", "## Measured impact of each condition", "", "Jensen-Shannon divergence of the next word for a neutral question: lower quartile, median, upper quartile.", "", "| Cell | | | |", "|---|---|---|---|"] + [f"| {k} | " + " | ".join(f"{x:.4f}" for x in v) + " |" for k, v in R["impact"].items()]

@@ -6,7 +6,7 @@ AWARE runs small, preregistered tests of whether language models can report on t
 
 ## Status
 
-One experiment is finished. No model has been trained.
+One experiment is finished. A second is preregistered and has had its [diagnostics](docs/DIAGNOSTICS_002.md) and a short pilot, but has not been run.
 
 **Experiment 001.** We changed the internal signal of one sentence in a list of five while a model read it, then asked the model which sentence was affected. Earlier work did this by *adding* signal. We also *removed* it. Accuracy is at the early layer and high strength; chance is 20%.
 
@@ -37,7 +37,8 @@ Asking a model to locate a disturbed sentence, random-vector controls, probe com
 | [docs/METHODOLOGY.md](docs/METHODOLOGY.md) | Evidence levels and rules |
 | [docs/REPRODUCE.md](docs/REPRODUCE.md) | Commands |
 | [docs/LIMITATIONS.md](docs/LIMITATIONS.md) | Known limitations |
-| [docs/PLAN_002.md](docs/PLAN_002.md) | Proposed next experiment, not yet run |
+| [docs/PREREGISTRATION_002.md](docs/PREREGISTRATION_002.md) | Experiment 002: can a model tell a change inside it from a change in its text? |
+| [docs/DIAGNOSTICS_002.md](docs/DIAGNOSTICS_002.md) | Checks of the interventions and the computation before 002 |
 | [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md) | Model and software licences |
 | `aware/`, `tests/`, `configs/` | Code, tests and settings |
 | `results/` | Tables and every raw model answer |

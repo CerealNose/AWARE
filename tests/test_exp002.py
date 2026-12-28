@@ -166,3 +166,15 @@ def test_recomputation_gives_the_same_gradient(L):
 def test_every_part_has_two_training_kinds_and_one_withheld():
     for part in ("residual", "attention", "cache", "text"):
         assert sorted(t for p, t in KINDS.values() if p == part) == [False, True, True]
+
+
+def test_question_type_alone_earns_nothing_for_reliability():
+    """One type is always harder. A score that only knows the type must be at chance."""
+    import numpy as np
+
+    from aware.exp002.report import auc_lists
+    r = np.random.default_rng(0)
+    after = r.random(400) < .5
+    F = {"reliable": {"none": dict(list=np.arange(400), ok=r.random(400) < np.where(after, .1, .9), after=after)}}
+    assert auc_lists(F, lambda z: -z["after"].astype(float), ["none"], np.arange(400)) == .5
+    assert auc_lists(F, lambda z: z["ok"].astype(float), ["none"], np.arange(400)) == 1.

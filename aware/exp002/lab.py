@@ -238,8 +238,6 @@ class Lab:
 def task(x, r, split):
     """An ordinary question with a one-digit answer, about the disturbed sentence half of the time."""
     i = x["target"] if x.get("target") is not None and r.random() < .5 else r.randrange(5)
-    if r.random() < .5 and i < 4:
-        return f"Which sentence comes right after the one that mentions the {x['nouns'][i]}? Reply with its number.", i + 1
     return f"Which sentence mentions the {x['nouns'][i]}? Reply with its number.", i
 
 

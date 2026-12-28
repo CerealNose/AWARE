@@ -52,7 +52,7 @@
  "rank": 8,
  "lr": 0.0005,
  "batch": 32,
- "steps": 0,
+ "steps": 280,
  "lists": {
   "dev": 60,
   "validation": 200,

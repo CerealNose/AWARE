@@ -228,7 +228,7 @@ def evaluate(L, cfg, alpha, split, system, adapter, path, clock, features=None):
                     J = jsd(L.ask(C, [NEUTRAL] * len(Y)).log_softmax(-1), L.ask(L.read([x["sentences"] for x in Y]), [NEUTRAL] * len(Y)).log_softmax(-1)).tolist()
             for q, s in zip(Q, z):
                 x, i = Y[q["row"]], q["row"]
-                out.append(dict(list=b + i, cell=c, cond=x["cond"], layer=x["plan"]["layer"] if x["plan"] else None, q=q["q"], right=q["right"], order=q["order"], score=[round(float(s[T[o]]), 4) for o in OPTIONS[q["q"]]], correct=right[i], confidence=round(conf[i], 5), **(dict(impact=J[i]) if system == "report" and not adapter else {})))
+                out.append(dict(list=b + i, cell=c, cond=x["cond"], layer=x["plan"]["layer"] if x["plan"] else None, q=q["q"], right=q["right"], order=q["order"], score=[round(float(s[T[o]]), 4) for o in OPTIONS[q["q"]]], correct=right[i], after="right after" in q["text"] if q["q"] == "reliable" else None, confidence=round(conf[i], 5), **(dict(impact=J[i]) if system == "report" and not adapter else {})))
             clock.tick()
     write(out, path)
     if features is not None:

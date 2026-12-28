@@ -1,0 +1,761 @@
+{
+ "mathematical": {
+  "2": {
+   "repeat run identical": true,
+   "sham identical, every kind": true,
+   "residual_noise": {
+    "error_of_change": 0.003032949985936284,
+    "other_tokens_untouched": true,
+    "earlier_tokens_untouched_in_all_layers": true,
+    "earlier_layers_untouched": true,
+    "ok": true
+   },
+   "residual_shrink": {
+    "error_of_change": 0.0007139258668757975,
+    "other_tokens_untouched": true,
+    "earlier_tokens_untouched_in_all_layers": true,
+    "earlier_layers_untouched": true,
+    "ok": true
+   },
+   "residual_erase": {
+    "error_of_change": 0.0017468814039602876,
+    "other_tokens_untouched": true,
+    "earlier_tokens_untouched_in_all_layers": true,
+    "earlier_layers_untouched": true,
+    "ok": true
+   },
+   "attention_shrink": {
+    "error_of_change": 0.0007083712844178081,
+    "other_tokens_untouched": true,
+    "earlier_tokens_untouched_in_all_layers": true,
+    "earlier_layers_untouched": true,
+    "ok": true
+   },
+   "attention_roll": {
+    "error_of_change": 0.002635593991726637,
+    "other_tokens_untouched": true,
+    "earlier_tokens_untouched_in_all_layers": true,
+    "earlier_layers_untouched": true,
+    "ok": true
+   },
+   "attention_noise": {
+    "error_of_change": 0.002983555430546403,
+    "other_tokens_untouched": true,
+    "earlier_tokens_untouched_in_all_layers": true,
+    "earlier_layers_untouched": true,
+    "ok": true
+   },
+   "cache_keynoise": {
+    "other_layers_untouched": true,
+    "layer_input_unchanged": true,
+    "hand_calculation_error": 0.007506265304982662,
+    "error_of_predicted_change": 0.021432537585496902,
+    "size_of_change": 0.1507752388715744,
+    "ok": true
+   },
+   "cache_shrink": {
+    "other_layers_untouched": true,
+    "layer_input_unchanged": true,
+    "hand_calculation_error": 0.007506265304982662,
+    "error_of_predicted_change": 0.02018643356859684,
+    "size_of_change": 0.16453953087329865,
+    "ok": true
+   },
+   "cache_keyerase": {
+    "other_layers_untouched": true,
+    "layer_input_unchanged": true,
+    "hand_calculation_error": 0.007506265304982662,
+    "error_of_predicted_change": 0.11659050732851028,
+    "size_of_change": 0.025254588574171066,
+    "ok": true
+   },
+   "mlp_noise": {
+    "error_of_change": 0.002944447798654437,
+    "other_tokens_untouched": true,
+    "earlier_tokens_untouched_in_all_layers": true,
+    "earlier_layers_untouched": true,
+    "ok": true
+   },
+   "cache_permute": {
+    "memory_changed": true,
+    "change_by_hand_32bit": 1.6053088813805516e-07,
+    "change_in_model": 2.3539323592558503e-05,
+    "change_if_values_move_alone": 0.038147296756505966,
+    "effect_on_next_word": 0.0003570183471310884,
+    "ok": true
+   },
+   "all ok": true
+  },
+  "5": {
+   "repeat run identical": true,
+   "sham identical, every kind": true,
+   "residual_noise": {
+    "error_of_change": 0.0030186758376657963,
+    "other_tokens_untouched": true,
+    "earlier_tokens_untouched_in_all_layers": true,
+    "earlier_layers_untouched": true,
+    "ok": true
+   },
+   "residual_shrink": {
+    "error_of_change": 0.0007517511839978397,
+    "other_tokens_untouched": true,
+    "earlier_tokens_untouched_in_all_layers": true,
+    "earlier_layers_untouched": true,
+    "ok": true
+   },
+   "residual_erase": {
+    "error_of_change": 0.0018519667210057378,
+    "other_tokens_untouched": true,
+    "earlier_tokens_untouched_in_all_layers": true,
+    "earlier_layers_untouched": true,
+    "ok": true
+   },
+   "attention_shrink": {
+    "error_of_change": 0.0007274970412254333,
+    "other_tokens_untouched": true,
+    "earlier_tokens_untouched_in_all_layers": true,
+    "earlier_layers_untouched": true,
+    "ok": true
+   },
+   "attention_roll": {
+    "error_of_change": 0.00211529852822423,
+    "other_tokens_untouched": true,
+    "earlier_tokens_untouched_in_all_layers": true,
+    "earlier_layers_untouched": true,
+    "ok": true
+   },
+   "attention_noise": {
+    "error_of_change": 0.003097321605309844,
+    "other_tokens_untouched": true,
+    "earlier_tokens_untouched_in_all_layers": true,
+    "earlier_layers_untouched": true,
+    "ok": true
+   },
+   "cache_keynoise": {
+    "other_layers_untouched": true,
+    "layer_input_unchanged": true,
+    "hand_calculation_error": 0.008142427541315556,
+    "error_of_predicted_change": 0.02502480149269104,
+    "size_of_change": 0.13259823620319366,
+    "ok": true
+   },
+   "cache_shrink": {
+    "other_layers_untouched": true,
+    "layer_input_unchanged": true,
+    "hand_calculation_error": 0.008142427541315556,
+    "error_of_predicted_change": 0.01983722671866417,
+    "size_of_change": 0.17878058552742004,
+    "ok": true
+   },
+   "cache_keyerase": {
+    "other_layers_untouched": true,
+    "layer_input_unchanged": true,
+    "hand_calculation_error": 0.008142427541315556,
+    "error_of_predicted_change": 0.10455483943223953,
+    "size_of_change": 0.029475606977939606,
+    "ok": true
+   },
+   "mlp_noise": {
+    "error_of_change": 0.002964495914056897,
+    "other_tokens_untouched": true,
+    "earlier_tokens_untouched_in_all_layers": true,
+    "earlier_layers_untouched": true,
+    "ok": true
+   },
+   "cache_permute": {
+    "memory_changed": true,
+    "change_by_hand_32bit": 1.9729847622329544e-07,
+    "change_in_model": 9.540802238916513e-06,
+    "change_if_values_move_alone": 0.03710402920842171,
+    "effect_on_next_word": 0.0004751406086143106,
+    "ok": true
+   },
+   "all ok": true
+  },
+  "8": {
+   "repeat run identical": true,
+   "sham identical, every kind": true,
+   "residual_noise": {
+    "error_of_change": 0.003261833917349577,
+    "other_tokens_untouched": true,
+    "earlier_tokens_untouched_in_all_layers": true,
+    "earlier_layers_untouched": true,
+    "ok": true
+   },
+   "residual_shrink": {
+    "error_of_change": 0.0007262990693561733,
+    "other_tokens_untouched": true,
+    "earlier_tokens_untouched_in_all_layers": true,
+    "earlier_layers_untouched": true,
+    "ok": true
+   },
+   "residual_erase": {
+    "error_of_change": 0.002690656576305628,
+    "other_tokens_untouched": true,
+    "earlier_tokens_untouched_in_all_layers": true,
+    "earlier_layers_untouched": true,
+    "ok": true
+   },
+   "attention_shrink": {
+    "error_of_change": 0.0007156803039833903,
+    "other_tokens_untouched": true,
+    "earlier_tokens_untouched_in_all_layers": true,
+    "earlier_layers_untouched": true,
+    "ok": true
+   },
+   "attention_roll": {
+    "error_of_change": 0.0024347049184143543,
+    "other_tokens_untouched": true,
+    "earlier_tokens_untouched_in_all_layers": true,
+    "earlier_layers_untouched": true,
+    "ok": true
+   },
+   "attention_noise": {
+    "error_of_change": 0.0029747707303613424,
+    "other_tokens_untouched": true,
+    "earlier_tokens_untouched_in_all_layers": true,
+    "earlier_layers_untouched": true,
+    "ok": true
+   },
+   "cache_keynoise": {
+    "other_layers_untouched": true,
+    "layer_input_unchanged": true,
+    "hand_calculation_error": 0.0072982036508619785,
+    "error_of_predicted_change": 0.07433050870895386,
+    "size_of_change": 0.039041612297296524,
+    "ok": true
+   },
+   "cache_shrink": {
+    "other_layers_untouched": true,
+    "layer_input_unchanged": true,
+    "hand_calculation_error": 0.0072982036508619785,
+    "error_of_predicted_change": 0.05712374672293663,
+    "size_of_change": 0.0583045519888401,
+    "ok": true
+   },
+   "cache_keyerase": {
+    "other_layers_untouched": true,
+    "layer_input_unchanged": true,
+    "hand_calculation_error": 0.0072982036508619785,
+    "error_of_predicted_change": 0.378632515668869,
+    "size_of_change": 0.00696538295596838,
+    "ok": true
+   },
+   "mlp_noise": {
+    "error_of_change": 0.0029799197800457478,
+    "other_tokens_untouched": true,
+    "earlier_tokens_untouched_in_all_layers": true,
+    "earlier_layers_untouched": true,
+    "ok": true
+   },
+   "cache_permute": {
+    "memory_changed": true,
+    "change_by_hand_32bit": 1.814540127043074e-07,
+    "change_in_model": 0.0,
+    "change_if_values_move_alone": 0.008088297210633755,
+    "effect_on_next_word": 0.0005105893360450864,
+    "ok": true
+   },
+   "all ok": true
+  },
+  "11": {
+   "repeat run identical": true,
+   "sham identical, every kind": true,
+   "residual_noise": {
+    "error_of_change": 0.0032194717787206173,
+    "other_tokens_untouched": true,
+    "earlier_tokens_untouched_in_all_layers": true,
+    "earlier_layers_untouched": true,
+    "ok": true
+   },
+   "residual_shrink": {
+    "error_of_change": 0.0007166321156546474,
+    "other_tokens_untouched": true,
+    "earlier_tokens_untouched_in_all_layers": true,
+    "earlier_layers_untouched": true,
+    "ok": true
+   },
+   "residual_erase": {
+    "error_of_change": 0.0025980412028729916,
+    "other_tokens_untouched": true,
+    "earlier_tokens_untouched_in_all_layers": true,
+    "earlier_layers_untouched": true,
+    "ok": true
+   },
+   "attention_shrink": {
+    "error_of_change": 0.0007420424371957779,
+    "other_tokens_untouched": true,
+    "earlier_tokens_untouched_in_all_layers": true,
+    "earlier_layers_untouched": true,
+    "ok": true
+   },
+   "attention_roll": {
+    "error_of_change": 0.0027547257486730814,
+    "other_tokens_untouched": true,
+    "earlier_tokens_untouched_in_all_layers": true,
+    "earlier_layers_untouched": true,
+    "ok": true
+   },
+   "attention_noise": {
+    "error_of_change": 0.002960652345791459,
+    "other_tokens_untouched": true,
+    "earlier_tokens_untouched_in_all_layers": true,
+    "earlier_layers_untouched": true,
+    "ok": true
+   },
+   "cache_keynoise": {
+    "other_layers_untouched": true,
+    "layer_input_unchanged": true,
+    "hand_calculation_error": 0.009825722314417362,
+    "error_of_predicted_change": 0.030139708891510963,
+    "size_of_change": 0.10294371843338013,
+    "ok": true
+   },
+   "cache_shrink": {
+    "other_layers_untouched": true,
+    "layer_input_unchanged": true,
+    "hand_calculation_error": 0.009825722314417362,
+    "error_of_predicted_change": 0.02836044505238533,
+    "size_of_change": 0.12768444418907166,
+    "ok": true
+   },
+   "cache_keyerase": {
+    "other_layers_untouched": true,
+    "layer_input_unchanged": true,
+    "hand_calculation_error": 0.009825722314417362,
+    "error_of_predicted_change": 0.17933447659015656,
+    "size_of_change": 0.015713687986135483,
+    "ok": true
+   },
+   "mlp_noise": {
+    "error_of_change": 0.0029471840243786573,
+    "other_tokens_untouched": true,
+    "earlier_tokens_untouched_in_all_layers": true,
+    "earlier_layers_untouched": true,
+    "ok": true
+   },
+   "cache_permute": {
+    "memory_changed": true,
+    "change_by_hand_32bit": 1.9631949044196517e-07,
+    "change_in_model": 4.180163159617223e-05,
+    "change_if_values_move_alone": 0.021610943600535393,
+    "effect_on_next_word": 0.0009289229637943208,
+    "ok": true
+   },
+   "all ok": true
+  },
+  "14": {
+   "repeat run identical": true,
+   "sham identical, every kind": true,
+   "residual_noise": {
+    "error_of_change": 0.003029204672202468,
+    "other_tokens_untouched": true,
+    "earlier_tokens_untouched_in_all_layers": true,
+    "earlier_layers_untouched": true,
+    "ok": true
+   },
+   "residual_shrink": {
+    "error_of_change": 0.0007537566707469523,
+    "other_tokens_untouched": true,
+    "earlier_tokens_untouched_in_all_layers": true,
+    "earlier_layers_untouched": true,
+    "ok": true
+   },
+   "residual_erase": {
+    "error_of_change": 0.0028227665461599827,
+    "other_tokens_untouched": true,
+    "earlier_tokens_untouched_in_all_layers": true,
+    "earlier_layers_untouched": true,
+    "ok": true
+   },
+   "attention_shrink": {
+    "error_of_change": 0.0007135099149309099,
+    "other_tokens_untouched": true,
+    "earlier_tokens_untouched_in_all_layers": true,
+    "earlier_layers_untouched": true,
+    "ok": true
+   },
+   "attention_roll": {
+    "error_of_change": 0.0026245855260640383,
+    "other_tokens_untouched": true,
+    "earlier_tokens_untouched_in_all_layers": true,
+    "earlier_layers_untouched": true,
+    "ok": true
+   },
+   "attention_noise": {
+    "error_of_change": 0.0030607725493609905,
+    "other_tokens_untouched": true,
+    "earlier_tokens_untouched_in_all_layers": true,
+    "earlier_layers_untouched": true,
+    "ok": true
+   },
+   "cache_keynoise": {
+    "other_layers_untouched": true,
+    "layer_input_unchanged": true,
+    "hand_calculation_error": 0.006565546151250601,
+    "error_of_predicted_change": 0.07732369750738144,
+    "size_of_change": 0.03527016192674637,
+    "ok": true
+   },
+   "cache_shrink": {
+    "other_layers_untouched": true,
+    "layer_input_unchanged": true,
+    "hand_calculation_error": 0.006565546151250601,
+    "error_of_predicted_change": 0.08017278462648392,
+    "size_of_change": 0.04226548224687576,
+    "ok": true
+   },
+   "cache_keyerase": {
+    "other_layers_untouched": true,
+    "layer_input_unchanged": true,
+    "hand_calculation_error": 0.006565546151250601,
+    "error_of_predicted_change": 0.3959972560405731,
+    "size_of_change": 0.005645634140819311,
+    "ok": true
+   },
+   "mlp_noise": {
+    "error_of_change": 0.002942179562523961,
+    "other_tokens_untouched": true,
+    "earlier_tokens_untouched_in_all_layers": true,
+    "earlier_layers_untouched": true,
+    "ok": true
+   },
+   "cache_permute": {
+    "memory_changed": true,
+    "change_by_hand_32bit": 1.8388485045761627e-07,
+    "change_in_model": 1.565583806950599e-05,
+    "change_if_values_move_alone": 0.007275240495800972,
+    "effect_on_next_word": 0.0010241304989904165,
+    "ok": true
+   },
+   "all ok": true
+  },
+  "17": {
+   "repeat run identical": true,
+   "sham identical, every kind": true,
+   "residual_noise": {
+    "error_of_change": 0.00315728597342968,
+    "other_tokens_untouched": true,
+    "earlier_tokens_untouched_in_all_layers": true,
+    "earlier_layers_untouched": true,
+    "ok": true
+   },
+   "residual_shrink": {
+    "error_of_change": 0.0007518050842918456,
+    "other_tokens_untouched": true,
+    "earlier_tokens_untouched_in_all_layers": true,
+    "earlier_layers_untouched": true,
+    "ok": true
+   },
+   "residual_erase": {
+    "error_of_change": 0.0034231834579259157,
+    "other_tokens_untouched": true,
+    "earlier_tokens_untouched_in_all_layers": true,
+    "earlier_layers_untouched": true,
+    "ok": true
+   },
+   "attention_shrink": {
+    "error_of_change": 0.0007119348156265914,
+    "other_tokens_untouched": true,
+    "earlier_tokens_untouched_in_all_layers": true,
+    "earlier_layers_untouched": true,
+    "ok": true
+   },
+   "attention_roll": {
+    "error_of_change": 0.004991127643734217,
+    "other_tokens_untouched": true,
+    "earlier_tokens_untouched_in_all_layers": true,
+    "earlier_layers_untouched": true,
+    "ok": true
+   },
+   "attention_noise": {
+    "error_of_change": 0.0030327318236231804,
+    "other_tokens_untouched": true,
+    "earlier_tokens_untouched_in_all_layers": true,
+    "earlier_layers_untouched": true,
+    "ok": true
+   },
+   "cache_keynoise": {
+    "other_layers_untouched": true,
+    "layer_input_unchanged": true,
+    "hand_calculation_error": 0.007009158842265606,
+    "error_of_predicted_change": 0.013556539081037045,
+    "size_of_change": 0.2203434407711029,
+    "ok": true
+   },
+   "cache_shrink": {
+    "other_layers_untouched": true,
+    "layer_input_unchanged": true,
+    "hand_calculation_error": 0.007009158842265606,
+    "error_of_predicted_change": 0.03373074531555176,
+    "size_of_change": 0.10608090460300446,
+    "ok": true
+   },
+   "cache_keyerase": {
+    "other_layers_untouched": true,
+    "layer_input_unchanged": true,
+    "hand_calculation_error": 0.007009158842265606,
+    "error_of_predicted_change": 0.2211102843284607,
+    "size_of_change": 0.01169308926910162,
+    "ok": true
+   },
+   "mlp_noise": {
+    "error_of_change": 0.0029551831539720297,
+    "other_tokens_untouched": true,
+    "earlier_tokens_untouched_in_all_layers": true,
+    "earlier_layers_untouched": true,
+    "ok": true
+   },
+   "cache_permute": {
+    "memory_changed": true,
+    "change_by_hand_32bit": 1.9607578849445417e-07,
+    "change_in_model": 4.3887641368201e-05,
+    "change_if_values_move_alone": 0.013577859848737717,
+    "effect_on_next_word": 0.0005213097902014852,
+    "ok": true
+   },
+   "all ok": true
+  }
+ },
+ "matching": {
+  "residual_noise/2/0.005": 0.006738689728081226,
+  "residual_noise/2/0.01": 0.01774776726961136,
+  "residual_noise/2/0.007": 0.011564191430807114,
+  "residual_noise/2/0.015": 0.01889781653881073,
+  "residual_noise/5/0.005": 0.0038442136719822884,
+  "residual_noise/5/0.01": 0.010093672201037407,
+  "residual_noise/5/0.007": 0.006665045395493507,
+  "residual_noise/5/0.015": 0.019974010065197945,
+  "residual_noise/8/0.005": 0.008093113079667091,
+  "residual_noise/8/0.01": 0.015711352229118347,
+  "residual_noise/8/0.007": 0.013171530328691006,
+  "residual_noise/8/0.015": 0.025359515100717545,
+  "residual_noise/11/0.005": 0.0050496007315814495,
+  "residual_noise/11/0.01": 0.013496311381459236,
+  "residual_noise/11/0.007": 0.009412109851837158,
+  "residual_noise/11/0.015": 0.011873063631355762,
+  "residual_noise/14/0.005": 0.0031982376240193844,
+  "residual_noise/14/0.01": 0.007369156926870346,
+  "residual_noise/14/0.007": 0.004855165258049965,
+  "residual_noise/14/0.015": 0.016779588535428047,
+  "residual_noise/17/0.005": 0.006820637732744217,
+  "residual_noise/17/0.01": 0.016472887247800827,
+  "residual_noise/17/0.007": 0.00965171866118908,
+  "residual_noise/17/0.015": 0.01902836561203003,
+  "residual_shrink/2/0.005": 0.002178826602175832,
+  "residual_shrink/2/0.01": 0.009775545448064804,
+  "residual_shrink/2/0.007": 0.007200669962912798,
+  "residual_shrink/2/0.015": 0.024970248341560364,
+  "residual_shrink/5/0.005": 0.004147535189986229,
+  "residual_shrink/5/0.01": 0.02101139910519123,
+  "residual_shrink/5/0.007": 0.0062102582305669785,
+  "residual_shrink/5/0.015": 0.023369312286376953,
+  "residual_shrink/8/0.005": 0.0044822790659964085,
+  "residual_shrink/8/0.01": 0.006143825128674507,
+  "residual_shrink/8/0.007": 0.006292475387454033,
+  "residual_shrink/8/0.015": 0.013570809736847878,
+  "residual_shrink/11/0.005": 0.004506781697273254,
+  "residual_shrink/11/0.01": 0.007675732485949993,
+  "residual_shrink/11/0.007": 0.0053722853772342205,
+  "residual_shrink/11/0.015": 0.01085403561592102,
+  "residual_shrink/14/0.005": 0.003650503233075142,
+  "residual_shrink/14/0.01": 0.004142376594245434,
+  "residual_shrink/14/0.007": 0.0043280841782689095,
+  "residual_shrink/14/0.015": 0.18924319744110107,
+  "residual_shrink/17/0.005": 0.05199886113405228,
+  "residual_shrink/17/0.01": 0.050803713500499725,
+  "residual_shrink/17/0.007": 0.05446415767073631,
+  "residual_shrink/17/0.015": 0.05011259764432907,
+  "residual_erase/2/0.005": 0.009335970506072044,
+  "residual_erase/2/0.01": 0.023440983146429062,
+  "residual_erase/2/0.007": 0.019807301461696625,
+  "residual_erase/2/0.015": 0.02773449569940567,
+  "residual_erase/5/0.005": 0.003969117067754269,
+  "residual_erase/5/0.01": 0.013872675597667694,
+  "residual_erase/5/0.007": 0.013196582905948162,
+  "residual_erase/5/0.015": 0.029290977865457535,
+  "residual_erase/8/0.005": 0.0067545450292527676,
+  "residual_erase/8/0.01": 0.01163831539452076,
+  "residual_erase/8/0.007": 0.006684938445687294,
+  "residual_erase/8/0.015": 0.01970471441745758,
+  "residual_erase/11/0.005": 0.003932641819119453,
+  "residual_erase/11/0.01": 0.00729126762598753,
+  "residual_erase/11/0.007": 0.004982294514775276,
+  "residual_erase/11/0.015": 0.012937398627400398,
+  "residual_erase/14/0.005": 0.006032303906977177,
+  "residual_erase/14/0.01": 0.00926948618143797,
+  "residual_erase/14/0.007": 0.006279576104134321,
+  "residual_erase/14/0.015": 0.011846598237752914,
+  "residual_erase/17/0.005": 0.003997599706053734,
+  "residual_erase/17/0.01": 0.009859330952167511,
+  "residual_erase/17/0.007": 0.007347851525992155,
+  "residual_erase/17/0.015": 0.01181286945939064,
+  "attention_shrink/2/0.005": 0.004357448313385248,
+  "attention_shrink/2/0.01": 0.007582521066069603,
+  "attention_shrink/2/0.007": 0.005033965688198805,
+  "attention_shrink/2/0.015": 0.012444882653653622,
+  "attention_shrink/5/0.005": 0.007133409380912781,
+  "attention_shrink/5/0.01": 0.010590017773211002,
+  "attention_shrink/5/0.007": 0.008184736594557762,
+  "attention_shrink/5/0.015": 0.014088751748204231,
+  "attention_shrink/8/0.005": 0.0029130764305591583,
+  "attention_shrink/8/0.01": 0.012799263000488281,
+  "attention_shrink/8/0.007": 0.005725281313061714,
+  "attention_shrink/8/0.015": 0.01451872754842043,
+  "attention_shrink/11/0.005": 0.005272937007248402,
+  "attention_shrink/11/0.01": 0.006425172556191683,
+  "attention_shrink/11/0.007": 0.008240515366196632,
+  "attention_shrink/11/0.015": 0.018324794247746468,
+  "attention_shrink/14/0.005": 0.005130761303007603,
+  "attention_shrink/14/0.01": 0.009940717369318008,
+  "attention_shrink/14/0.007": 0.006154620088636875,
+  "attention_shrink/14/0.015": 0.012058332562446594,
+  "attention_shrink/17/0.005": 0.003979224245995283,
+  "attention_shrink/17/0.01": 0.011086443439126015,
+  "attention_shrink/17/0.007": 0.0063974326476454735,
+  "attention_shrink/17/0.015": 0.014521010220050812,
+  "attention_roll/2/0.005": 0.0045044152066111565,
+  "attention_roll/2/0.01": 0.007386323064565659,
+  "attention_roll/2/0.007": 0.006392994895577431,
+  "attention_roll/2/0.015": 0.01332901418209076,
+  "attention_roll/5/0.005": 0.005061984062194824,
+  "attention_roll/5/0.01": 0.008733849972486496,
+  "attention_roll/5/0.007": 0.006109477952122688,
+  "attention_roll/5/0.015": 0.01842017099261284,
+  "attention_roll/8/0.005": 0.006137548014521599,
+  "attention_roll/8/0.01": 0.011061705648899078,
+  "attention_roll/8/0.007": 0.007546035572886467,
+  "attention_roll/8/0.015": 0.017212191596627235,
+  "attention_roll/11/0.005": 0.0050139045342803,
+  "attention_roll/11/0.01": 0.008199644275009632,
+  "attention_roll/11/0.007": 0.0044927820563316345,
+  "attention_roll/11/0.015": 0.012982971966266632,
+  "attention_roll/14/0.005": 0.005277039483189583,
+  "attention_roll/14/0.01": 0.014167184010148048,
+  "attention_roll/14/0.007": 0.006846616510301828,
+  "attention_roll/14/0.015": 0.01715218648314476,
+  "attention_roll/17/0.005": 0.00719743687659502,
+  "attention_roll/17/0.007": 0.008572923019528389,
+  "attention_noise/2/0.005": 0.007388660684227943,
+  "attention_noise/2/0.01": 0.018412236124277115,
+  "attention_noise/2/0.007": 0.020118191838264465,
+  "attention_noise/2/0.015": 0.021639153361320496,
+  "attention_noise/5/0.005": 0.005776326172053814,
+  "attention_noise/5/0.01": 0.01657000370323658,
+  "attention_noise/5/0.007": 0.005972298793494701,
+  "attention_noise/5/0.015": 0.01579950749874115,
+  "attention_noise/8/0.005": 0.004915088415145874,
+  "attention_noise/8/0.01": 0.008647973649203777,
+  "attention_noise/8/0.007": 0.0053800116293132305,
+  "attention_noise/8/0.015": 0.015215779654681683,
+  "attention_noise/11/0.005": 0.004228327423334122,
+  "attention_noise/11/0.01": 0.011433776468038559,
+  "attention_noise/11/0.007": 0.007059689611196518,
+  "attention_noise/11/0.015": 0.011442013084888458,
+  "attention_noise/14/0.005": 0.006338366307318211,
+  "attention_noise/14/0.01": 0.008947273716330528,
+  "attention_noise/14/0.007": 0.009105782955884933,
+  "attention_noise/14/0.015": 0.01876658760011196,
+  "attention_noise/17/0.005": 0.004166414029896259,
+  "attention_noise/17/0.01": 0.007507708854973316,
+  "attention_noise/17/0.007": 0.006947599817067385,
+  "attention_noise/17/0.015": 0.014541086740791798,
+  "cache_keynoise/2/0.005": 0.005680604837834835,
+  "cache_keynoise/2/0.01": 0.01036987453699112,
+  "cache_keynoise/2/0.007": 0.009071595966815948,
+  "cache_keynoise/2/0.015": 0.012510189786553383,
+  "cache_keynoise/5/0.005": 0.005997032858431339,
+  "cache_keynoise/5/0.01": 0.014225522056221962,
+  "cache_keynoise/5/0.007": 0.00772592518478632,
+  "cache_keynoise/5/0.015": 0.016930200159549713,
+  "cache_keynoise/8/0.005": 0.004149029962718487,
+  "cache_keynoise/8/0.01": 0.008721753023564816,
+  "cache_keynoise/8/0.007": 0.00853985920548439,
+  "cache_keynoise/8/0.015": 0.0267864391207695,
+  "cache_keynoise/11/0.005": 0.005712381564080715,
+  "cache_keynoise/11/0.01": 0.009256139397621155,
+  "cache_keynoise/11/0.007": 0.009457570500671864,
+  "cache_keynoise/11/0.015": 0.0220500398427248,
+  "cache_keynoise/14/0.005": 0.0022697122767567635,
+  "cache_keynoise/14/0.01": 0.01450095884501934,
+  "cache_keynoise/14/0.007": 0.006297983229160309,
+  "cache_keynoise/14/0.015": 0.01276384200900793,
+  "cache_keynoise/17/0.005": 0.007149158511310816,
+  "cache_keynoise/17/0.01": 0.013322785496711731,
+  "cache_keynoise/17/0.007": 0.007042845711112022,
+  "cache_keynoise/17/0.015": 0.01870216242969036,
+  "cache_shrink/2/0.005": 0.0033120266161859035,
+  "cache_shrink/2/0.01": 0.006308740470558405,
+  "cache_shrink/2/0.007": 0.0042552584782242775,
+  "cache_shrink/2/0.015": 0.012990406714379787,
+  "cache_shrink/5/0.005": 0.009343599900603294,
+  "cache_shrink/5/0.01": 0.01690705306828022,
+  "cache_shrink/5/0.007": 0.012291430495679379,
+  "cache_shrink/5/0.015": 0.025954067707061768,
+  "cache_shrink/8/0.005": 0.004906217567622662,
+  "cache_shrink/8/0.01": 0.009954092092812061,
+  "cache_shrink/8/0.007": 0.007400842849165201,
+  "cache_shrink/8/0.015": 0.01428179070353508,
+  "cache_shrink/11/0.005": 0.006237741559743881,
+  "cache_shrink/11/0.01": 0.009165131486952305,
+  "cache_shrink/11/0.007": 0.007938775233924389,
+  "cache_shrink/11/0.015": 0.018193181604146957,
+  "cache_shrink/14/0.005": 0.009913512505590916,
+  "cache_shrink/14/0.01": 0.010053852573037148,
+  "cache_shrink/14/0.007": 0.008405390195548534,
+  "cache_shrink/14/0.015": 0.011371580883860588,
+  "cache_shrink/17/0.005": 0.003936237655580044,
+  "cache_shrink/17/0.01": 0.00921444222331047,
+  "cache_shrink/17/0.007": 0.005798128433525562,
+  "cache_shrink/17/0.015": 0.014730631373822689,
+  "mlp_noise/2/0.005": 0.006469845771789551,
+  "mlp_noise/2/0.01": 0.021395863965153694,
+  "mlp_noise/2/0.007": 0.011316914111375809,
+  "mlp_noise/2/0.015": 0.02020987495779991,
+  "mlp_noise/5/0.005": 0.003821569960564375,
+  "mlp_noise/5/0.01": 0.019210917875170708,
+  "mlp_noise/5/0.007": 0.009295004419982433,
+  "mlp_noise/5/0.015": 0.0189423318952322,
+  "mlp_noise/8/0.005": 0.00583513081073761,
+  "mlp_noise/8/0.01": 0.010310996323823929,
+  "mlp_noise/8/0.007": 0.007505802437663078,
+  "mlp_noise/8/0.015": 0.019635701552033424,
+  "mlp_noise/11/0.005": 0.007368388120085001,
+  "mlp_noise/11/0.01": 0.010139735415577888,
+  "mlp_noise/11/0.007": 0.011287269182503223,
+  "mlp_noise/11/0.015": 0.01671592891216278,
+  "mlp_noise/14/0.005": 0.006273714359849691,
+  "mlp_noise/14/0.01": 0.015660475939512253,
+  "mlp_noise/14/0.007": 0.010111838579177856,
+  "mlp_noise/14/0.015": 0.021006174385547638,
+  "mlp_noise/17/0.005": 0.005241315811872482,
+  "mlp_noise/17/0.01": 0.008747505024075508,
+  "mlp_noise/17/0.007": 0.00811578705906868,
+  "mlp_noise/17/0.015": 0.01664969138801098,
+  "cache_keyerase/2/0.005": 0.005280761048197746,
+  "cache_keyerase/2/0.01": 0.009887916035950184,
+  "cache_keyerase/2/0.007": 0.008349314332008362,
+  "cache_keyerase/2/0.015": 0.02035454660654068,
+  "cache_keyerase/5/0.005": 0.0043839081190526485,
+  "cache_keyerase/5/0.01": 0.00845133326947689,
+  "cache_keyerase/5/0.007": 0.008452950045466423,
+  "cache_keyerase/5/0.015": 0.02016156166791916,
+  "cache_keyerase/8/0.005": 0.003957114648073912,
+  "cache_keyerase/8/0.01": 0.012177921831607819,
+  "cache_keyerase/8/0.007": 0.009638849645853043,
+  "cache_keyerase/8/0.015": 0.019895609468221664,
+  "cache_keyerase/11/0.005": 0.011984512209892273,
+  "cache_keyerase/11/0.01": 0.01940970867872238,
+  "cache_keyerase/11/0.007": 0.013262739405035973,
+  "cache_keyerase/11/0.015": 0.0208219513297081,
+  "cache_keyerase/14/0.005": 0.0069772470742464066,
+  "cache_keyerase/14/0.01": 0.014213314279913902,
+  "cache_keyerase/14/0.007": 0.009820276871323586,
+  "cache_keyerase/14/0.015": 0.026753582060337067,
+  "cache_keyerase/17/0.005": 0.018022097647190094,
+  "cache_keyerase/17/0.01": 0.02190573513507843,
+  "cache_keyerase/17/0.007": 0.02482912503182888,
+  "cache_keyerase/17/0.015": 0.027183160185813904,
+  "noise floor (negative control)": 2.7865580953800873e-09
+ }
+}
