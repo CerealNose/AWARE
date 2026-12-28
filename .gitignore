@@ -11,3 +11,9 @@ __pycache__/
 .env
 results/**/raw/*.npz
 _superseded/
+local/
+Local_*.bat
+pilot/
+results/experiment_002/*.pt
+results/experiment_002_errors.txt
+results/experiment_002/clock.json

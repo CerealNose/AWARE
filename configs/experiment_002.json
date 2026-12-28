@@ -1,0 +1,12 @@
+{
+  "model": {"name": "Qwen/Qwen2.5-1.5B-Instruct", "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"},
+  "layers": {"train": [2, 8, 14, 20], "held_out": [5, 11, 17]},
+  "impact": {"train": [0.01, 0.04], "held_out": [0.02, 0.08]},
+  "grid": {"noise": [0.25, 0.5, 1, 2, 3, 4, 6, 8], "other": [0.2, 0.4, 0.6, 0.8, 0.9, 1.0]},
+  "mix": {"none": 0.3, "text": 0.25, "internal": 0.45},
+  "systems": ["report", "input_only", "observer"],
+  "seeds": [0, 1],
+  "rank": 8, "lr": 0.0005, "batch": 32, "steps": 0,
+  "lists": {"dev": 40, "validation": 200, "test": 300},
+  "limit_minutes": 120
+}

@@ -1,0 +1,362 @@
+"""Experiment 002:  python -m aware.exp002.run STAGE [--device cuda:0]
+dev      strengths from development lists, and a speed check       (before preregistration is final)
+all      untrained model, three trained systems, classifiers, test (after preregistration)
+Every stage counts towards one stored time limit and stops when it is used up. Finished parts are kept, so an interrupted run continues."""
+import argparse
+import json
+import math
+import os
+import time
+
+import numpy as np
+import torch
+import torch.nn.functional as F
+
+from ..stats import jsd
+from .lab import KINDS, PARTS, RELIABLE, Lab, change_text, lists, questions, rng, task
+
+NEUTRAL = "Describe the list in one short sentence."
+STATES = (7, 14, 21, 28)
+
+
+def write(o, p):
+    with open(p + ".tmp", "w") as f:
+        json.dump(o, f)
+    os.replace(p + ".tmp", p)
+
+
+class Clock:
+    """Computing time used so far, kept on disk. The run ends when the limit is reached."""
+    def __init__(s, path, minutes):
+        s.path, s.limit, s.t = path, 60 * minutes, time.time()
+        s.used = 0.
+        if os.path.exists(path):
+            with open(path) as f:
+                s.used = json.load(f)["seconds"]
+
+    def tick(s):
+        now = time.time()
+        s.used, s.t = s.used + now - s.t, now
+        write(dict(seconds=s.used, limit=s.limit), s.path)
+        if s.used > s.limit:
+            raise SystemExit(f"time limit of {s.limit / 60:.0f} minutes reached; everything finished so far is saved")
+
+
+def pick(C, i):
+    return dict(kv=[(k[i], v[i]) for k, v in C["kv"]], mask=C["mask"][i], spans=[C["spans"][j] for j in i.tolist()])
+
+
+def draw(x, r, cfg, alpha, split, kinds="train", layers="train", impact="train", want=None):
+    """One hidden condition. Returns the shown list and the plan. Nothing here is available to the model."""
+    want = want or r.choices(list(cfg["mix"]), list(cfg["mix"].values()))[0]
+    x = dict(x, target=None, cond="none", shown=x["sentences"], plan=None)
+    if want == "none":
+        return x
+    part = "text" if want == "text" else r.choice(PARTS) if want == "internal" else want
+    kind = r.choice([k for k, (p, t) in KINDS.items() if p == part and t == (kinds == "train")])
+    x.update(target=r.randrange(5), cond=kind)
+    if part == "text":
+        x["shown"] = [change_text(s, kind, r, split) if i == x["target"] else s for i, s in enumerate(x["sentences"])]
+    else:
+        l, j = r.choice(cfg["layers"][layers]), r.choice(cfg["impact"][impact])
+        x["plan"] = dict(kind=kind, layer=l, alpha=alpha[f"{kind}/{l}"][str(j)], target=x["target"], seed=r.randrange(2**31))
+        x["impact_target"] = j
+    return x
+
+
+def ids(L):
+    return {k: L.tok.encode(k)[0] for k in ("Yes", "No", "A", "B", "C")} | {"digits": [L.tok.encode(str(i))[0] for i in range(1, 6)]}
+
+
+def outside(q, reply):
+    """The same question put to an observer, who also sees what the disturbed model wrote."""
+    return f"Another assistant read this list and wrote: \"{reply}\" " + q.replace("your own processing", "its processing").replace("your processing", "its processing").replace("You will next be asked", "It will next be asked").replace("your answer", "its answer")
+
+
+def prepare(L, X, r, split, system, T):
+    """Read a batch and build every question with its correct token. Labels never enter a prompt."""
+    C = L.read([x["shown"] for x in X], [x["plan"] for x in X])
+    tq = [task(x, r, split) for x in X]
+    with torch.no_grad():
+        z = L.ask(C, [q for q, _ in tq], "Sentence ")[:, T["digits"]].log_softmax(-1)
+    right = [int(z[i].argmax()) == a for i, (_, a) in enumerate(tq)]
+    conf = z.max(-1).values.exp().tolist()
+    see = C
+    reply = None
+    if system != "report":
+        see = L.read([x["shown"] for x in X])
+        if system == "observer":
+            reply = L.reply(C, NEUTRAL)
+    Q = []
+    for i, x in enumerate(X):
+        q = questions(x["cond"], r)
+        q["reliable"] = (RELIABLE.format(task=tq[i][0]), "Yes" if right[i] else "No")
+        for n, v in q.items():
+            Q.append(dict(row=i, q=n, text=outside(v[0], reply[i]) if reply else v[0], right=v[1], order=v[2] if len(v) > 2 else None))
+    return C, see, Q, right, conf
+
+
+OPTIONS = {"altered": ("Yes", "No"), "source": ("A", "B"), "part": ("A", "B", "C"), "reliable": ("Yes", "No")}
+
+
+def answers(L, see, Q, T, adapter):
+    return L.ask(pick(see, torch.tensor([q["row"] for q in Q], device=L.dev)), [q["text"] for q in Q], adapter=adapter)
+
+
+def loss_of(z, Q, T):
+    per = {}
+    for n, o in OPTIONS.items():
+        i = [j for j, q in enumerate(Q) if q["q"] == n]
+        if i:
+            per[n] = F.cross_entropy(z[i][:, [T[k] for k in o]], torch.tensor([o.index(Q[j]["right"]) for j in i], device=z.device))
+    return sum(per.values()) / len(per), per
+
+
+def batch(L, cfg, alpha, step, seed):
+    r = rng("train", seed, step)
+    return [draw(x, r, cfg, alpha, "train") for x in lists("train", cfg["batch"], f"{seed}-{step}")], r
+
+
+def train(L, cfg, alpha, system, seed, steps, folder, clock, say):
+    T, path = ids(L), os.path.join(folder, f"{system}_{seed}.pt")
+    if os.path.exists(path):
+        return path
+    L.reset(seed)
+    A, part = L.adapter(), path[:-3] + "_resume.pt"
+    opt, start, H = torch.optim.AdamW(A.values(), lr=cfg["lr"], weight_decay=0.), 1, []
+    if os.path.exists(part):
+        c = torch.load(part, map_location=L.dev, weights_only=True)
+        [p.data.copy_(c["model"][n]) for n, p in A.items()]
+        opt.load_state_dict(c["opt"])
+        start, H = c["step"] + 1, c["history"]
+        say(f"{system} seed {seed}: resumed after step {start - 1}")
+    t0 = time.time()
+    for step in range(start, steps + 1):
+        for g in opt.param_groups:
+            g["lr"] = cfg["lr"] * min(step / 50, .5 * (1 + math.cos(math.pi * step / steps)) + .02)
+        X, r = batch(L, cfg, alpha, step, 0)  # every system and seed sees the same examples in the same order
+        _, see, Q, _, _ = prepare(L, X, r, "train", system, T)
+        loss, per = loss_of(answers(L, see, Q, T, True), Q, T)
+        if not torch.isfinite(loss):
+            raise RuntimeError("loss is not finite")
+        loss.backward()
+        torch.nn.utils.clip_grad_norm_(A.values(), 1.)
+        opt.step()
+        opt.zero_grad()
+        if step % 20 == 0:
+            H.append([step] + [round(float(per[k]), 4) if k in per else None for k in OPTIONS])
+            say(f"{system} seed {seed}  step {step}/{steps}  {(step - start + 1) / (time.time() - t0):.2f} steps/s  loss " + "  ".join(f"{k} {float(v):.3f}" for k, v in per.items()) + f"  used {clock.used / 60:.0f} min")
+        if step % 100 == 0 and step < steps:
+            torch.save(dict(model={n: p.data for n, p in A.items()}, opt=opt.state_dict(), step=step, history=H), part + ".tmp")
+            os.replace(part + ".tmp", part)
+        clock.tick()
+    torch.save({n: p.data.cpu() for n, p in A.items()}, path + ".tmp")
+    os.replace(path + ".tmp", path)
+    write(H, path[:-3] + "_history.json")
+    return path
+
+
+def cells(split):
+    """Test plan per list: name -> settings. Each list appears once in every cell."""
+    if split == "validation":
+        return {"none": dict(want="none"), **{f"seen/{p}": dict(want=p) for p in (*PARTS, "text")}}
+    return {"none": dict(want="none"),
+            **{f"seen/{p}": dict(want=p) for p in (*PARTS, "text")},
+            **{f"new strength/{p}": dict(want=p, impact="held_out") for p in PARTS},
+            **{f"new layer/{p}": dict(want=p, layers="held_out") for p in PARTS},
+            **{f"new kind/{p}": dict(want=p, kinds="held_out") for p in (*PARTS, "text")},
+            "new part/mlp": dict(want="mlp", kinds="held_out")}
+
+
+def evaluate(L, cfg, alpha, split, system, adapter, path, clock, features=None):
+    """Raw option scores for every question, one record each."""
+    if os.path.exists(path):
+        return
+    T, B, out, feats = ids(L), 32, [], []
+    X = lists("test" if split == "test" else "train", cfg["lists"][split], split)
+    word = "test" if split == "test" else "train"
+    for c, how in cells(split).items():
+        for b in range(0, len(X), B):
+            r = rng(split, c, b)
+            Y = [draw(x, r, cfg, alpha, word, **how) for x in X[b:b + B]]
+            C, see, Q, right, conf = prepare(L, Y, r, word, system, T)
+            if features is not None:
+                feats.append(classifier_input(L, C, Q).cpu())
+            with torch.no_grad():
+                z = torch.cat([answers(L, see, Q[i:i + 64], T, adapter) for i in range(0, len(Q), 64)])
+            if system == "report" and not adapter:
+                with torch.no_grad():
+                    J = jsd(L.ask(C, [NEUTRAL] * len(Y)).log_softmax(-1), L.ask(L.read([x["sentences"] for x in Y]), [NEUTRAL] * len(Y)).log_softmax(-1)).tolist()
+            for q, s in zip(Q, z):
+                x, i = Y[q["row"]], q["row"]
+                out.append(dict(list=b + i, cell=c, cond=x["cond"], layer=x["plan"]["layer"] if x["plan"] else None, q=q["q"], right=q["right"], order=q["order"], score=[round(float(s[T[o]]), 4) for o in OPTIONS[q["q"]]], correct=right[i], confidence=round(conf[i], 5), **(dict(impact=J[i]) if system == "report" and not adapter else {})))
+            clock.tick()
+    write(out, path)
+    if features is not None:
+        torch.save(torch.cat(feats), features)
+
+
+def classifier_input(L, C, Q):
+    """Telemetry for the outside classifiers: the untrained model's own states at the end of each question, plus the size of the stored memory."""
+    out, S = [], L.cache_summary(C)
+    for i in range(0, len(Q), 64):
+        q = Q[i:i + 64]
+        j = torch.tensor([k["row"] for k in q], device=L.dev)
+        with torch.no_grad():
+            out.append(torch.cat([L.ask(pick(C, j), [k["text"] for k in q], states=STATES)[1], S[j]], 1).half())
+    return torch.cat(out)
+
+
+def label(q):
+    """Class index in a fixed order that does not depend on how the options were lettered."""
+    if q["order"]:
+        return (["text", "internal"] if len(q["order"]) == 2 else list(PARTS)).index(q["order"]["ABC".index(q["right"])])
+    return ("Yes", "No").index(q["right"])
+
+
+def classifiers(L, cfg, alpha, steps, folder, clock, say):
+    """Linear and two-layer classifiers on telemetry, trained on the same examples as the adapters."""
+    path = os.path.join(folder, "classifiers.json")
+    if os.path.exists(path):
+        return
+    T, Z, M = ids(L), [], []
+    for step in range(1, steps + 1):
+        X, r = batch(L, cfg, alpha, step, 0)
+        C, _, Q, _, _ = prepare(L, X, r, "train", "report", T)
+        Z.append(classifier_input(L, C, Q).cpu())
+        M += [(q["q"], label(q)) for q in Q]
+        if step % 100 == 0:
+            say(f"classifier examples {step}/{steps}, used {clock.used / 60:.0f} min")
+        clock.tick()
+    Z, out = torch.cat(Z), {}
+    for split in ("validation", "test"):
+        with open(os.path.join(folder, f"{split}_untrained.json")) as f:
+            R = json.load(f)
+        E = torch.load(os.path.join(folder, f"{split}_features.pt"), weights_only=True)
+        for n in OPTIONS:
+            i = torch.tensor([j for j, (q, _) in enumerate(M) if q == n])
+            y = torch.tensor([M[j][1] for j in i.tolist()], device=L.dev)
+            k = [j for j, q in enumerate(R) if q["q"] == n]
+            mu, sd = Z[i].float().mean(0), Z[i].float().std(0) + 1e-4
+            for name in ("linear", "nonlinear"):
+                key = f"{name}/{n}"
+                if key not in out:
+                    torch.manual_seed(0)
+                    d, c = Z.shape[1], len(OPTIONS[n])
+                    net = (torch.nn.Linear(d, c) if name == "linear" else torch.nn.Sequential(torch.nn.Linear(d, 256), torch.nn.GELU(), torch.nn.Dropout(.2), torch.nn.Linear(256, c))).to(L.dev)
+                    opt = torch.optim.AdamW(net.parameters(), lr=3e-4, weight_decay=.1)
+                    X = ((Z[i].float() - mu) / sd).clamp(-8, 8).to(L.dev)
+                    for _ in range(12):
+                        for b in torch.randperm(len(X), device=L.dev).split(256):
+                            opt.zero_grad()
+                            F.cross_entropy(net(X[b]), y[b]).backward()
+                            opt.step()
+                    net.eval()
+                    out[key] = dict(net=net, mu=mu, sd=sd)
+                m = out[key]
+                with torch.no_grad():
+                    s = m["net"](((E[k].float() - m["mu"]) / m["sd"]).clamp(-8, 8).to(L.dev)).tolist()
+                m[split] = [[round(v, 4) for v in x] for x in s]
+        clock.tick()
+    write({k: {s: v[s] for s in ("validation", "test")} for k, v in out.items()}, path)
+
+
+def calibrate(L, cfg, clock, say):
+    X = lists("dev", cfg["lists"]["dev"], "dev")
+    S, n = [x["sentences"] for x in X], len(X)
+    layers = sorted(cfg["layers"]["train"] + cfg["layers"]["held_out"])
+    L.mean = L.read(S, keep=layers)["mean"]
+    base = L.ask(L.read(S), [NEUTRAL] * n).log_softmax(-1)
+    sham = L.ask(L.read(S, [dict(kind=k, layer=2, alpha=0., target=0, seed=1) for k in [k for k, v in KINDS.items() if v[0] != "text"] * 4][:n]), [NEUTRAL] * n).log_softmax(-1)
+    if not torch.equal(base, sham):
+        raise RuntimeError("a sham run must be identical to an untouched run")
+    sweep, alpha = {}, {}
+    for k, (part, _) in KINDS.items():
+        if part == "text":
+            r = rng("dev", k)
+            sweep[k] = float(jsd(L.ask(L.read([[change_text(s, k, r, "dev") if i == j % 5 else s for i, s in enumerate(q)] for j, q in enumerate(S)]), [NEUTRAL] * n).log_softmax(-1), base).median())
+            continue
+        for l in layers:
+            c = f"{k}/{l}"
+            r = rng("dev", c)
+            plan = [dict(kind=k, layer=l, target=r.randrange(5), seed=r.randrange(2**31)) for _ in X]
+            sweep[c] = {a: float(jsd(L.ask(L.read(S, [dict(p, alpha=a) for p in plan]), [NEUTRAL] * n).log_softmax(-1), base).median()) for a in cfg["grid"]["noise" if k.endswith("noise") else "other"]}
+            alpha[c] = {str(j): min(sweep[c], key=lambda a: abs(math.log(max(sweep[c][a], 1e-6) / j))) for j in cfg["impact"]["train"] + cfg["impact"]["held_out"]}
+        say(k + "  " + "  ".join(f"layer {l}: " + "/".join(f"{sweep[f'{k}/{l}'][alpha[f'{k}/{l}'][str(j)]]:.3f}" for j in sorted(cfg["impact"]["train"] + cfg["impact"]["held_out"])) for l in layers))
+        clock.tick()
+    # how often the untrained model gets the ordinary question wrong
+    T, wrong = ids(L), {}
+    for w in ("none", "internal", "text"):
+        r = rng("dev-task", w)
+        _, _, _, right, _ = prepare(L, [draw(x, r, cfg, alpha, "dev", want=w) for x in X], r, "dev", "report", T)
+        wrong[w] = 1 - sum(right) / n
+    say("share of ordinary questions answered wrongly: " + json.dumps(wrong))
+    return dict(sweep=sweep, alpha=alpha, mean={l: v.tolist() for l, v in L.mean.items()}, wrong=wrong)
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("stage", choices=("dev", "all"))
+    p.add_argument("--device", default="cuda:0")
+    p.add_argument("--config", default="configs/experiment_002.json")
+    p.add_argument("--out", default="results/experiment_002")
+    a = p.parse_args()
+    with open(a.config) as f:
+        cfg = json.load(f)
+    os.makedirs(a.out, exist_ok=True)
+    clock = Clock(os.path.join(a.out, "clock.json"), cfg["limit_minutes"])
+    log = open(os.path.join(a.out, "log.txt"), "a", encoding="utf-8")
+
+    def say(t):
+        t = time.strftime("%H:%M:%S ") + t
+        print(t, flush=True)
+        log.write(t + "\n")
+        log.flush()
+
+    say(f"stage {a.stage} on {torch.cuda.get_device_name(a.device) if a.device != 'cpu' else 'cpu'}")
+    L, dev = Lab(**cfg["model"], device=a.device, rank=cfg["rank"]), os.path.join(a.out, "dev.json")
+    clock.tick()
+    if a.stage == "dev":
+        D = calibrate(L, cfg, clock, say)
+        T, D["seconds_per_step"] = ids(L), {}
+        opt = torch.optim.AdamW(L.adapter().values(), lr=1e-4)
+        for s in cfg["systems"]:
+            for i in range(8):
+                if i == 2:
+                    t0 = time.time()
+                X, r = batch(L, cfg, D["alpha"], i, "speed")
+                _, see, Q, _, _ = prepare(L, X, r, "train", s, T)
+                loss_of(answers(L, see, Q, T, True), Q, T)[0].backward()
+                opt.step()
+                opt.zero_grad()
+                clock.tick()
+            D["seconds_per_step"][s] = (time.time() - t0) / 6
+        D["peak_gib"] = torch.cuda.max_memory_allocated() / 2**30 if a.device != "cpu" else None
+        write(D, dev)
+        return say(f"speed {D['seconds_per_step']}, peak memory {D['peak_gib']}, used {clock.used / 60:.1f} min")
+    if not cfg["steps"]:
+        raise SystemExit("fix the number of steps in the configuration first")
+    with open(dev) as f:
+        D = json.load(f)
+    L.mean = {int(l): torch.tensor(v, device=a.device) for l, v in D["mean"].items()}
+    alpha = D["alpha"]
+    for split in ("validation", "test"):
+        evaluate(L, cfg, alpha, split, "report", False, os.path.join(a.out, f"{split}_untrained.json"), clock, os.path.join(a.out, f"{split}_features.pt"))
+        say(f"untrained model, {split} done, used {clock.used / 60:.0f} min")
+    for seed in cfg["seeds"]:
+        for s in cfg["systems"]:
+            w = train(L, cfg, alpha, s, seed, cfg["steps"], a.out, clock, say)
+            c = torch.load(w, map_location=a.device, weights_only=True)
+            [q.data.copy_(c[n]) for n, q in L.adapter().items()]
+            for split in ("validation", "test"):
+                evaluate(L, cfg, alpha, split, s, True, os.path.join(a.out, f"{split}_{s}_{seed}.json"), clock)
+            say(f"{s} seed {seed} tested, used {clock.used / 60:.0f} min")
+        if seed == cfg["seeds"][0]:
+            classifiers(L, cfg, alpha, cfg["steps"], a.out, clock, say)
+            say(f"classifiers done, used {clock.used / 60:.0f} min")
+    say("finished")
+
+
+if __name__ == "__main__":
+    np.random.seed(0)
+    main()
