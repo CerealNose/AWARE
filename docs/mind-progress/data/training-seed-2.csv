@@ -1,0 +1,37 @@
+configuration,seed,update,good_choices_pct
+Standard,2,50,50
+Standard,2,100,50
+Standard,2,150,54
+Standard,2,200,58
+Standard,2,250,62
+Standard,2,300,65
+W0.1,2,50,50
+W0.1,2,100,61
+W0.1,2,150,79
+W0.1,2,200,86
+W0.1,2,250,87
+W0.1,2,300,88
+W0.03,2,50,50
+W0.03,2,100,75
+W0.03,2,150,84
+W0.03,2,200,85
+W0.03,2,250,86
+W0.03,2,300,87
+NoP,2,50,51
+NoP,2,100,75
+NoP,2,150,86
+NoP,2,200,89
+NoP,2,250,90
+NoP,2,300,91
+No memory,2,50,50
+No memory,2,100,50
+No memory,2,150,52
+No memory,2,200,55
+No memory,2,250,56
+No memory,2,300,57
+Outcome only,2,50,49
+Outcome only,2,100,51
+Outcome only,2,150,61
+Outcome only,2,200,71
+Outcome only,2,250,75
+Outcome only,2,300,77

@@ -8,6 +8,14 @@ Open research into functional introspection, neural self-monitoring and privileg
 
 AWARE runs small, preregistered tests of whether language models can report on their own computation. It studies function. It cannot show consciousness or experience, and makes no claim about either.
 
+## AWARE-Mind: experimental cognitive agent
+
+A separate research track investigates learning, memory, adaptation and, ultimately, functional self-modelling in a small cognitive agent. An external language interface is planned for communication; it is not the cognitive core. The original LLM experiments below retain their original conclusions.
+
+**Latest research update — 28 December 2026 (interim):** [Stage 1 progress report, learning curves, comparisons and data](docs/mind-progress/2026-12-28.md). NoP reported 94% adaptation after a change on three displayed seeds; the full validation programme is still running. These owner-supplied observations have not independently established self-awareness.
+
+![Stage 1 adaptation comparison across seeds 2 and 3](docs/mind-progress/figures/adaptation-seeds-2-3.svg)
+
 ## Status
 
 Two experiments have run. Results are preliminary: one data set and no independent replication. The preregistered result of 002 rests on one training seed; a second was scored after the time limit.
