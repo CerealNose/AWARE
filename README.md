@@ -16,7 +16,13 @@ AWARE tests that question with controlled interventions in language models. A se
 
 A separate research track investigates learning, memory, adaptation and, ultimately, functional self-modelling in a small cognitive agent. An external language interface is planned for communication; it is not the cognitive core. The original LLM experiments below retain their original conclusions.
 
-[**Current Stage 1 results**](docs/mind-progress/current.md) · <!--stage1-->28/40 main evaluations · 0/12 longer evaluations · 150 training checkpoints
+[**Current Stage 1 results**](docs/mind-progress/current.md) · <!--stage1-->
+
+![29/52 experiments complete (55.8%). About 4h 22m left. Estimated finish   29 Dec  03:24 UTC.](docs/mind-progress/figures/current-progress.svg)
+
+Time remaining is estimated at the last result, assuming uninterrupted training on one worker. It includes evaluation time. Until longer timings are available, 600-update training is estimated at twice the corresponding 300-update duration.
+
+29/40 main evaluations · 0/12 longer evaluations · 156 training checkpoints
 
 ![Mean adaptation and outcome prediction percentages by configuration, with completed seed counts](docs/mind-progress/figures/current-main.svg)
 
@@ -30,7 +36,7 @@ Each bar averages the available seeds. Counts can differ while runs finish. [Exp
 | W0.1 | 88% | 91% | 85% | 88% | — |
 | W0.03 | 89% | 90% | 89% | 94% | — |
 | NoP | 94% | 94% | 94% | 93% | — |
-| Outcome only | 82% | 80% | 80% | — | — |
+| Outcome only | 82% | 80% | 80% | 84% | — |
 | No memory | 57% | 57% | 58% | — | — |
 | Standard large batch | 51% | 52% | 51% | — | — |
 | NoP large batch | 92% | 90% | 89% | — | — |
