@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="513" viewBox="0 0 1120 513" font-family="Arial, sans-serif"><rect width="1120" height="513" fill="#091828" rx="18"/>
 <text x="32" y="44" font-size="28" fill="#f3f8ff" text-anchor="start" font-weight="700">Main runs</text>
-<text x="1086" y="43" font-size="20" fill="#6bf4c8" text-anchor="end" font-weight="400">29 completed evaluations</text>
+<text x="1086" y="43" font-size="20" fill="#6bf4c8" text-anchor="end" font-weight="400">30 completed evaluations</text>
 <text x="32" y="80" font-size="19" fill="#b7cbe0" text-anchor="start" font-weight="400">Mean of reported percentages across available seeds   /   Both scales run from 0 to 100%</text>
 <text x="310" y="127" font-size="21" fill="#6bf4c8" text-anchor="start" font-weight="700">Good choices after change</text>
 <text x="715" y="127" font-size="21" fill="#a5bfff" text-anchor="start" font-weight="700">Outcome foreseen</text>
@@ -47,13 +47,13 @@
 <rect x="715" y="330" width="221.04" height="16" rx="4" fill="#a5bfff"/>
 <text x="1087" y="344" font-size="19" fill="#f3f8ff" text-anchor="end" font-weight="700">76.8%</text>
 <text x="32" y="388" font-size="19" fill="#f3f8ff" text-anchor="start" font-weight="400">No memory</text>
-<text x="258" y="388" font-size="19" fill="#b7cbe0" text-anchor="end" font-weight="400">3</text>
+<text x="258" y="388" font-size="19" fill="#b7cbe0" text-anchor="end" font-weight="400">4</text>
 <rect x="310" y="374" width="288" height="16" rx="4" fill="#29445c"/>
-<rect x="310" y="374" width="165.12" height="16" rx="4" fill="#6bf4c8"/>
-<text x="682" y="388" font-size="19" fill="#f3f8ff" text-anchor="end" font-weight="700">57.3%</text>
+<rect x="310" y="374" width="164.16" height="16" rx="4" fill="#6bf4c8"/>
+<text x="682" y="388" font-size="19" fill="#f3f8ff" text-anchor="end" font-weight="700">57.0%</text>
 <rect x="715" y="374" width="288" height="16" rx="4" fill="#29445c"/>
-<rect x="715" y="374" width="159.36" height="16" rx="4" fill="#a5bfff"/>
-<text x="1087" y="388" font-size="19" fill="#f3f8ff" text-anchor="end" font-weight="700">55.3%</text>
+<rect x="715" y="374" width="158.4" height="16" rx="4" fill="#a5bfff"/>
+<text x="1087" y="388" font-size="19" fill="#f3f8ff" text-anchor="end" font-weight="700">55.0%</text>
 <text x="32" y="432" font-size="19" fill="#f3f8ff" text-anchor="start" font-weight="400">Standard large batch</text>
 <text x="258" y="432" font-size="19" fill="#b7cbe0" text-anchor="end" font-weight="400">3</text>
 <rect x="310" y="418" width="288" height="16" rx="4" fill="#29445c"/>
