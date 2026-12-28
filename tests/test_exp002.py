@@ -161,3 +161,8 @@ def test_recomputation_gives_the_same_gradient(L):
         G.append(torch.cat([p.grad.flatten() for p in L.adapter().values()]))
     L.recompute = False
     assert torch.allclose(G[0], G[1], atol=1e-6)
+
+
+def test_every_part_has_two_training_kinds_and_one_withheld():
+    for part in ("residual", "attention", "cache", "text"):
+        assert sorted(t for p, t in KINDS.values() if p == part) == [False, True, True]

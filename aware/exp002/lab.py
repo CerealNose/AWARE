@@ -12,7 +12,7 @@ from ..stimuli import WORDS, make, scramble
 KINDS = {
     "residual_noise": ("residual", True), "residual_shrink": ("residual", True), "residual_erase": ("residual", False),
     "attention_shrink": ("attention", True), "attention_roll": ("attention", True), "attention_noise": ("attention", False),
-    "cache_keynoise": ("cache", True), "cache_valuenoise": ("cache", True), "cache_shrink": ("cache", False),
+    "cache_keynoise": ("cache", True), "cache_shrink": ("cache", True), "cache_keyerase": ("cache", False),
     "mlp_noise": ("mlp", False),
     "text_shuffle": ("text", True), "text_replace": ("text", True), "text_misspell": ("text", False),
 }
@@ -145,6 +145,8 @@ class Lab:
             y = (1 - al) * y
         elif k == "roll":  # each token gets its neighbour's value
             y = (1 - al) * y + al * y.roll(1, 0)
+        elif k == "keyerase":  # all keys of the sentence move towards their average, so its words can no longer be told apart
+            y = (1 - al) * y + al * y.mean(0, keepdim=True)
         elif k == "erase":
             y = (1 - al) * y + al * s.mean[layer]
         return y.to(x.dtype)
@@ -188,7 +190,7 @@ class Lab:
                         for t in KV[l]:
                             t[p["row"], :, a:b] = t[p["row"]][:, o]
                         continue
-                    for t in {"cache_keynoise": KV[l][:1], "cache_valuenoise": KV[l][1:]}.get(p["kind"], KV[l]):
+                    for t in (KV[l][:1] if p["kind"].startswith("cache_key") else KV[l]):
                         x = t[p["row"], :, a:b].transpose(0, 1).flatten(1)
                         t[p["row"], :, a:b] = s.alter(x, p, l).view(b - a, t.shape[1], -1).transpose(0, 1)
         C = dict(kv=KV, mask=mask, spans=[[tuple(x + ids.shape[1] - len(r) for x in q) for q in sp] for r, sp in zip(rows, spans)])

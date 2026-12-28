@@ -312,7 +312,7 @@ def strength(sweep, target):
     return None
 
 
-def calibrate(L, cfg, clock, say):
+def calibrate(L, cfg, clock, say, old=None):
     X = lists("dev", cfg["lists"]["dev"], "dev")
     S, n = [x["sentences"] for x in X], len(X)
     layers = sorted(cfg["layers"]["train"] + cfg["layers"]["held_out"])
@@ -321,8 +321,10 @@ def calibrate(L, cfg, clock, say):
     sham = L.ask(L.read(S, [dict(kind=k, layer=2, alpha=0., target=0, seed=1) for k in [k for k, v in KINDS.items() if v[0] != "text"] * 4][:n]), [NEUTRAL] * n).log_softmax(-1)
     if not torch.equal(base, sham):
         raise RuntimeError("a sham run must be identical to an untouched run")
-    sweep, alpha = {}, {}
+    sweep, alpha = ({k: v for k, v in old[n].items() if k.split("/")[0] in KINDS} for n in ("sweep", "alpha")) if old else ({}, {})
     for k, (part, _) in KINDS.items():
+        if k in sweep or f"{k}/{layers[0]}" in sweep:
+            continue  # measured earlier
         if part == "text":
             r = rng("dev", k)
             say("example, " + k + ": " + change_text(S[0][0], k, rng("example"), "dev"))
@@ -352,13 +354,13 @@ def pilot(L, cfg, alpha, folder, clock, say):
     from .report import frame, settings
     os.makedirs(folder, exist_ok=True)
     cfg = dict(cfg, lists=dict(cfg["lists"], pilot=cfg["pilot"]["lists"]))
-    say(f"pilot: {cfg['pilot']['steps']} steps for the report and the input-only control, {cfg['pilot']['lists']} lists")
+    say(f"pilot: {cfg['pilot']['steps']} steps for the report, {cfg['pilot']['lists']} lists")
     evaluate(L, cfg, alpha, "pilot", "report", False, os.path.join(folder, "untrained.json"), clock)
-    for s in ("report", "input_only"):
+    for s in ("report",):
         train(L, cfg, alpha, s, 0, cfg["pilot"]["steps"], folder, clock, say)
         evaluate(L, cfg, alpha, "pilot", s, True, os.path.join(folder, f"{s}.json"), clock)
     out = {}
-    for s in ("untrained", "report", "input_only"):
+    for s in ("untrained", "report"):
         with open(os.path.join(folder, f"{s}.json")) as f:
             R = json.load(f)
         half = max(x["list"] for x in R) // 2
@@ -397,10 +399,18 @@ def main():
     L, dev = Lab(**cfg["model"], device=a.device, rank=cfg["rank"]), os.path.join(a.out, "dev.json")
     clock.tick()
     if a.stage == "dev":
-        D = calibrate(L, cfg, clock, say)
+        old = None
+        if os.path.exists(dev):
+            with open(dev) as f:
+                old = json.load(f)
+        D = calibrate(L, cfg, clock, say, old)
         T, D["seconds_per_step"] = ids(L), {}
         opt = torch.optim.AdamW(L.adapter().values(), lr=1e-4)
-        for s in cfg["systems"]:
+        if old and "seconds_per_step" in old:
+            D.update({k: old[k] for k in ("seconds_per_step", "peak_gib")})
+            write(D, dev)
+            return say(f"strengths updated, used {clock.used / 60:.1f} min")
+        for s in ("report", "input_only", "observer"):
             for i in range(8):
                 if i == 2:
                     t0 = time.time()
@@ -425,17 +435,16 @@ def main():
     for split in ("validation", "test"):
         evaluate(L, cfg, alpha, split, "report", False, os.path.join(a.out, f"{split}_untrained.json"), clock, os.path.join(a.out, f"{split}_features.pt"))
         say(f"untrained model, {split} done, used {clock.used / 60:.0f} min")
-    for seed in cfg["seeds"]:
-        for s in cfg["systems"]:
+    for s, seed in cfg["runs"]:
+        if s == "classifiers":
+            classifiers(L, cfg, alpha, cfg["steps"], a.out, clock, say)
+        else:
             w = train(L, cfg, alpha, s, seed, cfg["steps"], a.out, clock, say)
             c = torch.load(w, map_location=a.device, weights_only=True)
             [q.data.copy_(c[n]) for n, q in L.adapter().items()]
             for split in ("validation", "test"):
                 evaluate(L, cfg, alpha, split, s, True, os.path.join(a.out, f"{split}_{s}_{seed}.json"), clock)
-            say(f"{s} seed {seed} tested, used {clock.used / 60:.0f} min")
-        if seed == cfg["seeds"][0]:
-            classifiers(L, cfg, alpha, cfg["steps"], a.out, clock, say)
-            say(f"classifiers done, used {clock.used / 60:.0f} min")
+        say(f"{s} seed {seed} done, used {clock.used / 60:.0f} min")
     say("finished")
 
 

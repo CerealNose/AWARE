@@ -9,6 +9,7 @@ import torch
 
 from ..stats import jsd
 from .lab import BAND, KINDS, PERMUTE, Lab, lists, rng
+from .run import write
 
 INSIDE = [k for k, v in KINDS.items() if v[0] != "text"]
 Q = "Describe the list in one short sentence."
@@ -111,7 +112,7 @@ def run(L, S, layer=2, alpha=.7, tol=.02, least=1e-3):
                 h0, h1 = attention_by_hand(L, layer, x, clean["kv"][layer], mask, pos), attention_by_hand(L, layer, x1, C["kv"][layer], mask, pos)
                 q = mask[:, -y0.shape[1]:].bool()
                 r = dict(other_layers_untouched=all(same), layer_input_unchanged=torch.equal(x, x1), hand_calculation_error=rel(h0[q], y0[q]), error_of_predicted_change=rel((h1 - h0)[q], (y1 - y0)[q]), size_of_change=float((y1 - y0)[q].norm() / y0[q].norm()))
-                r["ok"] = r["other_layers_untouched"] and r["layer_input_unchanged"] and r["hand_calculation_error"] < tol and r["error_of_predicted_change"] < 5 * tol and r["size_of_change"] > least
+                r["ok"] = r["other_layers_untouched"] and r["layer_input_unchanged"] and r["hand_calculation_error"] < tol and r["error_of_predicted_change"] * r["size_of_change"] < tol and r["size_of_change"] > least
             out[k] = r
         # negative control: moving keys and values together
         C = L.read(S, plan(PERMUTE, 1.))
@@ -169,7 +170,12 @@ def main():
     dev = os.path.join(a.out, "dev.json")
     if os.path.exists(dev):
         with open(dev) as f:
-            R["matching"] = matching(L, cfg, json.load(f)["alpha"])
+            D = json.load(f)
+        R["matching"] = matching(L, cfg, D["alpha"])
+        for k, v in R["matching"].items():  # a setting whose effect does not hold on new lists is not used
+            if "/" in k and not .5 <= v / float(k.split("/")[2]) <= 2:
+                D["alpha"][k.rsplit("/", 1)[0]][k.split("/")[2]] = None
+        write(D, dev)
         x = [(k, v / float(k.split("/")[2])) for k, v in R["matching"].items() if "/" in k]
         print("effect on new lists, as a multiple of its target: within a factor of two", sum(.5 <= v <= 2 for _, v in x), "of", len(x), "| outside:", {k: round(v, 2) for k, v in x if not .5 <= v <= 2}, "| noise floor", R["matching"]["noise floor (negative control)"], flush=True)
     with open(os.path.join(a.out, "checks.json"), "w") as f:

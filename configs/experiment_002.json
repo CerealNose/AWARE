@@ -49,15 +49,6 @@
   "text": 0.25,
   "internal": 0.45
  },
- "systems": [
-  "report",
-  "input_only",
-  "observer"
- ],
- "seeds": [
-  0,
-  1
- ],
  "rank": 8,
  "lr": 0.0005,
  "batch": 32,
@@ -65,11 +56,33 @@
  "lists": {
   "dev": 60,
   "validation": 200,
-  "test": 300
+  "test": 200
  },
  "limit_minutes": 120,
  "pilot": {
   "steps": 120,
-  "lists": 120
- }
+  "lists": 100
+ },
+ "runs": [
+  [
+   "report",
+   0
+  ],
+  [
+   "observer",
+   0
+  ],
+  [
+   "input_only",
+   0
+  ],
+  [
+   "classifiers",
+   0
+  ],
+  [
+   "report",
+   1
+  ]
+ ]
 }
