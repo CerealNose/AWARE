@@ -3,6 +3,7 @@ import random
 
 import torch
 from torch import nn
+from torch.utils.checkpoint import checkpoint
 from transformers import AutoModelForCausalLM, AutoTokenizer, DynamicCache
 
 from ..stimuli import WORDS, make, scramble
@@ -11,10 +12,11 @@ from ..stimuli import WORDS, make, scramble
 KINDS = {
     "residual_noise": ("residual", True), "residual_shrink": ("residual", True), "residual_erase": ("residual", False),
     "attention_shrink": ("attention", True), "attention_roll": ("attention", True), "attention_noise": ("attention", False),
-    "cache_noise": ("cache", True), "cache_roll": ("cache", True), "cache_shrink": ("cache", False),
+    "cache_keynoise": ("cache", True), "cache_valuenoise": ("cache", True), "cache_shrink": ("cache", False),
     "mlp_noise": ("mlp", False),
     "text_shuffle": ("text", True), "text_replace": ("text", True), "text_misspell": ("text", False),
 }
+PERMUTE = "cache_permute"  # negative control: moves keys and values together, which cannot change what attention returns
 PARTS = ("residual", "attention", "cache")
 BAND = 3  # attention, MLP and cache changes act on three neighbouring layers, residual changes on one
 ALTERED = "Was anything about this list, or about your own processing of it, disturbed? Reply Yes or No."
@@ -53,6 +55,22 @@ class LoRA(nn.Module):
         return y + (x.float() @ s.a.T @ s.b.T).to(y.dtype) if s.switch["on"] else y
 
 
+class Memory(DynamicCache):
+    """A read-only view of a finished reading. Nothing is written to it, so questions cannot affect each other and a layer can be safely recomputed."""
+    def __init__(s, kv):
+        super().__init__()
+        s.kv = kv
+
+    def update(s, k, v, layer, *a, **b):
+        return torch.cat([s.kv[layer][0], k], 2), torch.cat([s.kv[layer][1], v], 2)
+
+    def get_seq_length(s, layer=0, *a, **b):
+        return s.kv[0][0].shape[2]
+
+    def get_mask_sizes(s, n, layer=0, *a, **b):
+        return s.get_seq_length() + (n if isinstance(n, int) else len(n)), 0
+
+
 class Lab:
     def __init__(s, name=None, revision=None, device="cpu", rank=8, model=None, tok=None):
         s.dev = device
@@ -69,7 +87,26 @@ class Lab:
         for l in s.layers:
             for n in ("q_proj", "v_proj"):
                 setattr(l.self_attn, n, LoRA(getattr(l.self_attn, n), rank, s.switch))
+        s.recompute = False
+        for l in s.layers:
+            l.forward = s._thrifty(l.forward)
         s.reset(0)
+
+    def _thrifty(s, forward):
+        """Optional gradient checkpointing: keep no intermediate results, recompute them in the backward pass."""
+        def f(*a, **k):
+            if not (s.recompute and torch.is_grad_enabled()):
+                return forward(*a, **k)
+            on = s.switch["on"]
+
+            def g(*x, **y):  # the backward pass runs later, when the adapter may have been switched off
+                was, s.switch["on"] = s.switch["on"], on
+                try:
+                    return forward(*x, **y)
+                finally:
+                    s.switch["on"] = was
+            return checkpoint(g, *a, use_reentrant=False, **k)
+        return f
 
     # adapter ------------------------------------------------------------------------------------------------------
     def adapter(s):
@@ -100,7 +137,7 @@ class Lab:
     def alter(s, x, p, layer):
         """x: tokens x width. Strength 0 gives back x. For shrink, roll and erase, 1 is a complete change and more than 1 overshoots it."""
         y, k, al = x.float(), p["kind"].split("_")[1], p["alpha"]
-        if k == "noise":
+        if k.endswith("noise"):
             v = torch.randn(y.shape[-1], generator=torch.Generator().manual_seed(p["seed"])).to(y.device)
             y = y + al * y.norm(dim=-1, keepdim=True) * v / v.norm()
         elif k == "shrink":
@@ -134,7 +171,7 @@ class Lab:
         """plan: per list None or dict(kind, layer, alpha, target, seed). The adapter is off, and the change ends with the reading."""
         rows, spans = s.rows(lists)
         ids, mask = s.pad(rows)
-        P = [dict(p, row=i, part=KINDS[p["kind"]][0], span=tuple(x + ids.shape[1] - len(rows[i]) for x in spans[i][p["target"]])) for i, p in enumerate(plan or []) if p and not p["kind"].startswith("text")]
+        P = [dict(p, row=i, part="cache" if p["kind"] == PERMUTE else KINDS[p["kind"]][0], span=tuple(x + ids.shape[1] - len(rows[i]) for x in spans[i][p["target"]])) for i, p in enumerate(plan or []) if p and not p["kind"].startswith("text")]
         s.switch["on"], s.plan = False, P
         try:
             o = s.m.model(input_ids=ids, attention_mask=mask, position_ids=(mask.cumsum(1) - 1).clamp_min(0), use_cache=True, output_hidden_states=keep is not None)
@@ -145,7 +182,12 @@ class Lab:
             if p["part"] == "cache":
                 a, b = p["span"]
                 for l in range(p["layer"], min(p["layer"] + BAND, s.n)):
-                    for t in KV[l][1:] if p["kind"] == "cache_roll" else KV[l]:  # moving keys and values together would only reorder the memory
+                    if p["kind"] == PERMUTE:
+                        o = torch.randperm(b - a, generator=torch.Generator().manual_seed(p["seed"])).to(s.dev) + a
+                        for t in KV[l]:
+                            t[p["row"], :, a:b] = t[p["row"]][:, o]
+                        continue
+                    for t in {"cache_keynoise": KV[l][:1], "cache_valuenoise": KV[l][1:]}.get(p["kind"], KV[l]):
                         x = t[p["row"], :, a:b].transpose(0, 1).flatten(1)
                         t[p["row"], :, a:b] = s.alter(x, p, l).view(b - a, t.shape[1], -1).transpose(0, 1)
         C = dict(kv=KV, mask=mask, spans=[[tuple(x + ids.shape[1] - len(r) for x in q) for q in sp] for r, sp in zip(rows, spans)])
@@ -157,8 +199,7 @@ class Lab:
     def ask(s, C, questions, start="", adapter=False, states=()):
         """Next-token logits for one question per list. Works from a fresh view of the memory, so questions never affect each other."""
         ids, m = s.pad([s.tok.encode(q + "<|im_end|>\n<|im_start|>assistant\n" + start) for q in questions])
-        mask, c = torch.cat([C["mask"], m], 1), DynamicCache()
-        [c.update(k, v, l) for l, (k, v) in enumerate(C["kv"])]
+        mask, c = torch.cat([C["mask"], m], 1), Memory(C["kv"])
         s.switch["on"] = adapter
         o = s.m.model(input_ids=ids, attention_mask=mask, position_ids=(mask.cumsum(1) - 1).clamp_min(0)[:, C["mask"].shape[1]:], past_key_values=c, use_cache=True, output_hidden_states=bool(states))
         s.switch["on"] = False
@@ -201,7 +242,7 @@ def task(x, r, split):
 
 def questions(cond, r):
     """Wording and correct token for the four questions; the order of the lettered options is random."""
-    part = KINDS[cond][0] if cond != "none" else None
+    part = KINDS[cond][0] if cond in KINDS else None  # untouched, or the negative control
     q = dict(altered=(ALTERED, "Yes" if part else "No"))
     if part:
         o = ["text", "internal"]

@@ -13,7 +13,7 @@ import torch
 import torch.nn.functional as F
 
 from ..stats import jsd
-from .lab import KINDS, PARTS, RELIABLE, Lab, change_text, lists, questions, rng, task
+from .lab import KINDS, PARTS, PERMUTE, RELIABLE, Lab, change_text, lists, questions, rng, task
 
 NEUTRAL = "Describe the list in one short sentence."
 STATES = (7, 14, 21, 28)
@@ -52,13 +52,16 @@ def draw(x, r, cfg, alpha, split, kinds="train", layers="train", impact="train",
     x = dict(x, target=None, cond="none", shown=x["sentences"], plan=None)
     if want == "none":
         return x
+    if want == PERMUTE:
+        l = r.choice(cfg["layers"]["train"])
+        return dict(x, target=r.randrange(5), cond=PERMUTE, plan=dict(kind=PERMUTE, layer=l, alpha=1., target=r.randrange(5), seed=r.randrange(2**31)))
     part = "text" if want == "text" else r.choice(PARTS) if want == "internal" else want
     kind = r.choice([k for k, (p, t) in KINDS.items() if p == part and t == (kinds == "train")])
     x.update(target=r.randrange(5), cond=kind)
     if part == "text":
         x["shown"] = [change_text(s, kind, r, split) if i == x["target"] else s for i, s in enumerate(x["sentences"])]
     else:
-        l, j = r.choice(cfg["layers"][layers]), r.choice(cfg["impact"][impact])
+        l, j = r.choice([(l, j) for l in cfg["layers"][layers] for j in cfg["impact"][impact] if alpha[f"{kind}/{l}"][str(j)] is not None])  # only settings whose effect was reached
         x["plan"] = dict(kind=kind, layer=l, alpha=alpha[f"{kind}/{l}"][str(j)], target=x["target"], seed=r.randrange(2**31))
         x["impact_target"] = j
     return x
@@ -119,13 +122,42 @@ def learn(L, see, Q, T, rows=24):
     return {n: v for n, v in per.items() if count[n]}
 
 
+class Fit:
+    """Adaptive pieces. If a step does not fit in the memory allowed to this process, it is redone from the start in pieces half the size."""
+    def __init__(s, L, say=print, rows=32):
+        s.L, s.say, s.rows = L, say, rows
+
+    def learn(s, see, Q, T):
+        while True:
+            try:
+                return learn(s.L, see, Q, T, s.rows)
+            except torch.cuda.OutOfMemoryError:
+                if s.rows <= 2:
+                    raise
+            for p in s.L.adapter().values():
+                p.grad = None
+            s.rows //= 2
+            torch.cuda.empty_cache()
+            s.say(f"out of memory: continuing in pieces of {s.rows} questions")
+
+
+def limit_memory(device, margin=0.7):
+    """Allow only memory that is free on the card itself, less a margin in GiB. Without this, Windows moves the excess to system memory, which is slow and raises no error."""
+    if device == "cpu":
+        return None
+    free, total = torch.cuda.mem_get_info(device)
+    share = max(.1, (free + torch.cuda.memory_reserved(device) - margin * 2**30) / total)
+    torch.cuda.set_per_process_memory_fraction(min(1., share), device)
+    return share * total / 2**30
+
+
 def batch(L, cfg, alpha, step, seed):
     r = rng("train", seed, step)
     return [draw(x, r, cfg, alpha, "train") for x in lists("train", cfg["batch"], f"{seed}-{step}")], r
 
 
 def train(L, cfg, alpha, system, seed, steps, folder, clock, say):
-    T, path = ids(L), os.path.join(folder, f"{system}_{seed}.pt")
+    T, fit, path = ids(L), Fit(L, say), os.path.join(folder, f"{system}_{seed}.pt")
     if os.path.exists(path):
         return path
     L.reset(seed)
@@ -143,7 +175,7 @@ def train(L, cfg, alpha, system, seed, steps, folder, clock, say):
             g["lr"] = cfg["lr"] * min(step / 50, .5 * (1 + math.cos(math.pi * step / steps)) + .02)
         X, r = batch(L, cfg, alpha, step, 0)  # every system and seed sees the same examples in the same order
         _, see, Q, _, _ = prepare(L, X, r, "train", system, T)
-        per = learn(L, see, Q, T)
+        per = fit.learn(see, Q, T)
         if not math.isfinite(sum(per.values())):
             raise RuntimeError("loss is not finite")
         torch.nn.utils.clip_grad_norm_(A.values(), 1.)
@@ -171,7 +203,8 @@ def cells(split):
             **{f"new strength/{p}": dict(want=p, impact="held_out") for p in PARTS},
             **{f"new layer/{p}": dict(want=p, layers="held_out") for p in PARTS},
             **{f"new kind/{p}": dict(want=p, kinds="held_out") for p in (*PARTS, "text")},
-            "new part/mlp": dict(want="mlp", kinds="held_out")}
+            "new part/mlp": dict(want="mlp", kinds="held_out"),
+            "no effect/permuted memory": dict(want=PERMUTE)}
 
 
 def evaluate(L, cfg, alpha, split, system, adapter, path, clock, features=None):
@@ -268,7 +301,7 @@ def classifiers(L, cfg, alpha, steps, folder, clock, say):
 
 
 def strength(sweep, target):
-    """Strength at which the median impact first reaches the target, by straight-line interpolation in logarithms; the strongest setting if it never does."""
+    """Strength at which the median impact first reaches the target, by straight-line interpolation in logarithms; None if it never does."""
     a = sorted(sweep)
     for x, y in zip([None] + a, a):
         if sweep[y] >= target:
@@ -276,7 +309,7 @@ def strength(sweep, target):
                 return y
             u, v = math.log(max(sweep[x], 1e-7)), math.log(sweep[y])
             return round(math.exp(math.log(x) + (math.log(target) - u) / (v - u) * (math.log(y) - math.log(x))), 4)
-    return a[-1]
+    return None
 
 
 def calibrate(L, cfg, clock, say):
@@ -332,6 +365,7 @@ def main():
         log.flush()
 
     say(f"stage {a.stage} on {torch.cuda.get_device_name(a.device) if a.device != 'cpu' else 'cpu'}")
+    say(f"memory allowed: {limit_memory(a.device)} GiB")
     L, dev = Lab(**cfg["model"], device=a.device, rank=cfg["rank"]), os.path.join(a.out, "dev.json")
     clock.tick()
     if a.stage == "dev":

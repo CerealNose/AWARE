@@ -82,7 +82,7 @@ def test_held_out_settings_never_enter_training():
 
 
 def test_labels_follow_the_lettering():
-    q = questions("cache_noise", rng(1))
+    q = questions("cache_shrink", rng(1))
     assert q["part"][2]["ABC".index(q["part"][1])] == "cache"
     assert run.label(dict(order=q["part"][2], right=q["part"][1])) == 2
 
@@ -122,7 +122,7 @@ def test_analysis_recovers_known_truth(tmp_path, skill, expected):
 
 def test_strength_is_interpolated_to_the_target():
     s = {1.: .01, 2.: .04, 4.: .02}
-    assert abs(run.strength(s, .02) - 2 ** .5) < 1e-3 and run.strength(s, .005) == 1. and run.strength(s, .5) == 4.
+    assert abs(run.strength(s, .02) - 2 ** .5) < 1e-3 and run.strength(s, .005) == 1. and run.strength(s, .5) is None
 
 
 def test_small_pieces_give_the_same_gradient(L):
@@ -137,3 +137,27 @@ def test_small_pieces_give_the_same_gradient(L):
         run.learn(L, C, Q, T, rows)
         G.append(torch.cat([p.grad.flatten() for p in L.adapter().values()]))
     assert torch.allclose(G[0], G[1], atol=1e-5)
+
+
+def test_interventions_match_formulas_written_independently(L):
+    from aware.exp002 import checks
+    L.reset(0)
+    old = L.m.dtype
+    L.m.float()
+    r = checks.run(L, S, 1, tol=.001, least=1e-6)
+    L.m.to(old)
+    assert r["all ok"], r
+
+
+def test_recomputation_gives_the_same_gradient(L):
+    T, C, G = {"Yes": 5, "No": 6, "A": 7, "B": 8, "C": 9}, L.read(S), []
+    L.reset(0)
+    for p in L.adapter().values():
+        p.data += .01
+    for on in (False, True):
+        L.recompute = on
+        [setattr(p, "grad", None) for p in L.adapter().values()]
+        run.learn(L, C, [dict(row=i, q="altered", text="Why?", right="No") for i in range(3)], T)
+        G.append(torch.cat([p.grad.flatten() for p in L.adapter().values()]))
+    L.recompute = False
+    assert torch.allclose(G[0], G[1], atol=1e-6)
