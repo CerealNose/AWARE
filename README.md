@@ -18,6 +18,10 @@ A separate research track investigates learning, memory, adaptation and, ultimat
 
 [**Current Stage 1 results**](docs/mind-progress/current.md) · <!--stage1-->28/40 main evaluations · 0/12 longer evaluations · 150 training checkpoints
 
+![Mean adaptation and outcome prediction percentages by configuration, with completed seed counts](docs/mind-progress/figures/current-main.svg)
+
+Each bar averages the available seeds. Counts can differ while runs finish. [Explore individual seeds](https://cerealnose.github.io/AWARE/#data).
+
 ### Good choices after an environmental change
 
 | Configuration | Seed 1 | Seed 2 | Seed 3 | Seed 4 | Seed 5 |
@@ -32,6 +36,12 @@ A separate research track investigates learning, memory, adaptation and, ultimat
 | NoP large batch | 92% | 90% | 89% | — | — |
 
 Each column shows one seed for the main runs. A dash marks an unavailable result. The scores alone cannot isolate the effect of memory. [Longer runs and full metrics](docs/mind-progress/current.md) · [Original interim report](docs/mind-progress/2026-12-28.md)
+
+### Training curves
+
+![Good choices by update across all eight configurations, with individual seeds and their mean](docs/mind-progress/figures/current-learning.svg)
+
+Large-batch runs end at update 150. Other main runs continue to 300. [Download training data](docs/mind-progress/data/current-training.csv).
 
 <!--/stage1-->
 
