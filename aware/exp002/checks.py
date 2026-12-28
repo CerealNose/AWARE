@@ -166,7 +166,12 @@ def main():
     R = dict(mathematical={str(l): run(L, S, l) for l in layers})
     for l, r in R["mathematical"].items():
         print("layer", l, "all ok:", r["all ok"], {k: v for k, v in r.items() if isinstance(v, dict) and not v["ok"]}, flush=True)
-    os.makedirs(a.out, exist_ok=True)
+    dev = os.path.join(a.out, "dev.json")
+    if os.path.exists(dev):
+        with open(dev) as f:
+            R["matching"] = matching(L, cfg, json.load(f)["alpha"])
+        x = [(k, v / float(k.split("/")[2])) for k, v in R["matching"].items() if "/" in k]
+        print("effect on new lists, as a multiple of its target: within a factor of two", sum(.5 <= v <= 2 for _, v in x), "of", len(x), "| outside:", {k: round(v, 2) for k, v in x if not .5 <= v <= 2}, "| noise floor", R["matching"]["noise floor (negative control)"], flush=True)
     with open(os.path.join(a.out, "checks.json"), "w") as f:
         json.dump(R, f, indent=1)
 

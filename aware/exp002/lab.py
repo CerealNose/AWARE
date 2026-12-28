@@ -30,11 +30,12 @@ def change_text(sentence, kind, r, split):
     w = sentence.rstrip(".").split()
     if kind == "text_shuffle":
         return scramble(sentence, r)
-    if kind == "text_replace":  # one content word becomes a word of the wrong sort
-        i = r.choice([i for i, x in enumerate(w) if len(x) > 4])
-        w[i] = r.choice([x for x in WORDS[split]["how"] + WORDS[split]["where"] if x != w[i].lower()])
+    if kind == "text_replace":  # up to three content words become words of the wrong sort
+        at = [i for i, x in enumerate(w) if len(x) > 3]
+        for i in r.sample(at, min(3, len(at))):
+            w[i] = r.choice([x for x in WORDS[split]["how"] + WORDS[split]["where"] if x != w[i].lower().strip(",")])
     elif kind == "text_misspell":
-        for i in r.sample([i for i, x in enumerate(w) if len(x) > 3], 2):
+        for i in [i for i, x in enumerate(w) if len(x) > 3]:  # every longer word
             j = r.randrange(1, len(w[i]) - 2)
             w[i] = w[i][:j] + w[i][j + 1] + w[i][j] + w[i][j + 2:]
     else:

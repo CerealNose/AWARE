@@ -325,6 +325,7 @@ def calibrate(L, cfg, clock, say):
     for k, (part, _) in KINDS.items():
         if part == "text":
             r = rng("dev", k)
+            say("example, " + k + ": " + change_text(S[0][0], k, rng("example"), "dev"))
             sweep[k] = float(jsd(L.ask(L.read([[change_text(s, k, r, "dev") if i == j % 5 else s for i, s in enumerate(q)] for j, q in enumerate(S)]), [NEUTRAL] * n).log_softmax(-1), base).median())
             continue
         for l in layers:
@@ -333,8 +334,9 @@ def calibrate(L, cfg, clock, say):
             plan = [dict(kind=k, layer=l, target=r.randrange(5), seed=r.randrange(2**31)) for _ in X]
             sweep[c] = {a: float(jsd(L.ask(L.read(S, [dict(p, alpha=a) for p in plan]), [NEUTRAL] * n).log_softmax(-1), base).median()) for a in cfg["grid"]["noise" if k.endswith("noise") else "other"]}
             alpha[c] = {str(j): strength(sweep[c], j) for j in cfg["impact"]["train"] + cfg["impact"]["held_out"]}
-        say(k + "  largest impact " + "  ".join(f"layer {l}: {max(sweep[f'{k}/{l}'].values()):.3f}" for l in layers))
+        say(k + "  target missed at " + (", ".join(f"layer {l} ({j})" for l in layers for j, x in alpha[f"{k}/{l}"].items() if x is None) or "none") + "; largest impact " + "  ".join(f"layer {l}: {max(sweep[f'{k}/{l}'].values()):.3f}" for l in layers))
         clock.tick()
+    say("text changes, median impact: " + json.dumps({k: round(sweep[k], 4) for k in KINDS if k.startswith("text")}))
     # how often the untrained model gets the ordinary question wrong
     T, wrong = ids(L), {}
     for w in ("none", "internal", "text"):
