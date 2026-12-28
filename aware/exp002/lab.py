@@ -98,7 +98,7 @@ class Lab:
         return f
 
     def alter(s, x, p, layer):
-        """x: tokens x width. Strength 0 gives back x."""
+        """x: tokens x width. Strength 0 gives back x. For shrink, roll and erase, 1 is a complete change and more than 1 overshoots it."""
         y, k, al = x.float(), p["kind"].split("_")[1], p["alpha"]
         if k == "noise":
             v = torch.randn(y.shape[-1], generator=torch.Generator().manual_seed(p["seed"])).to(y.device)
@@ -145,7 +145,7 @@ class Lab:
             if p["part"] == "cache":
                 a, b = p["span"]
                 for l in range(p["layer"], min(p["layer"] + BAND, s.n)):
-                    for t in KV[l]:
+                    for t in KV[l][1:] if p["kind"] == "cache_roll" else KV[l]:  # moving keys and values together would only reorder the memory
                         x = t[p["row"], :, a:b].transpose(0, 1).flatten(1)
                         t[p["row"], :, a:b] = s.alter(x, p, l).view(b - a, t.shape[1], -1).transpose(0, 1)
         C = dict(kv=KV, mask=mask, spans=[[tuple(x + ids.shape[1] - len(r) for x in q) for q in sp] for r, sp in zip(rows, spans)])

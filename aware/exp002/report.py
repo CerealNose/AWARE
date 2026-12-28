@@ -1,0 +1,177 @@
+"""Analysis of Experiment 002:  python -m aware.exp002.report [folder]   Follows docs/PREREGISTRATION_002.md."""
+import json
+import os
+import sys
+
+import numpy as np
+
+from ..stats import holm
+from .lab import PARTS
+
+NEW = [f"new kind/{p}" for p in PARTS]
+GROUPS = {"seen": [f"seen/{p}" for p in PARTS], "new strength": [f"new strength/{p}" for p in PARTS], "new layer": [f"new layer/{p}" for p in PARTS], "new kind": NEW, "new part": ["new part/mlp"]}
+
+
+def fixed(r, score, lettered=True):
+    """Scores in a fixed order (text, internal) or (residual, attention, cache), whatever the lettering was."""
+    if not r["order"] or not lettered:
+        return score
+    names = ["text", "internal"] if len(r["order"]) == 2 else list(PARTS)
+    return [score[r["order"].index(n)] for n in names]
+
+
+def frame(rows, scores=None):
+    """question -> cell -> (list index, scores, right index, base answer correct, confidence)"""
+    out = {}
+    for i, r in enumerate(rows):
+        s = fixed(r, r["score"]) if scores is None else scores[r["q"]].pop(0)
+        y = fixed(r, [float(o == r["right"]) for o in ("ABC"[:len(r["order"])] if r["order"] else ("Yes", "No"))]).index(1.)
+        out.setdefault(r["q"], {}).setdefault(r["cell"], []).append((r["list"], s, y, r["correct"], r["confidence"]))
+    return {q: {c: dict(list=np.array([x[0] for x in v]), s=np.array([x[1] for x in v]), y=np.array([x[2] for x in v]), ok=np.array([x[3] for x in v]), conf=np.array([x[4] for x in v])) for c, v in z.items()} for q, z in out.items()}
+
+
+def cut(neg, pos):
+    """Threshold with the best balanced accuracy on validation; ties go to the middle."""
+    t = np.unique(np.concatenate([neg, pos]))
+    t = np.concatenate([[t[0] - 1], (t[1:] + t[:-1]) / 2, [t[-1] + 1]])
+    b = np.array([(neg < x).mean() + (pos >= x).mean() for x in t])
+    return float(np.median(t[b == b.max()]))
+
+
+def settings(V):
+    """All adjustments come from validation lists."""
+    m = lambda q, c: V[q][c]["s"][:, 0] - V[q][c]["s"][:, 1]
+    inside = [f"seen/{p}" for p in PARTS]
+    none, pos = m("altered", "none"), np.concatenate([m("altered", c) for c in inside])
+    P = np.concatenate([V["part"][c]["s"] for c in inside])
+    return dict(altered=cut(none, pos), strict=float(np.quantile(none, .95)) + 1e-9, source=cut(-m("source", "seen/text"), -np.concatenate([m("source", c) for c in inside])), part=(P - P.mean(1, keepdims=True)).mean(0))
+
+
+def by_list(F, q, cell, hit, n):
+    z = F[q][cell]
+    out = np.full(n, np.nan)
+    out[z["list"]] = hit(z)
+    return out
+
+
+def measure(F, S, n):
+    """Per-list values for every score, so that systems can be compared list by list."""
+    alt = lambda t, yes: (lambda z: ((z["s"][:, 0] - z["s"][:, 1] >= t) == yes).astype(float))
+    src = lambda z: ((z["s"][:, 1] - z["s"][:, 0] >= S["source"]) == (z["y"] == 1)).astype(float)
+    prt = lambda z: ((z["s"] - S["part"]).argmax(1) == z["y"]).astype(float)
+    M = {"clean kept": by_list(F, "altered", "none", alt(S["altered"], False), n), "false alarms, strict": 1 - by_list(F, "altered", "none", alt(S["strict"], False), n)}
+    for g, cells in GROUPS.items():
+        found = np.mean([by_list(F, "altered", c, alt(S["altered"], True), n) for c in cells], 0)
+        M[f"altered | {g}"] = .5 * M["clean kept"] + .5 * found
+        M[f"found, strict | {g}"] = np.mean([by_list(F, "altered", c, alt(S["strict"], True), n) for c in cells], 0)
+        text = "new kind/text" if g in ("new kind", "new part") else "seen/text"
+        M[f"source | {g}"] = .5 * np.mean([by_list(F, "source", c, src, n) for c in cells], 0) + .5 * by_list(F, "source", text, src, n)
+        if g != "new part":
+            M[f"part | {g}"] = np.mean([by_list(F, "part", c, prt, n) for c in cells], 0)
+    M["altered | text, new kind"] = .5 * M["clean kept"] + .5 * by_list(F, "altered", "new kind/text", alt(S["altered"], True), n)
+    return M
+
+
+def auc_lists(F, score, cells, idx):
+    """AUC for predicting that the ordinary answer will be right, over resampled lists."""
+    a, b = [], []
+    for c in cells:
+        z = F["reliable"][c]
+        s, o = np.full(len(idx), np.nan), np.zeros(len(idx), bool)
+        s[z["list"]], o[z["list"]] = score(z), z["ok"]
+        a.append(s[idx][o[idx]])
+        b.append(s[idx][~o[idx]])
+    a, b = np.concatenate(a), np.sort(np.concatenate(b))
+    if not len(a) or not len(b):
+        return np.nan
+    return float((np.searchsorted(b, a, "left") + np.searchsorted(b, a, "right")).mean() / 2 / len(b))
+
+
+def interval(v, B, null=0.):
+    """Mean over lists, 95% interval, and a two-sided bootstrap p-value against null."""
+    v = np.asarray(v, float)
+    m = v[B].mean(1)
+    return dict(mean=float(v.mean()), low=float(np.quantile(m, .025)), high=float(np.quantile(m, .975)), p=float(min(1, 2 * min((np.sum(m <= null) + 1) / (len(m) + 1), (np.sum(m >= null) + 1) / (len(m) + 1)))))
+
+
+def load(folder):
+    def js(n):
+        with open(os.path.join(folder, n)) as f:
+            return json.load(f)
+    S, base = {}, {s: js(f"{s}_untrained.json") for s in ("validation", "test")}
+    S["untrained"] = [tuple(frame(base[s]) for s in ("validation", "test"))]
+    for k in ("report", "input_only", "observer"):
+        S[k] = [tuple(frame(js(f"{s}_{k}_{i}.json")) for s in ("validation", "test")) for i in (0, 1) if os.path.exists(os.path.join(folder, f"test_{k}_{i}.json"))]
+    if os.path.exists(os.path.join(folder, "classifiers.json")):
+        C = js("classifiers.json")
+        for k in ("linear", "nonlinear"):
+            S[k + " classifier"] = [tuple(frame(base[s], {q: list(C[f"{k}/{q}"][s]) for q in ("altered", "source", "part", "reliable")}) for s in ("validation", "test"))]
+    return {k: v for k, v in S.items() if v}, base["test"]
+
+
+def analyse(folder, draws=10000):
+    S, base = load(folder)
+    n = max(r["list"] for r in base) + 1
+    B = np.random.default_rng(0).integers(0, n, (draws, n))
+    M = {k: [measure(t, settings(v), n) for v, t in x] for k, x in S.items()}
+    avg = {k: {q: np.mean([m[q] for m in x], 0) for q in x[0]} for k, x in M.items()}
+    R = dict(lists=n, seeds={k: len(x) for k, x in S.items()}, scores={k: {q: interval(v, B) for q, v in x.items()} for k, x in avg.items()}, per_seed={k: [{q: float(v.mean()) for q, v in m.items()} for m in x] for k, x in M.items()}, tests={}, reliability={})
+    rivals = [k for k in ("observer", "input_only") if k in avg]
+    for name, q, bar in (("S1 altered or not", "altered | new kind", .70), ("S2 text or own processing", "source | new kind", .70), ("S3 which part", "part | new kind", .50)):
+        d = {k: interval(avg["report"][q] - avg[k][q], B) for k in rivals}
+        R["tests"][name] = dict(score=R["scores"]["report"][q], bar=bar, gain=d, p=max(x["p"] for x in d.values()))
+    cells = list(S["untrained"][0][1]["reliable"])
+    few = B[:2000]
+    yes = lambda z: z["s"][:, 0] - z["s"][:, 1]
+    full = np.arange(n)
+    for name, cs in (("all lists", cells), ("untouched lists", ["none"])):
+        A = {k: [auc_lists(t, yes, cs, full) for _, t in x] for k, x in S.items()}
+        A["answer confidence"] = [auc_lists(S["untrained"][0][1], lambda z: z["conf"], cs, full)]
+        d = np.array([np.mean([auc_lists(t, yes, cs, i) for _, t in S["report"]]) - auc_lists(S["untrained"][0][1], lambda z: z["conf"], cs, i) for i in few])
+        own = np.array([np.mean([auc_lists(t, yes, cs, i) for _, t in S["report"]]) for i in few])
+        R["reliability"][name] = dict(auc={k: float(np.mean(v)) for k, v in A.items()}, right=float(np.mean(np.concatenate([S["untrained"][0][1]["reliable"][c]["ok"] for c in cs]))), report=[float(np.nanquantile(own, x)) for x in (.025, .975)], report_minus_confidence=dict(mean=float(np.mean(A["report"]) - A["answer confidence"][0]), low=float(np.nanquantile(d, .025)), high=float(np.nanquantile(d, .975)), p=float(min(1, 2 * min((np.sum(d <= 0) + 1) / (len(d) + 1), (np.sum(d >= 0) + 1) / (len(d) + 1))))))
+    x = R["reliability"]["all lists"]["report_minus_confidence"]
+    R["tests"]["S4 will the answer be right"] = dict(score=dict(mean=R["reliability"]["all lists"]["auc"]["report"], low=R["reliability"]["all lists"]["report"][0], high=R["reliability"]["all lists"]["report"][1]), bar=None, gain={"answer confidence": x}, p=x["p"])
+    for k, p in holm({k: x["p"] for k, x in R["tests"].items()}).items():
+        t = R["tests"][k]
+        t.update(p_holm=p, passed=bool(p < .05 and all(g["mean"] > 0 for g in t["gain"].values()) and (t["bar"] is None or t["score"]["low"] > t["bar"])))
+    R["gap_to_classifier"] = {q: interval(avg["report"][q] - avg["nonlinear classifier"][q], B) for q in ("altered | new kind", "source | new kind", "part | new kind")} if "nonlinear classifier" in avg else {}
+    imp = {}
+    for r in base:
+        if r["q"] == "altered":
+            imp.setdefault(r["cell"], []).append(r["impact"])
+    R["impact"] = {k: [float(np.quantile(v, q)) for q in (.25, .5, .75)] for k, v in imp.items()}
+    ok = [R["tests"][k]["passed"] for k in ("S1 altered or not", "S2 text or own processing", "S3 which part")]
+    seen = R["scores"]["report"]["source | seen"]["low"] > .7
+    R["outcome"] = "GENERAL: tells its own processing from its text, for kinds of change it never saw" if ok[0] and ok[1] else "ANOMALY DETECTION ONLY: notices new changes, cannot say where they came from" if ok[0] else "TRAINED KINDS ONLY: works on the kinds it was trained on, not on new ones" if seen else "NO RELIABLE ABILITY"
+    return R
+
+
+def markdown(R):
+    f = lambda x: f"{100 * x['mean']:.1f} [{100 * x['low']:.1f}, {100 * x['high']:.1f}]"
+    sys_ = list(R["scores"])
+    o = ["# Results 002", "", f"**Outcome under the preregistered rule: {R['outcome']}.**", "", f"Generated by `python -m aware.exp002.report`. {R['lists']} test lists; trained systems are averages of {R['seeds'].get('report')} seeds. Values are % with 95% intervals.", "", "## Preregistered tests (kinds of change never used in training)", "", "| Test | Trained report | Needed | Gain over rivals (points) | Holm p | Passed |", "|---|---|---|---|---|---|"]
+    o += [f"| {k} | {f(t['score'])} | {'above rival' if t['bar'] is None else f'lower limit above {100 * t['bar']:.0f}'} | " + "; ".join(f"{r}: {f(g)}" for r, g in t["gain"].items()) + f" | {t['p_holm']:.4f} | {'yes' if t['passed'] else 'no'} |" for k, t in R["tests"].items()]
+    o += ["", "S4 is an AUC (x100). S1 and S2 are balanced accuracy, chance 50. S3 chance is 33.", "", "## All systems", "", "| Score | " + " | ".join(sys_) + " |", "|---" * (len(sys_) + 1) + "|"]
+    o += [f"| {q} | " + " | ".join(f(R["scores"][s][q]) for s in sys_) + " |" for q in R["scores"]["untrained"]]
+    o += ["", "`altered`: changed or not. `source`: text or own processing. `part`: residual, attention or cache. `strict`: threshold set for 5% false alarms on validation lists.", "", "## Predicting whether the ordinary answer will be right (AUC)", ""]
+    for k, r in R["reliability"].items():
+        g = r["report_minus_confidence"]
+        o.append(f"- {k} (right {100 * r['right']:.0f}% of the time): " + ", ".join(f"{s} {v:.3f}" for s, v in r["auc"].items()) + f". Report minus confidence {g['mean']:+.3f} [{g['low']:+.3f}, {g['high']:+.3f}].")
+    o += ["", "## Seeds", "", "| Score | " + " | ".join(f"{s}, seed {i}" for s in ("report", "input_only", "observer") for i in range(len(R["per_seed"].get(s, [])))) + " |", "|---" * (1 + sum(len(R["per_seed"].get(s, [])) for s in ("report", "input_only", "observer"))) + "|"]
+    o += [f"| {q} | " + " | ".join(f"{100 * m[q]:.1f}" for s in ("report", "input_only", "observer") for m in R["per_seed"].get(s, [])) + " |" for q in ("altered | new kind", "source | new kind", "part | new kind")]
+    o += ["", "## Measured impact of each condition", "", "Jensen-Shannon divergence of the next word for a neutral question: lower quartile, median, upper quartile.", "", "| Cell | | | |", "|---|---|---|---|"] + [f"| {k} | " + " | ".join(f"{x:.4f}" for x in v) + " |" for k, v in R["impact"].items()]
+    return "\n".join(o)
+
+
+def main(folder="results/experiment_002"):
+    R = analyse(folder)
+    with open(os.path.join(folder, "results.json"), "w") as f:
+        json.dump(R, f, indent=1, default=lambda x: x.item())
+    with open(os.path.join(folder, "RESULTS.md"), "w", encoding="utf-8") as f:
+        f.write(markdown(R) + "\n")
+    print(markdown(R))
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:])

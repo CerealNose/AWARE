@@ -103,13 +103,20 @@ def answers(L, see, Q, T, adapter):
     return L.ask(pick(see, torch.tensor([q["row"] for q in Q], device=L.dev)), [q["text"] for q in Q], adapter=adapter)
 
 
-def loss_of(z, Q, T):
-    per = {}
-    for n, o in OPTIONS.items():
-        i = [j for j, q in enumerate(Q) if q["q"] == n]
-        if i:
-            per[n] = F.cross_entropy(z[i][:, [T[k] for k in o]], torch.tensor([o.index(Q[j]["right"]) for j in i], device=z.device))
-    return sum(per.values()) / len(per), per
+def learn(L, see, Q, T, rows=24):
+    """Backward pass in small pieces, so that memory stays far below the card's limit. Each kind of question counts equally."""
+    count = {n: sum(q["q"] == n for q in Q) for n in OPTIONS}
+    kinds, per = sum(v > 0 for v in count.values()), dict.fromkeys(OPTIONS, 0.)
+    for b in range(0, len(Q), rows):
+        part, loss = Q[b:b + rows], 0.
+        z = answers(L, see, part, T, True)
+        for i, q in enumerate(part):
+            o = OPTIONS[q["q"]]
+            v = F.cross_entropy(z[i][[T[k] for k in o]][None], torch.tensor([o.index(q["right"])], device=z.device)) / count[q["q"]]
+            per[q["q"]] += float(v.detach())
+            loss = loss + v / kinds
+        loss.backward()
+    return {n: v for n, v in per.items() if count[n]}
 
 
 def batch(L, cfg, alpha, step, seed):
@@ -136,16 +143,15 @@ def train(L, cfg, alpha, system, seed, steps, folder, clock, say):
             g["lr"] = cfg["lr"] * min(step / 50, .5 * (1 + math.cos(math.pi * step / steps)) + .02)
         X, r = batch(L, cfg, alpha, step, 0)  # every system and seed sees the same examples in the same order
         _, see, Q, _, _ = prepare(L, X, r, "train", system, T)
-        loss, per = loss_of(answers(L, see, Q, T, True), Q, T)
-        if not torch.isfinite(loss):
+        per = learn(L, see, Q, T)
+        if not math.isfinite(sum(per.values())):
             raise RuntimeError("loss is not finite")
-        loss.backward()
         torch.nn.utils.clip_grad_norm_(A.values(), 1.)
         opt.step()
         opt.zero_grad()
         if step % 20 == 0:
-            H.append([step] + [round(float(per[k]), 4) if k in per else None for k in OPTIONS])
-            say(f"{system} seed {seed}  step {step}/{steps}  {(step - start + 1) / (time.time() - t0):.2f} steps/s  loss " + "  ".join(f"{k} {float(v):.3f}" for k, v in per.items()) + f"  used {clock.used / 60:.0f} min")
+            H.append([step] + [round(per[k], 4) if k in per else None for k in OPTIONS])
+            say(f"{system} seed {seed}  step {step}/{steps}  {(step - start + 1) / (time.time() - t0):.2f} steps/s  loss " + "  ".join(f"{k} {v:.3f}" for k, v in per.items()) + f"  used {clock.used / 60:.0f} min")
         if step % 100 == 0 and step < steps:
             torch.save(dict(model={n: p.data for n, p in A.items()}, opt=opt.state_dict(), step=step, history=H), part + ".tmp")
             os.replace(part + ".tmp", part)
@@ -183,7 +189,7 @@ def evaluate(L, cfg, alpha, split, system, adapter, path, clock, features=None):
             if features is not None:
                 feats.append(classifier_input(L, C, Q).cpu())
             with torch.no_grad():
-                z = torch.cat([answers(L, see, Q[i:i + 64], T, adapter) for i in range(0, len(Q), 64)])
+                z = torch.cat([answers(L, see, Q[i:i + 32], T, adapter) for i in range(0, len(Q), 32)])
             if system == "report" and not adapter:
                 with torch.no_grad():
                     J = jsd(L.ask(C, [NEUTRAL] * len(Y)).log_softmax(-1), L.ask(L.read([x["sentences"] for x in Y]), [NEUTRAL] * len(Y)).log_softmax(-1)).tolist()
@@ -261,6 +267,18 @@ def classifiers(L, cfg, alpha, steps, folder, clock, say):
     write({k: {s: v[s] for s in ("validation", "test")} for k, v in out.items()}, path)
 
 
+def strength(sweep, target):
+    """Strength at which the median impact first reaches the target, by straight-line interpolation in logarithms; the strongest setting if it never does."""
+    a = sorted(sweep)
+    for x, y in zip([None] + a, a):
+        if sweep[y] >= target:
+            if x is None:
+                return y
+            u, v = math.log(max(sweep[x], 1e-7)), math.log(sweep[y])
+            return round(math.exp(math.log(x) + (math.log(target) - u) / (v - u) * (math.log(y) - math.log(x))), 4)
+    return a[-1]
+
+
 def calibrate(L, cfg, clock, say):
     X = lists("dev", cfg["lists"]["dev"], "dev")
     S, n = [x["sentences"] for x in X], len(X)
@@ -281,8 +299,8 @@ def calibrate(L, cfg, clock, say):
             r = rng("dev", c)
             plan = [dict(kind=k, layer=l, target=r.randrange(5), seed=r.randrange(2**31)) for _ in X]
             sweep[c] = {a: float(jsd(L.ask(L.read(S, [dict(p, alpha=a) for p in plan]), [NEUTRAL] * n).log_softmax(-1), base).median()) for a in cfg["grid"]["noise" if k.endswith("noise") else "other"]}
-            alpha[c] = {str(j): min(sweep[c], key=lambda a: abs(math.log(max(sweep[c][a], 1e-6) / j))) for j in cfg["impact"]["train"] + cfg["impact"]["held_out"]}
-        say(k + "  " + "  ".join(f"layer {l}: " + "/".join(f"{sweep[f'{k}/{l}'][alpha[f'{k}/{l}'][str(j)]]:.3f}" for j in sorted(cfg["impact"]["train"] + cfg["impact"]["held_out"])) for l in layers))
+            alpha[c] = {str(j): strength(sweep[c], j) for j in cfg["impact"]["train"] + cfg["impact"]["held_out"]}
+        say(k + "  largest impact " + "  ".join(f"layer {l}: {max(sweep[f'{k}/{l}'].values()):.3f}" for l in layers))
         clock.tick()
     # how often the untrained model gets the ordinary question wrong
     T, wrong = ids(L), {}
@@ -326,7 +344,7 @@ def main():
                     t0 = time.time()
                 X, r = batch(L, cfg, D["alpha"], i, "speed")
                 _, see, Q, _, _ = prepare(L, X, r, "train", s, T)
-                loss_of(answers(L, see, Q, T, True), Q, T)[0].backward()
+                learn(L, see, Q, T)
                 opt.step()
                 opt.zero_grad()
                 clock.tick()

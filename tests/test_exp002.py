@@ -85,3 +85,55 @@ def test_labels_follow_the_lettering():
     q = questions("cache_noise", rng(1))
     assert q["part"][2]["ABC".index(q["part"][1])] == "cache"
     assert run.label(dict(order=q["part"][2], right=q["part"][1])) == 2
+
+
+def _rows(split, skill, seed=0):
+    """Made-up records with a known level of skill, for checking the analysis."""
+    r, out = rng(split, skill, seed), []
+    for c in run.cells(split):
+        part = c.split("/")[-1]
+        for i in range(60):
+            q = {"altered": (["Yes", "No"], None, "No" if c == "none" else "Yes")}
+            if c != "none":
+                o = ["text", "internal"] if r.random() < .5 else ["internal", "text"]
+                q["source"] = (o, o, "AB"[o.index("text" if part == "text" else "internal")])
+            if part in ("residual", "attention", "cache"):
+                o = r.sample(["residual", "attention", "cache"], 3)
+                q["part"] = (o, o, "ABC"[o.index(part)])
+            ok = r.random() < .7
+            q["reliable"] = (["Yes", "No"], None, "Yes" if ok else "No")
+            for n, (opt, order, right) in q.items():
+                k = opt.index(right) if n in ("altered", "reliable") else "ABC".index(right)
+                out.append(dict(list=i, cell=c, cond="x", layer=None, q=n, right=right, order=order, score=[skill * (j == k) + r.gauss(0, 1) for j in range(len(opt))], correct=ok, confidence=r.random(), impact=.01))
+    return out
+
+
+@pytest.mark.parametrize("skill,expected", [(6., "GENERAL"), (0., "NO RELIABLE ABILITY")])
+def test_analysis_recovers_known_truth(tmp_path, skill, expected):
+    from aware.exp002.report import analyse
+    for s in ("validation", "test"):
+        for name in ("untrained", "input_only_0", "observer_0", "report_0"):
+            (tmp_path / f"{s}_{name}.json").write_text(json.dumps(_rows(s, skill if name == "report_0" else 0., name)))
+    R = analyse(str(tmp_path), 500)
+    assert R["outcome"].startswith(expected)
+    assert abs(R["scores"]["observer"]["source | new kind"]["mean"] - .5) < .12
+    assert abs(R["scores"]["report"]["part | new kind"]["mean"] - (1. if skill else 1 / 3)) < .12
+
+
+def test_strength_is_interpolated_to_the_target():
+    s = {1.: .01, 2.: .04, 4.: .02}
+    assert abs(run.strength(s, .02) - 2 ** .5) < 1e-3 and run.strength(s, .005) == 1. and run.strength(s, .5) == 4.
+
+
+def test_small_pieces_give_the_same_gradient(L):
+    L.reset(0)
+    for p in L.adapter().values():
+        p.data += .01
+    T, C = {"Yes": 5, "No": 6, "A": 7, "B": 8, "C": 9}, L.read(S)
+    Q = [dict(row=i % 3, q=q, text="Why " * (1 + i % 2), right=r) for i, (q, r) in enumerate([("altered", "Yes"), ("source", "B"), ("altered", "No"), ("part", "C"), ("reliable", "No")])]
+    G = []
+    for rows in (2, 50):
+        [setattr(p, "grad", None) for p in L.adapter().values()]
+        run.learn(L, C, Q, T, rows)
+        G.append(torch.cat([p.grad.flatten() for p in L.adapter().values()]))
+    assert torch.allclose(G[0], G[1], atol=1e-5)
