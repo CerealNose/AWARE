@@ -23,14 +23,25 @@ class Rules:
     berries: int = 4  # of each kind
     life: int = 200
     changes: tuple = ((60, 140),)  # one window per change of rule
+    drift: float = 0.  # chance that a push moves the agent somewhere it did not choose
+    reliable: float = 1.  # chance that a berry does what its kind usually does
+    mirrored: bool = False  # up and down swapped, left and right swapped
 
 
 TRAIN = Rules()
-HELD_OUT = {  # never used in training
+SAME_KIND = {  # never used in training; only sizes, amounts and timing differ
     "larger": replace(TRAIN, size=13, rocks=10, berries=8),
     "rocky": replace(TRAIN, rocks=12),
     "two changes": replace(TRAIN, changes=((40, 80), (110, 150))),
+    "four changes": replace(TRAIN, changes=((30, 45), (70, 85), (110, 125), (150, 165))),
 }
+NEW_KIND = {  # never used in training; something works in a way it never met
+    "scarce": replace(TRAIN, berries=1),
+    "drifting": replace(TRAIN, drift=.15),
+    "unreliable": replace(TRAIN, reliable=.8),
+}
+MIRROR = replace(TRAIN, mirrored=True)  # used for the forgetting test
+HELD_OUT = {**SAME_KIND, **NEW_KIND}
 
 
 class Valley:
@@ -69,11 +80,15 @@ class Valley:
 
     def step(s, action):
         """Returns the observation, the outcome (energy gained when fed, lost when harmed, 0 otherwise), which kind was eaten, and whether the life is over."""
-        to = s.pos + s.moves[action]
+        go = action if not s.rules.mirrored else torch.where(action < 4, action ^ 1, action)
+        if s.rules.drift: go = torch.where(torch.rand(s.n, generator=s.rng, device=s.dev) < s.rules.drift, torch.randint(0, 4, (s.n,), generator=s.rng, device=s.dev), go)
+        to = s.pos + s.moves[go]
         there = s.grid[s.row, to[:, 0], to[:, 1]]
         s.pos = torch.where((there == 1)[:, None], s.pos, to)
         ate = torch.where(there >= 2, there, 0)
-        out = torch.where(ate == 0, 0., torch.where(ate == s.good, FED, HARMED))
+        feeds = ate == s.good
+        if s.rules.reliable < 1: feeds = feeds ^ (torch.rand(s.n, generator=s.rng, device=s.dev) >= s.rules.reliable)
+        out = torch.where(ate == 0, 0., torch.where(feeds, FED, HARMED))
         e = (ate > 0).nonzero()[:, 0]
         if len(e):
             s.grid[e, s.pos[e, 0], s.pos[e, 1]] = 0

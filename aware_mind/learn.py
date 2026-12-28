@@ -8,12 +8,19 @@ import torch.nn.functional as F
 from .core import Core
 from .world import TRAIN, Valley
 
-VARIANTS = {  # prediction weight, memory
-    "core": (1.0, True),
-    "no prediction": (0.0, True),  # a standard recurrent reinforcement learner
-    "no memory": (1.0, False),
+BIG = dict(worlds=512, entropy=.02, updates=150)  # half the updates, so the same number of steps
+VARIANTS = {  # weight of predicting the view, weight of predicting the outcome, memory, settings
+    "standard": (1., 1., True, {}),
+    "W0.1": (.1, .1, True, {}),
+    "W0.03": (.03, .03, True, {}),
+    "NoP": (0., 0., True, {}),  # an ordinary recurrent reinforcement learner
+    "outcome only": (0., 1., True, {}),
+    "no memory": (1., 1., False, {}),
+    "standard, large batch": (1., 1., True, BIG),
+    "NoP, large batch": (0., 0., True, BIG),
 }
-HYPER = dict(worlds=256, updates=150, epochs=4, parts=4, lr=7e-4, gamma=.95, lam=.95, clip=.2, entropy=.01, value=.5, max_grad=.5, width=192, state=192)
+PRINCIPAL = ("standard", "W0.1", "W0.03", "NoP")
+HYPER = dict(worlds=256, updates=300, epochs=4, parts=4, lr=7e-4, gamma=.95, lam=.95, clip=.2, entropy=.01, value=.5, max_grad=.5, width=192, state=192)
 
 
 @torch.no_grad()
@@ -34,27 +41,43 @@ def live(core, world, greedy=False, rng=None):
     return dict(zip(("obs", "a", "lp", "val", "r", "ate", "view", "next", "good"), (torch.stack(x, 1) for x in zip(*out))))
 
 
-def losses(core, B, weight, hp):
+def losses(core, B, weights, hp):
     y, _ = core(B["obs"], core.start(len(B["obs"]), B["obs"].device))
     lp = core.act(y).log_softmax(-1)
     ratio = (lp.gather(-1, B["a"][..., None])[..., 0] - B["lp"]).exp()
     act = -torch.minimum(ratio * B["adv"], ratio.clamp(1 - hp["clip"], 1 + hp["clip"]) * B["adv"]).mean()
     value = F.mse_loss(core.value(y)[..., 0], B["ret"])
     entropy = -(lp.exp() * lp).sum(-1).mean()
-    # The predictor is always trained, so that it can be measured in every variant. With weight 0 it learns from a copy and cannot shape the state.
-    see, feel = core.foresee(y if weight else y.detach(), B["a"])
-    seen = F.cross_entropy(see.flatten(0, 2), B["next"].flatten())
-    felt = F.cross_entropy(feel.flatten(0, 1), (B["r"].sign().long() + 1).flatten(), weight=torch.tensor([5., 1., 5.], device=y.device))
-    total = act + hp["value"] * value - hp["entropy"] * entropy + (weight or 1.) * (seen + felt)
+    # Both predictions are always trained, so that they can be measured in every variant. With weight 0 they learn from a copy and
+    # cannot shape the state: that is all "no prediction" removes.
+    guess = lambda w, k: core.foresee(y if w else y.detach(), B["a"])[k]
+    seen = F.cross_entropy(guess(weights[0], 0).flatten(0, 2), B["next"].flatten())
+    felt = F.cross_entropy(guess(weights[1], 1).flatten(0, 1), (B["r"].sign().long() + 1).flatten(), weight=torch.tensor([5., 1., 5.], device=y.device))
+    total = act + hp["value"] * value - hp["entropy"] * entropy + (weights[0] or 1.) * seen + (weights[1] or 1.) * felt
     return total, dict(act=act, value=value, entropy=entropy, see=seen, feel=felt)
 
 
-def train(variant, seed, device="cpu", rules=TRAIN, hp=None, log=None, keep=None):
-    """Returns the trained core and its history. `log` receives one record per update."""
-    hp = {**HYPER, **(hp or {})}
-    weight, memory = VARIANTS[variant]
+def pulls(core, B, weights, hp):
+    """How hard, and in which direction, each objective pulls on the shared layers. Measured on one part of the batch, not used for learning."""
+    shared = [*core.perceive.parameters(), *core.recur.parameters()]
+    y, _ = core(B["obs"], core.start(len(B["obs"]), B["obs"].device))
+    lp = core.act(y).log_softmax(-1)
+    ratio = (lp.gather(-1, B["a"][..., None])[..., 0] - B["lp"]).exp()
+    act = -(ratio * B["adv"]).mean() + hp["value"] * F.mse_loss(core.value(y)[..., 0], B["ret"]) + hp["entropy"] * (lp.exp() * lp).sum(-1).mean()
+    see, feel = core.foresee(y, B["a"])
+    seen = F.cross_entropy(see.flatten(0, 2), B["next"].flatten())
+    felt = F.cross_entropy(feel.flatten(0, 1), (B["r"].sign().long() + 1).flatten(), weight=torch.tensor([5., 1., 5.], device=y.device))
+    g = [torch.cat([p.flatten() for p in torch.autograd.grad(x, shared, retain_graph=True)]) for x in (act, seen, felt)]
+    cos = lambda a, b: float(F.cosine_similarity(a, b, 0))
+    return dict(size_act=float(g[0].norm()), size_view=float(g[1].norm()), size_outcome=float(g[2].norm()), act_view=cos(g[0], g[1]), act_outcome=cos(g[0], g[2]))
+
+
+def train(variant, seed, device="cpu", rules=TRAIN, hp=None, log=None, keep=None, core=None):
+    """Returns the trained core and its history. `log` receives one record per update. Give `core` to continue from existing weights."""
+    see, feel, memory, own = VARIANTS[variant]
+    weights, hp = (see, feel), {**HYPER, **own, **(hp or {})}
     torch.manual_seed(seed)
-    core = Core(hp["width"], hp["state"], memory).to(device)
+    core = core or Core(hp["width"], hp["state"], memory).to(device)
     world, rng = Valley(hp["worlds"], rules, seed=10_000 + seed, device=device), torch.Generator(device=device).manual_seed(20_000 + seed)
     opt, hist, t0 = torch.optim.Adam(core.parameters(), lr=hp["lr"], eps=1e-5), [], time.time()
     for u in range(hp["updates"]):
@@ -68,15 +91,15 @@ def train(variant, seed, device="cpu", rules=TRAIN, hp=None, log=None, keep=None
             adv[:, t] = last
         B["ret"] = adv + B["val"]
         B["adv"] = (adv - adv.mean()) / (adv.std() + 1e-8)
-        M = {}
+        M, tug = {}, pulls(core, {k: v[:64] for k, v in B.items()}, weights, hp)
         for _ in range(hp["epochs"]):
             for i in torch.randperm(world.n, generator=rng, device=device).chunk(hp["parts"]):
-                total, parts = losses(core, {k: v[i] for k, v in B.items()}, weight, hp)
+                total, parts = losses(core, {k: v[i] for k, v in B.items()}, weights, hp)
                 opt.zero_grad(); total.backward()
                 grad = torch.nn.utils.clip_grad_norm_(core.parameters(), hp["max_grad"])
                 opt.step()
                 for k, v in dict(parts, grad=grad).items(): M.setdefault(k, []).append(v.detach())
-        rec = dict(update=u + 1, steps=(u + 1) * world.n * T, score=float(B["r"].sum(1).mean()), seconds=round(time.time() - t0, 2), **{k: float(torch.stack(v).mean()) for k, v in M.items()})
+        rec = dict(update=u + 1, steps=(u + 1) * world.n * T, score=float(B["r"].sum(1).mean()), meals=float((B["ate"] > 0).sum(1).float().mean()), right=float((B["ate"] == B["good"])[B["ate"] > 0].float().mean()), pulls=tug, seconds=round(time.time() - t0, 2), **{k: float(torch.stack(v).mean()) for k, v in M.items()})
         rec["weights"] = {k: round(float(p.detach().norm()), 4) for k, p in core.named_parameters() if p.ndim > 1}
         rec["gradients"] = {k: round(float(p.grad.norm()), 5) for k, p in core.named_parameters() if p.ndim > 1 and p.grad is not None}
         hist.append(rec)

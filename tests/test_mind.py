@@ -63,6 +63,23 @@ def test_shifted_view_is_right_where_it_claims_to_know():
         assert (p == w.view())[k].float().mean() > .985  # a new berry may appear in sight
 
 
+def test_new_kinds_of_world_do_what_they_say():
+    from dataclasses import replace
+    w = world.Valley(400, replace(world.TRAIN, rocks=0), seed=1); m = world.Valley(400, replace(world.TRAIN, rocks=0, mirrored=True), seed=1)
+    p = w.pos.clone(); mid = ((p > 4) & (p < 8)).all(1); up = torch.zeros(400, dtype=torch.long)
+    w.step(up); m.step(up)
+    assert (w.pos - p)[mid].tolist() == [[-1, 0]] * int(mid.sum()) and (m.pos - p)[mid].tolist() == [[1, 0]] * int(mid.sum())
+    u, a, ok, meals = world.Valley(256, world.NEW_KIND["unreliable"], seed=2), baselines.Random(256, 3), 0, 0
+    for _ in range(200):
+        g = u.good; _, r, ate, _ = u.step(a.act(None, None, None)); ok += int(((r > 0) == (ate == g))[ate > 0].sum()); meals += int((ate > 0).sum())
+    assert abs(ok / meals - .8) < .03
+
+
+def test_retention_test_removes_and_returns_the_berries():
+    r = evaluate.retention(Core(16, 16), 32, 0, waits=(0, 5))
+    assert set(r) == {"0", "5"} and all(0 <= v["expects_right"] <= 1 for v in r.values())
+
+
 def test_without_memory_earlier_steps_do_not_matter():
     c, x = Core(32, 32, memory=False), torch.rand(2, 6, world.OBS)
     y = c(x, c.start(2))[0]
@@ -74,13 +91,31 @@ def test_prediction_weight_zero_cannot_shape_the_state():
     B = learn.live(c, w)
     B.update(adv=torch.zeros_like(B["r"]), ret=B["val"])
     hp = dict(learn.HYPER, entropy=0., value=0.)
-    learn.losses(c, B, 0., hp)[0].backward()
+    learn.losses(c, B, (0., 0.), hp)[0].backward()
     assert all(p.grad is None or p.grad.abs().max() < 1e-7 for p in c.recur.parameters()) and c.predict[0].weight.grad.abs().max() > 0
+
+
+def test_each_prediction_weight_acts_on_its_own_prediction_only():
+    """'view only' must not let outcome prediction shape the state, and the other way round."""
+    c, w = Core(32, 32), world.Valley(8, seed=0)
+    B = learn.live(c, w); B.update(adv=torch.zeros_like(B["r"]), ret=B["val"])
+    hp, got = dict(learn.HYPER, entropy=0., value=0.), {}
+    for k in ((1., 0.), (0., 1.), (1., 1.)):
+        c.zero_grad(); learn.losses(c, B, k, hp)[0].backward(); got[k] = c.recur.weight_hh_l0.grad.clone()
+    assert not torch.allclose(got[1., 0.], got[0., 1.]) and torch.allclose(got[1., 0.] + got[0., 1.], got[1., 1.], atol=1e-6)
+
+
+def test_measuring_the_pulls_changes_nothing():
+    c, w = Core(16, 16), world.Valley(8, seed=0)
+    B = learn.live(c, w); B.update(adv=B["r"], ret=B["val"])
+    before = {k: v.clone() for k, v in c.state_dict().items()}
+    learn.pulls(c, B, (1., 1.), learn.HYPER)
+    assert all(torch.equal(before[k], v) for k, v in c.state_dict().items()) and all(p.grad is None for p in c.parameters())
 
 
 def test_training_is_reproducible():
     hp = dict(worlds=8, updates=2, epochs=1, parts=2, width=16, state=16)
-    a, b = (learn.train("core", 3, hp=hp)[0].state_dict() for _ in range(2))
+    a, b = (learn.train("W0.1", 3, hp=hp)[0].state_dict() for _ in range(2))
     assert all(torch.equal(a[k], b[k]) for k in a)
 
 

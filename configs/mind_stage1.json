@@ -1,7 +1,36 @@
 {
-  "seeds": [1, 2, 3, 4, 5],
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "long_seeds": [
+    1,
+    2,
+    3
+  ],
+  "long_updates": 600,
   "test_seed": 700000,
-  "lives": 2048,
-  "learning": {"worlds": 512, "updates": 300, "entropy": 0.02},
-  "criteria": {"share_of_rules": 0.80, "outcome": 0.80, "memory_gain": 0.15, "held_out_share": 0.60}
+  "lives": 1024,
+  "learning": {},
+  "forgetting": {
+    "updates": 60,
+    "lr": 0.0003
+  },
+  "solo_seconds_per_update": {
+    "small batch": 1.32,
+    "large batch": 1.81
+  },
+  "criteria": {
+    "share_of_rules": 0.8,
+    "outcome": 0.8,
+    "memory_gain": 0.15,
+    "held_out_share": 0.6,
+    "retained": 0.8,
+    "kept_after_new_learning": 0.8,
+    "mute_margin": 0.05,
+    "energy_slack": 0.1
+  }
 }
