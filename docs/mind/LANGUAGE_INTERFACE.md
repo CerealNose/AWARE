@@ -17,3 +17,17 @@ None, Ollama, any OpenAI-compatible server (including llama.cpp and LM Studio) a
 ## Known weakness
 
 The check catches invented numbers and claims of feeling. It cannot catch every distortion, such as a reversed meaning. That is why the facts are always shown.
+
+## Measured on 28 December 2026
+
+36 messages with known topics, once per model, on a Windows 11 PC with an RTX 3060. Validation runs were using the card at the time, so the reply times are not typical.
+
+| | Topic recognised | Wording rejected | Failed calls | Median reply |
+|---|---|---|---|---|
+| Keywords, no model | 58% | none | none | under 0.1 s |
+| llava:7b | 36% | 2 of 36 | 0 | 32 s |
+| qwen3-vl:2b-thinking | 58%, all from the keyword fallback | 20 of 36 (empty) | 16 of 36 | 47 s |
+
+Neither installed model recognises topics better than keywords. The interface works, but its understanding is weak. The messages were written by the project, and the keywords by the same author.
+
+**Independence.** Over 5,000 steps a provisional core (W0.1, seed 1) took identical actions with the interface off, with keywords, with a broken model, with a lying model and with qwen3-vl. This will be repeated on the final core.

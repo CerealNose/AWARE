@@ -1,0 +1,8 @@
+same rules     76.2%  (five sets of lives: 76.0% to 76.6%)
+larger         75.9%  (five sets of lives: 75.1% to 76.9%)
+rocky          75.4%  (five sets of lives: 75.0% to 75.9%)
+two changes    68.5%  (five sets of lives: 68.1% to 68.8%)
+four changes   61.1%  (five sets of lives: 60.8% to 61.3%)
+scarce         62.5%  (five sets of lives: 62.1% to 62.8%)
+drifting       80.6%  (five sets of lives: 80.3% to 81.2%)
+unreliable     53.9%  (five sets of lives: 53.7% to 54.3%)

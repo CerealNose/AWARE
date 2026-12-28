@@ -10,6 +10,8 @@ A small agent that learns by experience in a simulated valley. It has no languag
 
 ![Asking it questions](docs/screenshots/02-communication.png)
 
+Both screenshots are from the running program with a provisional core (W0.1, seed 1). Replies in the second were reworded by llava:7b, with AWARE's own facts beneath.
+
 ### Status of each capability
 
 | Capability | Status |
@@ -18,7 +20,7 @@ A small agent that learns by experience in a simulated valley. It has no languag
 | Predicting the next view and the outcome of a meal | Implemented, validation running |
 | Adapting within a life to a hidden change | Implemented, validation running |
 | Identity, journal, exact restart | Implemented, covered by automated tests |
-| Language interface | Implemented, covered by automated tests; benchmark pending |
+| Language interface | Implemented, covered by automated tests; recognises 58% of test messages with keywords, no better with the two local models tried |
 | Lasting memory, self-model, metacognition, curiosity, own goals, internet research, voice, images | Planned, not built |
 
 Criteria were fixed before the runs: [hypotheses](docs/mind/HYPOTHESES.md). See also the [results](docs/mind/RESULTS.md), [research review](docs/mind/RESEARCH.md), [architecture](docs/mind/ARCHITECTURE.md), [language interface](docs/mind/LANGUAGE_INTERFACE.md), [roadmap](docs/mind/ROADMAP.md), [decisions](docs/mind/DECISIONS.md) and [failure log](docs/mind/FAILURE_LOG.md).

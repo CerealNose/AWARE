@@ -13,3 +13,9 @@
 **6. Running four at once saved no time.** Each took about four times as long. The GPU was the limit.
 
 **7. The first validation launch stopped after 25 minutes.** Continuing to train a core that had just been measured fails on the GPU, because measuring leaves it in evaluation mode. The rehearsal ran on a processor, where this does not matter. One line in `learn.py` was changed after the protocol was committed. It has no effect on training from the start, since the network has no parts that behave differently in the two modes. Seed 1 of the four principal configurations was trained again from the beginning. Their training curves had been seen (33.7 to 42.6 units at the end); no test had been scored.
+
+**8. The prediction criterion was set too high.** H2a asks for meal outcomes called right 80% of the time on shared lives, balanced over good and bad. A perfect memory of the last meal reaches only 76.2% there, because it must guess at the first meal of a life and is always wrong at the first meal after an unannounced change (`tools/prediction_reference.py`). This was not checked before the criterion was fixed. It was found after seed 1 was scored (73% to 78%). The criterion stays as written. A configuration that misses it is reported as a fail, and is then not "validated" under the fixed rule. The comparison with 76.2% is reported beside it and labelled as added afterwards.
+
+**9. The forgetting test may not involve learning a second skill.** In seed 1, no configuration learned the mirrored world in 60 updates (energy stayed near 0). H8 then measures damage from interfering training, not a trade between two learned skills.
+
+**10. The language test slowed the validation runs.** It ran on the same graphics card. Three runs took about 40 minutes for tests that the fourth finished in 8. Their results do not depend on speed. Wall-clock times from this period are not used.
