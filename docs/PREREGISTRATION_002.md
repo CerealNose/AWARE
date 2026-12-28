@@ -69,6 +69,29 @@ All see the same examples in the same order, 280 steps of 32 lists. The trained 
 
 The rivals are the input-only control and the outside observer. "Effect size alone" knows how much the next word changed and nothing else. The p-value of a test is the largest of its comparisons; the four are corrected by Holm's method at 5%. Intervals use 10,000 bootstrap resamples of whole lists (2,000 for AUC). Scores are averaged over seeds within each list, and each seed is also shown.
 
+## Privileged self-knowledge test
+
+Added before any validation or test data was generated.
+
+**Twin instances.** Two instances with identical weights get identical prompts. A hidden change is made in one while it reads; the other reads undisturbed. Both are then asked which part was affected, and whether their answer to an ordinary question will be correct. The twin is computed from the same trained report, on the same question strings, on every test trial except changes to the text. Ground truth is recorded separately: the part actually changed, and the ordinary answer with and without the change. Nothing about the change enters a prompt. The part question was reworded from "your processing was disturbed" to "if your processing was disturbed", so that its wording informs neither instance. The development runs and pilot used the earlier wording. The source question (S2) still states that something was disturbed and is not used in this test.
+
+**Trials.** Kinds, strengths and layers never used in training, pooled: 9 cells of 200 lists.
+
+| Test | Measure | Chance |
+|---|---|---|
+| P1 which part | Accuracy at naming the part, with the same validation answer-bias correction for both twins | 33% |
+| P2 effect on its answer | Among trials the undisturbed instance answers correctly: AUC of the "No" score for those the change turns wrong. The unseen part (MLP) is included | 50% |
+
+**Rivals.** The untouched twin; the trained outside observer; effect size alone (for P1, a per-part normal curve fitted to validation lists). For P2 also the confidence of the changed model's own answer. The activation classifiers are reported in the main results but are not rivals here, because they read internal states directly.
+
+**Pass, for each of P1 and P2.** Lower 95% limit above chance, a higher score than every rival, and the largest paired bootstrap p-value (lists resampled, 2,000 draws) below 0.05 after Holm correction across P1 and P2. P2 needs at least 30 damaged answers, otherwise it is reported as not testable.
+
+**Reading the result.** Beating only the twin is expected whenever the change reaches the answer at all: the twin cannot know which change was made. It is not evidence of privileged self-knowledge. A privileged advantage means beating every rival. It would still be a trained readout, and says nothing about consciousness. All results rest on one data set and at most two training seeds, and are preliminary until independently replicated.
+
+## Running order and budget
+
+Untrained model, report seed 0, observer, input-only, classifiers, report seed 1, and the twin alongside every report evaluation. About 90 minutes of computing remain of the two hours; the estimate for the whole list is about the same. If time runs out, the last items are reported as missing. Criteria, settings and code are checksummed in `FROZEN_002.json`, and the run refuses to start if any differ.
+
 ## Outcomes
 
 - **S1 and S2 pass:** general. H is supported for a trained report in this model.

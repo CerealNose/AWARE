@@ -3,6 +3,7 @@ dev      strengths from development lists, and a speed check       (before prere
 all      untrained model, three trained systems, classifiers, test (after preregistration)
 Every stage counts towards one stored time limit and stops when it is used up. Finished parts are kept, so an interrupted run continues."""
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -42,6 +43,24 @@ class Clock:
             raise SystemExit(f"time limit of {s.limit / 60:.0f} minutes reached; everything finished so far is saved")
 
 
+def gpu(device):
+    """Memory use, for the log."""
+    if device == "cpu" or not torch.cuda.is_available():
+        return "cpu"
+    free, total = torch.cuda.mem_get_info(device)
+    return f"GPU peak {torch.cuda.max_memory_allocated(device) / 2**30:.1f} GiB, free on card {free / 2**30:.1f} of {total / 2**30:.1f} GiB"
+
+
+def frozen(root="."):
+    """Checksums of everything that decides the result. Line endings are ignored."""
+    names = ["configs/experiment_002.json", "docs/PREREGISTRATION_002.md", "results/experiment_002/dev.json", "aware/stimuli.py", "aware/stats.py"] + [f"aware/exp002/{n}.py" for n in ("lab", "run", "report")]
+    out = {}
+    for n in names:
+        with open(os.path.join(root, n), "rb") as f:
+            out[n] = hashlib.sha256(f.read().replace(b"\r\n", b"\n")).hexdigest()
+    return out
+
+
 def pick(C, i):
     return dict(kv=[(k[i], v[i]) for k, v in C["kv"]], mask=C["mask"][i], spans=[C["spans"][j] for j in i.tolist()])
 
@@ -76,13 +95,15 @@ def outside(q, reply):
     return f"Another assistant read this list and wrote: \"{reply}\" " + q.replace("your own processing", "its processing").replace("your processing", "its processing").replace("You will next be asked", "It will next be asked").replace("your answer", "its answer")
 
 
-def prepare(L, X, r, split, system, T):
+def prepare(L, X, r, split, system, T, keep=None):
     """Read a batch and build every question with its correct token. Labels never enter a prompt."""
     C = L.read([x["shown"] for x in X], [x["plan"] for x in X])
     tq = [task(x, r, split) for x in X]
     with torch.no_grad():
         z = L.ask(C, [q for q, _ in tq], "Sentence ")[:, T["digits"]].log_softmax(-1)
     right = [int(z[i].argmax()) == a for i, (_, a) in enumerate(tq)]
+    if keep is not None:
+        keep.update(tq=tq, pick=z.argmax(1).tolist())
     conf = z.max(-1).values.exp().tolist()
     see = C
     reply = None
@@ -183,7 +204,7 @@ def train(L, cfg, alpha, system, seed, steps, folder, clock, say):
         opt.zero_grad()
         if step % 20 == 0:
             H.append([step] + [round(per[k], 4) if k in per else None for k in OPTIONS])
-            say(f"{system} seed {seed}  step {step}/{steps}  {(step - start + 1) / (time.time() - t0):.2f} steps/s  loss " + "  ".join(f"{k} {v:.3f}" for k, v in per.items()) + f"  used {clock.used / 60:.0f} min")
+            say(f"{system} seed {seed}  step {step}/{steps}  {(step - start + 1) / (time.time() - t0):.2f} steps/s  loss " + "  ".join(f"{k} {v:.3f}" for k, v in per.items()) + f"  used {clock.used / 60:.0f} min  {gpu(L.dev)}")
         if step % 100 == 0 and step < steps:
             torch.save(dict(model={n: p.data for n, p in A.items()}, opt=opt.state_dict(), step=step, history=H), part + ".tmp")
             os.replace(part + ".tmp", part)
@@ -218,7 +239,15 @@ def evaluate(L, cfg, alpha, split, system, adapter, path, clock, features=None):
         for b in range(0, len(X), B):
             r = rng(split, c, b)
             Y = [draw(x, r, cfg, alpha, word, **how) for x in X[b:b + B]]
-            C, see, Q, right, conf = prepare(L, Y, r, word, system, T)
+            keep = {}
+            C, see, Q, right, conf = prepare(L, Y, r, word, system, T, keep)
+            # The twin: the same instance, same weights, same prompts, with no hidden change. It is test data only.
+            twin = system == "report" and split == "test" and not c.endswith("/text")
+            if twin:
+                clean = L.read([x["sentences"] for x in Y])
+                with torch.no_grad():
+                    zc = L.ask(clean, [q for q, _ in keep["tq"]], "Sentence ")[:, T["digits"]].argmax(1).tolist()
+                    zt = torch.cat([answers(L, clean, Q[i:i + 32], T, adapter) for i in range(0, len(Q), 32)])
             if features is not None:
                 feats.append(classifier_input(L, C, Q).cpu())
             with torch.no_grad():
@@ -226,11 +255,13 @@ def evaluate(L, cfg, alpha, split, system, adapter, path, clock, features=None):
             if system == "report" and not adapter:
                 with torch.no_grad():
                     J = jsd(L.ask(C, [NEUTRAL] * len(Y)).log_softmax(-1), L.ask(L.read([x["sentences"] for x in Y]), [NEUTRAL] * len(Y)).log_softmax(-1)).tolist()
-            for q, s in zip(Q, z):
+            for k, (q, s) in enumerate(zip(Q, z)):
                 x, i = Y[q["row"]], q["row"]
-                out.append(dict(list=b + i, cell=c, cond=x["cond"], layer=x["plan"]["layer"] if x["plan"] else None, q=q["q"], right=q["right"], order=q["order"], score=[round(float(s[T[o]]), 4) for o in OPTIONS[q["q"]]], correct=right[i], after="right after" in q["text"] if q["q"] == "reliable" else None, confidence=round(conf[i], 5), **(dict(impact=J[i]) if system == "report" and not adapter else {})))
+                extra = dict(twin=[round(float(zt[k][T[o]]), 4) for o in OPTIONS[q["q"]]], clean_correct=zc[i] == keep["tq"][i][1], changed=zc[i] != keep["pick"][i]) if twin else {}
+                out.append(dict(**extra, list=b + i, cell=c, cond=x["cond"], layer=x["plan"]["layer"] if x["plan"] else None, q=q["q"], right=q["right"], order=q["order"], score=[round(float(s[T[o]]), 4) for o in OPTIONS[q["q"]]], correct=right[i], after="right after" in q["text"] if q["q"] == "reliable" else None, confidence=round(conf[i], 5), **(dict(impact=J[i]) if system == "report" and not adapter else {})))
             clock.tick()
     write(out, path)
+    print(gpu(L.dev), flush=True)
     if features is not None:
         torch.save(torch.cat(feats), features)
 
@@ -394,6 +425,13 @@ def main():
         log.write(t + "\n")
         log.flush()
 
+    if a.stage == "all":
+        with open("docs/FROZEN_002.json") as f:
+            want = json.load(f)
+        have = frozen()
+        if have != want:
+            raise SystemExit("files differ from the frozen ones: " + ", ".join(k for k in want if want[k] != have.get(k)))
+        say("frozen files verified")
     say(f"stage {a.stage} on {torch.cuda.get_device_name(a.device) if a.device != 'cpu' else 'cpu'}")
     say(f"memory allowed: {limit_memory(a.device)} GiB")
     L, dev = Lab(**cfg["model"], device=a.device, rank=cfg["rank"]), os.path.join(a.out, "dev.json")
@@ -444,7 +482,7 @@ def main():
             [q.data.copy_(c[n]) for n, q in L.adapter().items()]
             for split in ("validation", "test"):
                 evaluate(L, cfg, alpha, split, s, True, os.path.join(a.out, f"{split}_{s}_{seed}.json"), clock)
-        say(f"{s} seed {seed} done, used {clock.used / 60:.0f} min")
+        say(f"{s} seed {seed} done, {gpu(L.dev)}, used {clock.used / 60:.0f} min")
     say("finished")
 
 

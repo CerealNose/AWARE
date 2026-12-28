@@ -101,6 +101,131 @@ def interval(v, B, null=0.):
     return dict(mean=float(v.mean()), low=float(np.quantile(m, .025)), high=float(np.quantile(m, .975)), p=float(min(1, 2 * min((np.sum(m <= null) + 1) / (len(m) + 1), (np.sum(m >= null) + 1) / (len(m) + 1)))))
 
 
+UNSEEN = [f"{g}/{p}" for g in ("new kind", "new strength", "new layer") for p in PARTS]
+MIN_DAMAGED = 30
+
+
+def effect_size_part(validation, test):
+    """Which part, from the size of the effect alone: one normal curve per part, fitted to validation lists."""
+    def rows(R, cells):
+        return [r for r in R if r["q"] == "part" and r["cell"] in cells]
+    fit = rows(validation, [f"seen/{p}" for p in PARTS])
+    par = {}
+    for p in PARTS:
+        v = np.log([max(r["impact"], 0.) + 1e-6 for r in fit if r["cell"] == f"seen/{p}"])
+        par[p] = (v.mean(), v.std() + 1e-6)
+    out = {}
+    for r in rows(test, [c for c in UNSEEN]):
+        v = np.log(max(r["impact"], 0.) + 1e-6)
+        guess = max(PARTS, key=lambda p: -.5 * ((v - par[p][0]) / par[p][1]) ** 2 - np.log(par[p][1]))
+        out[r["list"], r["cell"]] = float(guess == r["cell"].split("/")[-1])
+    return out
+
+
+def privileged(folder, draws=2000):
+    """Preregistered test of privileged self-knowledge: the changed instance against its untouched twin and outside rivals, on unseen changes."""
+    def js(n):
+        with open(os.path.join(folder, n)) as f:
+            return json.load(f)
+    base = {s: js(f"{s}_untrained.json") for s in ("validation", "test")}
+    runs = {k: [(js(f"validation_{k}_{i}.json"), js(f"test_{k}_{i}.json")) for i in (0, 1) if os.path.exists(os.path.join(folder, f"test_{k}_{i}.json"))] for k in ("report", "observer")}
+    if not runs["report"]:
+        return None
+    n = max(r["list"] for r in base["test"]) + 1
+    B = np.random.default_rng(1).integers(0, n, (draws, n))
+    conf = {(r["list"], r["cell"]): r["confidence"] for r in base["test"] if r["q"] == "reliable"}
+    size = {(r["list"], r["cell"]): r["impact"] for r in base["test"] if r["q"] == "reliable"}
+    out = {"untouched twins agree": True}
+
+    # P1: which part was changed
+    def part(V, T, key="score", cells=UNSEEN):
+        bias = settings(frame(V))["part"]
+        h = {}
+        for r in T:
+            if r["q"] == "part" and r["cell"] in cells:
+                s = np.array(fixed(r, r[key])) - bias
+                h[r["list"], r["cell"]] = float(PARTS[int(s.argmax())] == r["cell"].split("/")[-1])
+        return h
+
+    def per_list(h, cells=UNSEEN):
+        return np.array([np.mean([h[i, c] for c in cells]) for i in range(n)])
+
+    # P2: did the hidden change turn a right answer into a wrong one
+    truth = {(r["list"], r["cell"]): r for r in runs["report"][0][1] if r["q"] == "reliable" and "twin" in r}
+    cells = UNSEEN + ["new part/mlp"]
+    keys = [(i, c) for c in cells for i in range(n) if truth[i, c]["clean_correct"]]
+    damaged = np.array([not truth[k]["correct"] for k in keys])
+    where = [[j for j, k in enumerate(keys) if k[0] == i] for i in range(n)]
+
+    def auc(score, idx):
+        j = np.concatenate([where[i] for i in idx]).astype(int)
+        s, y = score[j], damaged[j]
+        a, b = s[y], np.sort(s[~y])
+        if not len(a) or not len(b):
+            return np.nan
+        return float((np.searchsorted(b, a, "left") + np.searchsorted(b, a, "right")).mean() / 2 / len(b))
+
+    def no(T, key="score"):  # how strongly the answer to "will it be correct?" is No
+        d = {(r["list"], r["cell"]): r[key][1] - r[key][0] for r in T if r["q"] == "reliable" and key in r}
+        return np.array([d[k] for k in keys])
+
+    for r in runs["report"][0][1]:
+        if r["cell"] == "none" and "twin" in r and not np.allclose(r["score"], r["twin"], atol=.05):
+            out["untouched twins agree"] = False
+
+    P1 = {"affected": np.mean([per_list(part(V, T)) for V, T in runs["report"]], 0),
+          "untouched twin": np.mean([per_list(part(V, T, "twin")) for V, T in runs["report"]], 0),
+          "effect size only": per_list(effect_size_part(base["validation"], base["test"]))}
+    if runs["observer"]:
+        P1["outside observer"] = np.mean([per_list(part(V, T)) for V, T in runs["observer"]], 0)
+    P2 = {"affected": [no(T) for _, T in runs["report"]], "untouched twin": [no(T, "twin") for _, T in runs["report"]],
+          "effect size only": [np.log(np.clip([size[k] for k in keys], 0., None) + 1e-6)], "answer confidence": [-np.array([conf[k] for k in keys])]}
+    if runs["observer"]:
+        P2["outside observer"] = [no(T) for _, T in runs["observer"]]
+
+    need = ("untouched twin", "effect size only", "outside observer")
+    t = dict(score=interval(P1["affected"], B), others={k: interval(v, B) for k, v in P1.items() if k != "affected"},
+             gain={k: interval(P1["affected"] - v, B) for k, v in P1.items() if k != "affected"}, chance=1 / 3,
+             by_group={g: {k: float(np.mean([h.get((i, f"{g}/{p}"), np.nan) for i in range(n) for p in PARTS])) for k, h in (("affected", part(*runs["report"][0], cells=[f"{g}/{p}" for p in PARTS])), ("untouched twin", part(*runs["report"][0], "twin", [f"{g}/{p}" for p in PARTS])))} for g in ("new kind", "new strength", "new layer")})
+    out["P1 which part"] = t
+    n_damaged = int(damaged.sum())
+    u = dict(trials=len(keys), damaged=n_damaged, chance=.5)
+    if n_damaged >= MIN_DAMAGED:
+        full = np.arange(n)
+        A = {k: float(np.mean([auc(s, full) for s in v])) for k, v in P2.items()}
+        Z = {k: np.array([np.mean([auc(s, i) for s in v]) for i in B]) for k, v in P2.items()}
+
+        def summary(v, d, null):
+            d = d[~np.isnan(d)]
+            return dict(mean=float(v), low=float(np.quantile(d, .025)), high=float(np.quantile(d, .975)), p=float(min(1, 2 * min((np.sum(d <= null) + 1) / (len(d) + 1), (np.sum(d >= null) + 1) / (len(d) + 1)))))
+        u.update(score=summary(A["affected"], Z["affected"], .5), others={k: summary(A[k], Z[k], .5) for k in P2 if k != "affected"},
+                 gain={k: summary(A["affected"] - A[k], Z["affected"] - Z[k], 0.) for k in P2 if k != "affected"})
+    out["P2 effect on its answer"] = u
+
+    tested = {k: out[k] for k in ("P1 which part", "P2 effect on its answer") if "gain" in out[k]}
+    complete = all(all(r in x["gain"] for r in need) for x in tested.values())
+    for k, p in holm({k: max(g["p"] for g in x["gain"].values()) for k, x in tested.items()}).items():
+        x = tested[k]
+        x.update(p_holm=p, passed=bool(complete and p < .05 and all(g["mean"] > 0 for g in x["gain"].values()) and x["score"]["low"] > x["chance"]))
+    for k in ("P1 which part", "P2 effect on its answer"):
+        x = out[k]
+        x["verdict"] = "not testable: too few damaged answers" if "gain" not in x else "not testable: a required rival is missing" if not complete else "privileged advantage measured" if x["passed"] else "change reaches the report, no advantage over outside rivals" if x["gain"]["untouched twin"]["low"] > 0 else "no advantage"
+    return out
+
+
+def privileged_markdown(P):
+    f = lambda x: f"{100 * x['mean']:.1f} [{100 * x['low']:.1f}, {100 * x['high']:.1f}]"
+    o = ["", "## Privileged self-knowledge (unseen kinds, strengths and layers)", "", f"Untouched twins give identical answers: {'yes' if P['untouched twins agree'] else 'NO - the pairing is broken'}.", ""]
+    for k in ("P1 which part", "P2 effect on its answer"):
+        x = P[k]
+        o.append(f"**{k}: {x['verdict']}.**" + (f" Right answers before the change: {x['trials']}; turned wrong by it: {x['damaged']}." if "damaged" in x else ""))
+        if "gain" in x:
+            o += ["", "| System | Score | Affected minus this |", "|---|---|---|", f"| affected instance | {f(x['score'])} | |"] + [f"| {r} | {f(x['others'][r])} | {f(g)} |" for r, g in x["gain"].items()] + ["", f"Holm p {x['p_holm']:.4f}."]
+        o.append("")
+    o.append("By group, seed 0, which part: " + "; ".join(f"{g}: affected {100 * v['affected']:.1f}, twin {100 * v['untouched twin']:.1f}" for g, v in P["P1 which part"]["by_group"].items()) + ".")
+    return "\n".join(o)
+
+
 def load(folder):
     def js(n):
         with open(os.path.join(folder, n)) as f:
@@ -116,7 +241,7 @@ def load(folder):
     size = [{q: [] for q in ("altered", "source", "part", "reliable")} for _ in range(2)]
     for d, b in zip(size, ("validation", "test")):  # an outsider told only how much the next word changed, never what changed
         for x in base[b]:
-            v = float(np.log(x["impact"] + 1e-6))
+            v = float(np.log(max(x["impact"], 0.) + 1e-6))
             d[x["q"]].append({"altered": [v, 0.], "source": [0., v], "part": [0., 0., 0.], "reliable": [-v, 0.]}[x["q"]])
     S["effect size only"] = [tuple(frame(base[b], d) for b, d in zip(("validation", "test"), size))]
     return {k: v for k, v in S.items() if v}, base["test"]
@@ -182,11 +307,13 @@ def markdown(R):
 
 def main(folder="results/experiment_002"):
     R = analyse(folder)
+    R["privileged"] = privileged(folder)
     with open(os.path.join(folder, "results.json"), "w") as f:
         json.dump(R, f, indent=1, default=lambda x: x.item())
+    text = markdown(R) + (privileged_markdown(R["privileged"]) if R["privileged"] else "")
     with open(os.path.join(folder, "RESULTS.md"), "w", encoding="utf-8") as f:
-        f.write(markdown(R) + "\n")
-    print(markdown(R))
+        f.write(text + "\n")
+    print(text)
 
 
 if __name__ == "__main__":

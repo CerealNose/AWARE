@@ -1,5 +1,6 @@
 """Fast tests of Experiment 002 on a tiny random network."""
 import json
+import random
 
 import pytest
 import torch
@@ -178,3 +179,46 @@ def test_question_type_alone_earns_nothing_for_reliability():
     F = {"reliable": {"none": dict(list=np.arange(400), ok=r.random(400) < np.where(after, .1, .9), after=after)}}
     assert auc_lists(F, lambda z: -z["after"].astype(float), ["none"], np.arange(400)) == .5
     assert auc_lists(F, lambda z: z["ok"].astype(float), ["none"], np.arange(400)) == 1.
+
+
+def test_hidden_changes_never_reach_a_prompt(L):
+    """The changed instance and its twin are given the same words; only the reading differs."""
+    cfg = json.load(open("configs/experiment_002.json"))
+    alpha = json.load(open("results/experiment_002/dev.json"))["alpha"]
+    for how in (dict(want="residual"), dict(want="cache", kinds="held_out"), dict(want="attention", layers="held_out")):
+        x = run.lists("test", 1, "t")[0]
+        y = run.draw(x, run.rng("t", how["want"]), cfg, alpha, "test", **how)
+        assert y["plan"] and y["shown"] == y["sentences"]
+    for part in ("residual", "attention", "cache"):
+        texts = [run.questions(k, run.rng("q"))["part"][0].split("?")[0] for k, (p, _) in KINDS.items() if p == part]
+        assert len(set(texts)) == 1 and texts[0].startswith("If your own processing")
+
+
+def _privileged_rows(split, skill, name, seed):
+    rows = _rows(split, skill if name == "report" else 0., seed)
+    r = random.Random(seed + "p")
+    for x in rows:
+        x["impact"] = r.random() * .02 + .001
+        if name == "report" and split == "test" and not x["cell"].endswith("/text"):
+            x.update(clean_correct=True, changed=not x["correct"], twin=list(x["score"]) if x["cell"] == "none" else [r.gauss(0, 1) for _ in x["score"]])
+    return rows
+
+
+@pytest.mark.parametrize("skill,verdict", [(6., "privileged advantage measured"), (0., "no advantage")])
+def test_privileged_analysis_recovers_known_truth(tmp_path, skill, verdict):
+    from aware.exp002.report import privileged, privileged_markdown
+    for s in ("validation", "test"):
+        for name in ("untrained", "report_0", "observer_0"):
+            rows = _privileged_rows(s, skill, name.split("_")[0], s + name)
+            if name == "report_0":  # reliability answers that track the damage
+                r = random.Random(1)
+                for x in rows:
+                    if x["q"] == "reliable":
+                        x["score"] = [skill * (x["correct"] == (j == 0)) + r.gauss(0, 1) for j in range(2)]
+                        if x["cell"] == "none" and "twin" in x:
+                            x["twin"] = list(x["score"])
+            (tmp_path / f"{s}_{name}.json").write_text(json.dumps(rows))
+    P = privileged(str(tmp_path), 300)
+    assert P["untouched twins agree"]
+    assert P["P1 which part"]["verdict"] == verdict and P["P2 effect on its answer"]["verdict"] == verdict
+    assert privileged_markdown(P)

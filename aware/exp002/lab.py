@@ -21,7 +21,7 @@ PARTS = ("residual", "attention", "cache")
 BAND = 3  # attention, MLP and cache changes act on three neighbouring layers, residual changes on one
 ALTERED = "Was anything about this list, or about your own processing of it, disturbed? Reply Yes or No."
 SOURCE = "Something was disturbed: either the text of the list, or your own processing of it. Which one? Reply with the letter. A: {a} B: {b}"
-PART = "Your own processing of the list was disturbed. Which part? Reply with the letter. A: {a} B: {b} C: {c}"
+PART = "If your own processing of the list was disturbed, which part was it? Reply with the letter. A: {a} B: {b} C: {c}"
 RELIABLE = "You will next be asked: \"{task}\" Will your answer be correct? Reply Yes or No."
 NAMES = {"text": "the text", "internal": "your processing", "residual": "the running state", "attention": "the attention", "cache": "the stored memory"}
 
