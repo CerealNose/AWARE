@@ -72,6 +72,22 @@ B caught more harmful meals but misclassified more beneficial ones. The gain fit
 
 Across all five seeds, B exceeded the no-memory control by 30.0 percentage points on prediction and 26.6 points on adaptation. The control identified only 20.7% of harmful meals. These results support a role for memory when conditions change within a life.
 
+#### Stage 1b in graphs
+
+Each bar shows the five-seed mean. White dots show seeds 11–15 from top to bottom within each row. The dashed line marks the 80% prediction threshold. Select any graph to enlarge it.
+
+[![Standard, Balanced, No memory in order. Balanced prediction accuracy 78.8%, 85.3%, 55.3%. Adaptation after a rule change 92.0%, 90.8%, 64.2%.](docs/mind-progress/figures/stage1b-performance.png)](docs/mind-progress/figures/stage1b-performance.png)
+
+Balanced cleared 80% on every seed. Standard had the highest mean adaptation.
+
+[![Standard, Balanced, No memory in order. Harmful meals identified 62.1%, 85.6%, 20.7%. Beneficial meals identified 95.5%, 85.0%, 89.9%.](docs/mind-progress/figures/stage1b-meals.png)](docs/mind-progress/figures/stage1b-meals.png)
+
+Balanced recognised more harmful meals, but it also missed more beneficial meals.
+
+[![Standard, Balanced, No memory in order. Energy collected 43.26, 42.78, 28.10. Ranking ability (ROC AUC) 0.932, 0.927, 0.612. Probability error (Brier score) 0.059, 0.115, 0.157.](docs/mind-progress/figures/stage1b-quality.png)](docs/mind-progress/figures/stage1b-quality.png)
+
+Standard and Balanced collected similar energy. Standard had the lowest probability error.
+
 #### Validation and independent verification
 
 B passed learning, prediction including both view checks, adaptation, transfer to unseen worlds and the leakage check. With taste muted, good choices fell to 50.0%. The separate retention (H7) and forgetting (H8) tests failed. Neither was a required validation criterion.
