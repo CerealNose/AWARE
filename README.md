@@ -39,9 +39,9 @@ AWARE tests that question with controlled interventions in language models. A se
 
 ## Stage 3a · Can the agent remember a place?
 
-![5/5 seeds evaluated · 1500/1500 updates · Runs complete · Review pending](docs/mind-progress/figures/stage3a-progress.svg?v=a3cea7c4d0)
+![5/5 seeds evaluated · 1500/1500 updates · Final results · 6/6 checks passed](docs/mind-progress/figures/stage3a-progress.svg?v=3c439fc0bc)
 
-Runs complete · Awaiting review · 29 Dec 2026, 16:27 UTC · 1,024 places per evaluation. Early energy covers the first 50 steps.
+Final results · All six checks passed · 29 December 2026 · 1,024 places per seed. Early energy covers the first 50 steps.
 
 On a return visit, can the agent choose a good berry before tasting anything new? A small reader uses up to eight past meals from that place to initialise the frozen Stage 1b Balanced model. The store records experience without a label for the correct berry.
 
@@ -75,13 +75,26 @@ Across 5 completed seeds, the first meal was correct 85.2% of the time with the 
 
 When the rule reversed between visits, outdated records led to 15.5% correct first meals. After one more visit updated the records, accuracy reached 84.9%. After 100 other places, accuracy was 85.2%. The store has no capacity limit, so this tests retrieval by place.
 
-The latest recorded meal alone identified the good berry in 100.0% of places with a usable record. The key question is how well the reader uses that information.
+A simple rule identified the good berry from the latest stored meal alone in 99.98% of places with a usable record. The agent used the records, but the reader left room for improvement.
 
-### How Stage 3a is judged
+### Final checks and verification
 
-The five-seed mean must reach 80% with the lower confidence bound above 50%. Each control must average 45–55%. The early energy gain over the empty store must have a positive lower bound, mean total energy must not fall, and reloading must reproduce results within 0.000001.
+| Check | Required | Observed | Result |
+| --- | --- | --- | --- |
+| S1 · Correct place | Mean ≥80%, lower bound above 50% | 85.2% [80.5%, 89.8%] | Pass |
+| S2 · Empty store | 45–55% | 49.4% [47.8%, 50.9%] | Pass |
+| S3 · Shuffled store | 45–55% | 49.3% [47.4%, 51.2%] | Pass |
+| S4 · Early energy gain | Lower bound above 0 | +0.37 [+0.19, +0.54] | Pass |
+| S5 · Total energy gain | Mean ≥0 | +0.38 [-0.02, +0.77] | Pass |
+| S6 · Restart difference | ≤0.000001 | 0 | Pass |
 
-[Live website](https://cerealnose.github.io/AWARE/#stage3a) · Refresh GitHub to see new checkpoints.
+Brackets show 95% t intervals across five seeds. Energy gains compare the correct and empty stores. The early gain was consistent, but the whole-life interval includes zero and one seed lost energy. S5 passed because it required a nonnegative mean.
+
+A separate scoring script rechecked 215 figures across all five seeds on the original RTX 3060. It reproduced S1–S5 with no discrepancies beyond tolerance. The largest absolute difference was 1.8 × 10⁻⁸. For S6, a fresh process reloaded the models and stores and reproduced every measured result exactly.
+
+The experiment author wrote both implementations. This cross-check verifies scoring on the saved models. Independent replication by another team remains open.
+
+[Published protocol](https://github.com/CerealNose/AWARE/blob/b20d4da5c7227fc7dd831307facb1034d2631399/docs/mind/STAGE3.md) · [Download all 35 seed and condition results (CSV)](docs/mind-progress/data/stage3a-final.csv) · [Website](https://cerealnose.github.io/AWARE/#stage3a)
 
 <!--/stage3a-->
 
@@ -95,7 +108,11 @@ On returning to a familiar place, AWARE could use a past experience to choose it
 
 **These results provide strong evidence of functional, persistent episodic memory in this environment.** The external store had no capacity limit, and the task supplied a place identifier. Whether the agent can generalise to other memory tasks remains open.
 
-A useful next test would limit storage and introduce older, incomplete or conflicting records. Which experiences should the agent keep, combine or forget?
+### What comes after Stage 3a?
+
+The proposed next test would limit the number of records the agent can keep. Compare keeping the newest meal with retaining several meals when records conflict or go stale. Measure first-meal accuracy, energy and how quickly the agent recovers after a rule change.
+
+A separate test could remove the place identifier to see whether the agent can recognise a location from its observations. Stage 3a supplied that identifier and allowed unlimited storage.
 
 ## AWARE-Mind: experimental cognitive agent
 
@@ -170,7 +187,7 @@ Stage 1b showed how the agent used recent experience to predict the consequences
 
 Stage 3 will need to distinguish forgetting from anticipating a rule change. A follow-up probe varied when berries disappeared. Among B agents that had eaten, 99.6% identified the rewarding berry after a 50-step gap starting at step 9, compared with 3.2% after the same gap starting at step 60. A repeat on fresh lives gave 99.6% and 2.8%.
 
-A separate proposed experiment varies the timing of rule changes independently of the gap length and tests whether earlier knowledge survives new learning. Persistent memory remains an open question. The follow-up probe did not change the Stage 1b verdict.
+A separate proposed experiment varies the timing of rule changes independently of the gap length and tests whether earlier knowledge survives new learning. Long-term retention under a storage limit remains an open question. The follow-up probe did not change the Stage 1b verdict.
 
 [Per-seed report](docs/mind-progress/stage1b-final.md) · [Download all 15 evaluations](docs/mind-progress/data/stage1b-final.csv) · [Read the fixed protocol](https://github.com/CerealNose/AWARE/blob/ecc383656229a782cbe7781ad64516ae2c2dc0a3/docs/mind/STAGE1B.md) · [View the configuration](https://github.com/CerealNose/AWARE/blob/ecc383656229a782cbe7781ad64516ae2c2dc0a3/configs/mind_stage1b.json) · [Stage 1b on the website](https://cerealnose.github.io/AWARE/#stage1b)
 

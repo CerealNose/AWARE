@@ -14,11 +14,17 @@ The fixed selection rule chose Balanced (B), seed 11. B reached 85.3% balanced m
 
 [Final report](mind-progress/stage1b-final.md) · [Read the fixed protocol](https://github.com/CerealNose/AWARE/blob/ecc383656229a782cbe7781ad64516ae2c2dc0a3/docs/mind/STAGE1B.md) · [View the configuration](https://github.com/CerealNose/AWARE/blob/ecc383656229a782cbe7781ad64516ae2c2dc0a3/configs/mind_stage1b.json) · [Stage 1b on the website](https://cerealnose.github.io/AWARE/#stage1b)
 
-## Stage 3 · Proposed memory tests
+## Stage 3a · Completed
 
-Stage 3 will need to distinguish forgetting from anticipating a rule change. A follow-up probe varied when berries disappeared. Among B agents that had eaten, 99.6% identified the rewarding berry after a 50-step gap starting at step 9, compared with 3.2% after the same gap starting at step 60. A repeat on fresh lives gave 99.6% and 2.8%.
+All six checks passed. First-meal accuracy was 85.2% with the correct place record, 49.4% with an empty store and 49.3% with shuffled records. A separate scoring implementation checked 215 figures. The restart test reproduced the measured results exactly.
 
-The proposed next experiment varies the timing of rule changes independently of the gap length and tests whether earlier knowledge survives new learning. Persistent memory remains an open question. The follow-up probe did not change the Stage 1b verdict.
+[Results and verification](https://cerealnose.github.io/AWARE/#stage3a) · [Protocol](https://github.com/CerealNose/AWARE/blob/b20d4da5c7227fc7dd831307facb1034d2631399/docs/mind/STAGE3.md) · [Data](mind-progress/data/stage3a-final.csv)
+
+## Proposed memory tests
+
+The proposed next test would limit the number of records the agent can keep. Compare keeping the newest meal with retaining several meals when records conflict or go stale. Measure first-meal accuracy, energy and how quickly the agent recovers after a rule change.
+
+A separate test could remove the place identifier to see whether the agent can recognise a location from its observations. Stage 3a supplied that identifier and allowed unlimited storage.
 
 ## Other AWARE-Mind questions
 
