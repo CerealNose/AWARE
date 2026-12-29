@@ -39,13 +39,13 @@ AWARE tests that question with controlled interventions in language models. A se
 
 ## Stage 3a · Can the agent remember a place?
 
-![3/5 seeds evaluated · 1200/1500 updates · Seed 14 · evaluating · Training ETA ~16:26 UTC](docs/mind-progress/figures/stage3a-progress.svg?v=a09a26068e)
+![4/5 seeds evaluated · 1200/1500 updates · Seed 15 · 0/300 updates · Training ETA ~16:26 UTC](docs/mind-progress/figures/stage3a-progress.svg?v=dc98d2dcf7)
 
 Provisional · 29 Dec 2026, 16:15 UTC · 1,024 places per evaluation. Early energy covers the first 50 steps.
 
 On a return visit, can the agent choose a good berry before tasting anything new? A small reader uses up to eight past meals from that place to initialise the frozen Stage 1b Balanced model. The store records experience without a label for the correct berry.
 
-Across 3 completed seeds, the first meal was correct 84.5% of the time with the right record, 49.9% with no record and 50.4% with records shuffled between places.
+Across 4 completed seeds, the first meal was correct 83.7% of the time with the right record, 49.8% with no record and 49.7% with records shuffled between places.
 
 ### Does the right record matter?
 
@@ -54,24 +54,25 @@ Across 3 completed seeds, the first meal was correct 84.5% of the time with the 
 | 11 | 83.0% | 49.5% | 49.7% |
 | 12 | 85.4% | 51.1% | 50.5% |
 | 13 | 85.2% | 49.0% | 51.0% |
-| Mean | 84.5% | 49.9% | 50.4% |
+| 14 | 81.2% | 49.5% | 47.6% |
+| Mean | 83.7% | 49.8% | 49.7% |
 
-![First-meal accuracy by seed and store condition, with the 80% target](docs/mind-progress/figures/stage3a-seeds.svg?v=8c54eaf47d)
+![First-meal accuracy by seed and store condition, with the 80% target](docs/mind-progress/figures/stage3a-seeds.svg?v=4cf6b24f43)
 
 ### What happens when the rule changes?
 
 | Memory condition | First meal correct | Early energy | Total energy |
 | --- | ---: | ---: | ---: |
-| Correct place | 84.5% | 10.78 | 42.49 |
-| Empty store | 49.9% | 10.40 | 42.09 |
-| Shuffled places | 50.4% | 10.21 | 41.92 |
-| Outdated memory | 16.7% | 9.51 | 41.33 |
-| Updated memory | 83.9% | 10.84 | 42.54 |
-| 100 other places | 84.5% | 10.78 | 42.49 |
+| Correct place | 83.7% | 10.74 | 42.38 |
+| Empty store | 49.8% | 10.36 | 42.03 |
+| Shuffled places | 49.7% | 10.13 | 41.82 |
+| Outdated memory | 16.9% | 9.48 | 41.23 |
+| Updated memory | 83.5% | 10.77 | 42.44 |
+| 100 other places | 83.7% | 10.74 | 42.38 |
 
-![Mean first-meal accuracy for all six memory conditions](docs/mind-progress/figures/stage3a-conditions.svg?v=82b9804355)
+![Mean first-meal accuracy for all six memory conditions](docs/mind-progress/figures/stage3a-conditions.svg?v=a38a2ab449)
 
-When the rule reversed between visits, outdated records led to 16.7% correct first meals. After one more visit updated the records, accuracy reached 83.9%. After 100 other places, accuracy was 84.5%. The store has no capacity limit, so this tests retrieval by place.
+When the rule reversed between visits, outdated records led to 16.9% correct first meals. After one more visit updated the records, accuracy reached 83.5%. After 100 other places, accuracy was 83.7%. The store has no capacity limit, so this tests retrieval by place.
 
 The latest recorded meal alone identified the good berry in 100.0% of places with a usable record. The key question is how well the reader uses that information.
 
