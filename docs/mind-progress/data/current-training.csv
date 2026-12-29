@@ -191,6 +191,9 @@ Standard large batch,3,150,18.4,51
 Standard large batch,4,50,12.1,50
 Standard large batch,4,100,17.4,50
 Standard large batch,4,150,18.7,51
+Standard large batch,5,50,14.1,50
+Standard large batch,5,100,18.4,51
+Standard large batch,5,150,22.0,55
 NoP large batch,1,50,15.5,50
 NoP large batch,1,100,37.9,84
 NoP large batch,1,150,41.3,89
@@ -203,6 +206,3 @@ NoP large batch,3,150,39.0,85
 NoP large batch,4,50,15.2,51
 NoP large batch,4,100,36.0,80
 NoP large batch,4,150,39.3,87
-Standard large batch,5,50,14.1,50
-Standard large batch,5,100,18.4,51
-Standard large batch,5,150,22.0,55
