@@ -1,5 +1,19 @@
 ![AWARE — Open research into introspection, memory and adaptation](docs/assets/aware.svg)
 
+<!--badges-->
+
+[![Python ](docs/badges/python.svg?v=ba881c0626)](https://www.python.org) [![PyTorch ](docs/badges/torch.svg?v=c550cff00d)](https://pytorch.org) [![CUDA ](docs/badges/cuda.svg?v=e9c0cf0676)](https://developer.nvidia.com/cuda-zone) [![NumPy ](docs/badges/numpy.svg?v=dc7316fbfb)](https://numpy.org) [![Ollama ](docs/badges/ollama.svg?v=24e2d509df)](https://ollama.com) [![Hugging Face ](docs/badges/hf.svg?v=eb733adcd4)](https://huggingface.co/docs/transformers) [![NVIDIA RTX 3060](docs/badges/gpu.svg?v=741fcfc271)](https://cerealnose.github.io/AWARE/#stage1b) [![VRAM 12 GB](docs/badges/vram.svg?v=bb63b161c1)](https://cerealnose.github.io/AWARE/#stage1b) [![Platform Windows 11](docs/badges/os.svg?v=02a9b6b9a6)](https://cerealnose.github.io/AWARE/#stage1b)
+
+[![Stars 0](docs/badges/stars.svg?v=a49c35d891)](https://github.com/CerealNose/AWARE/stargazers) [![Forks 0](docs/badges/forks.svg?v=84f6fdc478)](https://github.com/CerealNose/AWARE/forks) [![Open issues 0](docs/badges/issues.svg?v=1c6639f5e0)](https://github.com/CerealNose/AWARE/issues) [![License MIT](docs/badges/license.svg?v=c53fb2a70c)](https://github.com/CerealNose/AWARE/blob/main/LICENSE) [![Website Live](docs/badges/website.svg?v=0a5149eccf)](https://cerealnose.github.io/AWARE/) [![Last commit 2026-12-29](docs/badges/last.svg?v=fdcc7cd11e)](https://github.com/CerealNose/AWARE/commits/main)
+
+[![Stage 1 52/52 complete](docs/badges/stage1.svg?v=8a3fdf971c)](https://cerealnose.github.io/AWARE/#progress) [![Stage 1b 5/10 candidates](docs/badges/stage1b.svg?v=1f69f61a6a)](https://cerealnose.github.io/AWARE/#stage1b) [![Architecture B · Balanced · seed 13](docs/badges/model.svg?v=9cd2f8bfe0)](https://cerealnose.github.io/AWARE/#stage1b) [![Parameters 445,741](docs/badges/parameters.svg?v=f5e5c9114f)](https://cerealnose.github.io/AWARE/#gallery) [![Stage 1b Training 450/600](docs/badges/training.svg?v=69ecdb13bb)](https://cerealnose.github.io/AWARE/#stage1b) [![Candidate ETA 12:07 UTC](docs/badges/eta.svg?v=1d844467e0)](https://cerealnose.github.io/AWARE/#stage1b) [![1b checkpoints 69](docs/badges/checkpoints.svg?v=ae4f74fd1d)](https://cerealnose.github.io/AWARE/#stage1b) [![1b validation Pending](docs/badges/validation.svg?v=51039f5461)](https://cerealnose.github.io/AWARE/#stage1b) [![Prediction A 79.2% · B 85.2%](docs/badges/prediction.svg?v=bb57d7fc09)](https://cerealnose.github.io/AWARE/#stage1b) [![Adaptation A 93.4% · B 90.5%](docs/badges/adaptation.svg?v=7e13047e9c)](https://cerealnose.github.io/AWARE/#stage1b) [![Stage 1 NoP adaptation 93.9%](docs/badges/nop.svg?v=34b789ceef)](https://cerealnose.github.io/AWARE/#progress)
+
+[![Research report ](docs/badges/report.svg?v=987a805683)](https://github.com/CerealNose/AWARE/blob/main/docs/mind-progress/stage1-final.md) [![Download dataset ](docs/badges/dataset.svg?v=c711176ea8)](https://cerealnose.github.io/AWARE/mind-progress/data/current-evaluations.csv) [![Research website ](docs/badges/live.svg?v=aad84776a8)](https://cerealnose.github.io/AWARE/) [![Open source · MIT ](docs/badges/source.svg?v=5e0337f096)](https://github.com/CerealNose/AWARE/blob/main/LICENSE) [![Stage 1b protocol ](docs/badges/protocol.svg?v=c48f58eda9)](https://github.com/CerealNose/AWARE/blob/ecc383656229a782cbe7781ad64516ae2c2dc0a3/docs/mind/STAGE1B.md)
+
+Stage 1b · 29 Dec 2026, 11:00 UTC · 5/10 runs complete. Prediction and adaptation use 2 matched seeds per version. Provisional until reviewed. ETA excludes the five conditional controls.
+
+<!--/badges-->
+
 # Can a model tell when its own processing changes?
 
 [![tests](https://github.com/CerealNose/AWARE/actions/workflows/tests.yml/badge.svg)](https://github.com/CerealNose/AWARE/actions/workflows/tests.yml)
@@ -14,9 +28,9 @@ AWARE tests that question with controlled interventions in language models. A se
 
 ## AWARE-Mind: experimental cognitive agent
 
-### Stage 1b · 5 of 10 candidate runs complete
+### Stage 1b · First five evaluations
 
-**Interim results · 29 December 2026, 10:53 UTC**
+**Archived snapshot · 29 December 2026, 10:53 UTC** · [Latest status](https://cerealnose.github.io/AWARE/#badges)
 
 On the two matched seeds (11 and 12), balanced training (B) raised mean meal prediction accuracy from 79.2% to 85.2%. Ranking accuracy (AUC) fell from 0.942 to 0.926. B may be more cautious about predicting a good meal. These two pairs cannot establish better discrimination.
 
