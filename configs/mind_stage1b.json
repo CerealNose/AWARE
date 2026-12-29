@@ -1,0 +1,52 @@
+{
+  "stage": "1b",
+  "reference_commit": "8d7c428bfe927d652175fe0a2d706b05a851649d",
+  "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "test_seed": 900000,
+  "lives": 1024,
+  "updates": 600,
+  "worlds": 256,
+  "versions": {
+    "A": {
+      "variant": "standard",
+      "balanced_meals": false
+    },
+    "B": {
+      "variant": "standard",
+      "balanced_meals": true
+    }
+  },
+  "control": {
+    "variant": "no memory",
+    "balanced_meals": false,
+    "condition": "A or B passes H2a"
+  },
+  "criteria": {
+    "share_of_rules": 0.8,
+    "outcome": 0.8,
+    "memory_gain": 0.15,
+    "held_out_share": 0.6,
+    "retained": 0.8,
+    "kept_after_new_learning": 0.8,
+    "mute_margin": 0.05,
+    "energy_slack": 0.1
+  },
+  "prediction_cutoff": 0.5,
+  "require_auc_win": false,
+  "require_reference_win": false,
+  "comparisons": [
+    "auc",
+    "brier",
+    "energy",
+    "adaptation"
+  ],
+  "correction": "Holm",
+  "alpha": 0.05,
+  "stop_after_candidates": true
+}
