@@ -47,6 +47,14 @@ On a return visit, can the agent choose a good berry before tasting anything new
 
 Across 5 completed seeds, the first meal was correct 85.2% of the time with the right record, 49.4% with no record and 49.3% with records shuffled between places.
 
+[Stage 3a results](https://github.com/CerealNose/AWARE/blob/9163a52b4a7e581a5f37007ca8bfede3fe4fe656/docs/mind/RESULTS_3.md) · [Scored runs](https://github.com/CerealNose/AWARE/tree/9163a52b4a7e581a5f37007ca8bfede3fe4fe656/results/mind_stage3) · [Verification record](https://github.com/CerealNose/AWARE/blob/9163a52b4a7e581a5f37007ca8bfede3fe4fe656/results/mind_stage3/verify.json) · [Research roadmap](https://github.com/CerealNose/AWARE/blob/artificial-mind/docs/mind/ROADMAP.md)
+
+### Inside the Stage 3a memory screen
+
+[![Memory screen for seed 11, place 0, showing stored meals, the starting state and all six Stage 3a checks](docs/screenshots/15-memory.png)](docs/screenshots/15-memory.png)
+
+The rewarding berry changed during this visit. The list on the left shows meals newest first. The reader used the eight marked “yes” to build the starting state shown in the centre. The percentages on the right come from 200 separate demonstration layouts, excluded from scoring. [Open full size](docs/screenshots/15-memory.png)
+
 ### Does the right record matter?
 
 | Seed | Correct place | Empty | Shuffled |
@@ -110,9 +118,10 @@ On returning to a familiar place, AWARE could use a past experience to choose it
 
 ### What comes after Stage 3a?
 
-The proposed next test would limit the number of records the agent can keep. Compare keeping the newest meal with retaining several meals when records conflict or go stale. Measure first-meal accuracy, energy and how quickly the agent recovers after a rule change.
+Stage 3a showed that a record of past meals can guide the first choice on a return visit to a named place. Two questions remain open in Stage 3.
 
-A separate test could remove the place identifier to see whether the agent can recognise a location from its observations. Stage 3a supplied that identifier and allowed unlimited storage.
+- **Semantic memory.** Can the agent learn a general rule from experiences across places? One proposed test is to give it a new location with no meal history and measure whether a pattern learned elsewhere helps it choose.
+- **Forgetting after new learning (H8).** Can the agent learn a second skill and still perform the first? A proposed test would score the original skill before and after training on mirrored movements, then compare ways of preserving it under equal training budgets.
 
 ## AWARE-Mind: experimental cognitive agent
 

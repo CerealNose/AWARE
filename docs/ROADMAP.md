@@ -20,7 +20,16 @@ All six checks passed. First-meal accuracy was 85.2% with the correct place reco
 
 [Results and verification](https://cerealnose.github.io/AWARE/#stage3a) · [Protocol](https://github.com/CerealNose/AWARE/blob/b20d4da5c7227fc7dd831307facb1034d2631399/docs/mind/STAGE3.md) · [Data](mind-progress/data/stage3a-final.csv)
 
-## Proposed memory tests
+## Semantic memory and forgetting
+
+Stage 3a showed that a record of past meals can guide the first choice on a return visit to a named place. Two questions remain open in Stage 3.
+
+- **Semantic memory.** Can the agent learn a general rule from experiences across places? One proposed test is to give it a new location with no meal history and measure whether a pattern learned elsewhere helps it choose.
+- **Forgetting after new learning (H8).** Can the agent learn a second skill and still perform the first? A proposed test would score the original skill before and after training on mirrored movements, then compare ways of preserving it under equal training budgets.
+
+[Stage 3a results](https://github.com/CerealNose/AWARE/blob/9163a52b4a7e581a5f37007ca8bfede3fe4fe656/docs/mind/RESULTS_3.md) · [Scored runs](https://github.com/CerealNose/AWARE/tree/9163a52b4a7e581a5f37007ca8bfede3fe4fe656/results/mind_stage3) · [Verification record](https://github.com/CerealNose/AWARE/blob/9163a52b4a7e581a5f37007ca8bfede3fe4fe656/results/mind_stage3/verify.json) · [Research roadmap](https://github.com/CerealNose/AWARE/blob/artificial-mind/docs/mind/ROADMAP.md)
+
+## Other proposed memory tests
 
 The proposed next test would limit the number of records the agent can keep. Compare keeping the newest meal with retaining several meals when records conflict or go stale. Measure first-meal accuracy, energy and how quickly the agent recovers after a rule change.
 
