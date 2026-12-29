@@ -1,0 +1,4 @@
+memory of the last meal, guessing at a first meal        76.2%  (75.8% to 76.4%)
+the same, expecting harm at a first meal                 80.7%  (80.3% to 81.1%)
+ideal observer, 'fed' if more likely than not            87.3%  (86.9% to 88.1%)
+ideal observer, leaning to harm as the measure rewards   92.3%  (92.0% to 92.5%)

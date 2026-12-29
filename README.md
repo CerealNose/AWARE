@@ -23,7 +23,7 @@ More screens: [dashboard](docs/screenshots/01-dashboard.png), [neural activity](
 | Next view foreseen | 89.7% | 88.1% | 86.4% | 84.3% |
 | Meal outcome foreseen (needed 80%) | 74.6% | 75.3% | 73.1% | 73.7% |
 
-Training the network to predict slowed learning to act. With twice the training most of that gap closed. The criterion that failed was set above what a perfect memory of the last meal reaches (76.2%). That was our mistake, and it still counts as a fail. [Full results](docs/mind/RESULTS.md).
+Training the network to predict slowed learning to act. With twice the training most of that gap closed. The criterion that failed can be reached: an observer who knows the valley's rules scores 87.3% on the same test. An earlier version of this page wrongly said the mark was out of reach. [Full results](docs/mind/RESULTS.md).
 
 ![Stage 1 results in the laboratory](docs/screenshots/11-experiment-results.png)
 

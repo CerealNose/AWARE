@@ -15,4 +15,4 @@ A stage starts only when the one before has met criteria fixed in advance.
 | 9. Abstract reasoning | Does it form concepts that transfer? | to be defined | planned |
 | 10. Integration | Is the whole better than its parts? | to be defined | planned |
 
-**Why stage 3 is next.** Everything the agent works out is lost at the end of a life. H8 showed that later training damages the first skill. By its own rule the gate to stage 3 is not met, because of a criterion set above what perfect memory can reach. Going on is a decision for the project owner, not something the results grant. Stages 5 to 7 need experience that lasts.
+**Why stage 3 is next.** Everything the agent works out is lost at the end of a life. H8 showed that later training damages the first skill. By its own rule the gate to stage 3 is not met, because no configuration reached the 80% mark for foreseeing meal outcomes, which can be reached. Going on is a decision for the project owner, not something the results grant. Stages 5 to 7 need experience that lasts.

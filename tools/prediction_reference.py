@@ -1,7 +1,7 @@
 """How well can meal outcomes be foreseen on the shared lives by a perfect memory of the last meal?
 
 Such a predictor guesses at the first meal of a life and is wrong at the first meal after an unannounced change.
-Written after seed 1 was scored. It changes no criterion.    python tools/prediction_reference.py
+It is not a limit: see `prediction_ceiling.py`. Written after seed 1 was scored. It changes no criterion.    python tools/prediction_reference.py
 """
 import torch
 
