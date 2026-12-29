@@ -2,9 +2,9 @@
 
 <!--badges-->
 
-[![Stage 1b · 8/10 complete · A · Standard · seed 15 · Training 150/600 · Prediction A 78.7% · B 84.8% · Adaptation A 91.5% · B 89.8%](docs/badges/overview.svg?v=576bf064dd)](https://cerealnose.github.io/AWARE/#stage1b)
+[![Stage 1b · 8/10 complete · A · Standard · seed 15 · Training 200/600 · Prediction A 78.7% · B 84.8% · Adaptation A 91.5% · B 89.8%](docs/badges/overview.svg?v=b42e434954)](https://cerealnose.github.io/AWARE/#stage1b)
 
-29 Dec 2026, 11:37 UTC · Provisional results from 4 matched seeds per version. Candidate ETA 12:05 UTC.
+29 Dec 2026, 11:39 UTC · Provisional results from 4 matched seeds per version. Candidate ETA 12:05 UTC.
 
 <details>
 <summary>Project details and research links</summary>
@@ -15,7 +15,7 @@
 | Hardware | [![NVIDIA RTX 3060](docs/badges/gpu.svg?v=741fcfc271)](https://cerealnose.github.io/AWARE/#stage1b) [![VRAM 12 GB](docs/badges/vram.svg?v=bb63b161c1)](https://cerealnose.github.io/AWARE/#stage1b) [![Platform Windows 11](docs/badges/os.svg?v=02a9b6b9a6)](https://cerealnose.github.io/AWARE/#stage1b) |
 | Repository | [![Stars 0](docs/badges/stars.svg?v=a49c35d891)](https://github.com/CerealNose/AWARE/stargazers) [![Forks 0](docs/badges/forks.svg?v=84f6fdc478)](https://github.com/CerealNose/AWARE/forks) [![Open issues 0](docs/badges/issues.svg?v=1c6639f5e0)](https://github.com/CerealNose/AWARE/issues) [![License MIT](docs/badges/license.svg?v=c53fb2a70c)](https://github.com/CerealNose/AWARE/blob/main/LICENSE) [![Website Live](docs/badges/website.svg?v=0a5149eccf)](https://cerealnose.github.io/AWARE/) [![Last commit 2026-12-29](docs/badges/last.svg?v=fdcc7cd11e)](https://github.com/CerealNose/AWARE/commits/main) |
 | Experiment | [![Stage 1 52/52 complete](docs/badges/stage1.svg?v=8a3fdf971c)](https://cerealnose.github.io/AWARE/#progress) [![Stage 1b 8/10 candidates](docs/badges/stage1b.svg?v=c348bf4889)](https://cerealnose.github.io/AWARE/#stage1b) [![Architecture A · Standard · seed 15](docs/badges/model.svg?v=b41c94e455)](https://cerealnose.github.io/AWARE/#stage1b) [![Parameters 445,741](docs/badges/parameters.svg?v=f5e5c9114f)](https://cerealnose.github.io/AWARE/#gallery) |
-| Training | [![Stage 1b Training 150/600](docs/badges/training.svg?v=8aaa4893bb)](https://cerealnose.github.io/AWARE/#stage1b) [![Candidate ETA 12:05 UTC](docs/badges/eta.svg?v=5006344b1f)](https://cerealnose.github.io/AWARE/#stage1b) [![1b checkpoints 99](docs/badges/checkpoints.svg?v=18249814f9)](https://cerealnose.github.io/AWARE/#stage1b) [![1b validation Pending](docs/badges/validation.svg?v=51039f5461)](https://cerealnose.github.io/AWARE/#stage1b) |
+| Training | [![Stage 1b Training 200/600](docs/badges/training.svg?v=d1aa152059)](https://cerealnose.github.io/AWARE/#stage1b) [![Candidate ETA 12:05 UTC](docs/badges/eta.svg?v=5006344b1f)](https://cerealnose.github.io/AWARE/#stage1b) [![1b checkpoints 100](docs/badges/checkpoints.svg?v=3b78308407)](https://cerealnose.github.io/AWARE/#stage1b) [![1b validation Pending](docs/badges/validation.svg?v=51039f5461)](https://cerealnose.github.io/AWARE/#stage1b) |
 | Scores | [![Prediction A 78.7% · B 84.8%](docs/badges/prediction.svg?v=9e3eaaf31c)](https://cerealnose.github.io/AWARE/#stage1b) [![Adaptation A 91.5% · B 89.8%](docs/badges/adaptation.svg?v=fea846c23c)](https://cerealnose.github.io/AWARE/#stage1b) [![Stage 1 NoP adaptation 93.9%](docs/badges/nop.svg?v=34b789ceef)](https://cerealnose.github.io/AWARE/#progress) |
 | Resources | [![Research report ](docs/badges/report.svg?v=987a805683)](https://github.com/CerealNose/AWARE/blob/main/docs/mind-progress/stage1-final.md) [![Download dataset ](docs/badges/dataset.svg?v=c711176ea8)](https://cerealnose.github.io/AWARE/mind-progress/data/current-evaluations.csv) [![Research website ](docs/badges/live.svg?v=aad84776a8)](https://cerealnose.github.io/AWARE/) [![Open source · MIT ](docs/badges/source.svg?v=5e0337f096)](https://github.com/CerealNose/AWARE/blob/main/LICENSE) [![Stage 1b protocol ](docs/badges/protocol.svg?v=c48f58eda9)](https://github.com/CerealNose/AWARE/blob/ecc383656229a782cbe7781ad64516ae2c2dc0a3/docs/mind/STAGE1B.md) |
 
