@@ -59,7 +59,7 @@ Qwen3-VL used keyword fallback for topic selection on all 36 questions. Its 21 c
 
 ## Proposed next steps
 
-**Stage 1b · Protocol published, training pending.** Can equal weighting of harmful and good meals improve prediction? Longer Standard runs reached 79.4%, 77.2% and 79.6%. The target remains 80%. A [rule-informed observer](https://github.com/CerealNose/AWARE/blob/ecc383656229a782cbe7781ad64516ae2c2dc0a3/results/mind_stage1/prediction_ceiling.txt) reached 87.3% on the earlier test.
+**Stage 1b · 5 of 10 candidate runs complete · 29 December 2026.** On the two matched seeds (11 and 12), balanced training (B) raised mean meal prediction accuracy from 79.2% to 85.2%. Ranking accuracy (AUC) fell from 0.942 to 0.926. B may be more cautious about predicting a good meal. These two pairs cannot establish better discrimination.
 
 [Read the fixed protocol](https://github.com/CerealNose/AWARE/blob/ecc383656229a782cbe7781ad64516ae2c2dc0a3/docs/mind/STAGE1B.md) · [View the configuration](https://github.com/CerealNose/AWARE/blob/ecc383656229a782cbe7781ad64516ae2c2dc0a3/configs/mind_stage1b.json) · [Stage 1b on the website](https://cerealnose.github.io/AWARE/#stage1b)
 

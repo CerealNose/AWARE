@@ -14,9 +14,23 @@ AWARE tests that question with controlled interventions in language models. A se
 
 ## AWARE-Mind: experimental cognitive agent
 
-**Stage 1b · Protocol published, training pending.** Can equal weighting of harmful and good meals improve prediction? Longer Standard runs reached 79.4%, 77.2% and 79.6%. The target remains 80%. A [rule-informed observer](https://github.com/CerealNose/AWARE/blob/ecc383656229a782cbe7781ad64516ae2c2dc0a3/results/mind_stage1/prediction_ceiling.txt) reached 87.3% on the earlier test.
+### Stage 1b · 5 of 10 candidate runs complete
 
-[Read the fixed protocol](https://github.com/CerealNose/AWARE/blob/ecc383656229a782cbe7781ad64516ae2c2dc0a3/docs/mind/STAGE1B.md) · [View the configuration](https://github.com/CerealNose/AWARE/blob/ecc383656229a782cbe7781ad64516ae2c2dc0a3/configs/mind_stage1b.json) · [Stage 1b on the website](https://cerealnose.github.io/AWARE/#stage1b)
+**Interim results · 29 December 2026, 10:53 UTC**
+
+On the two matched seeds (11 and 12), balanced training (B) raised mean meal prediction accuracy from 79.2% to 85.2%. Ranking accuracy (AUC) fell from 0.942 to 0.926. B may be more cautious about predicting a good meal. These two pairs cannot establish better discrimination.
+
+| Seed | Version | Energy | Prediction | AUC |
+|---|---|---:|---:|---:|
+| 11 | A | 43.9 | 79.0% | 0.953 |
+| 11 | B | 42.0 | 85.0% | 0.931 |
+| 12 | A | 43.4 | 79.4% | 0.932 |
+| 12 | B | 42.4 | 85.4% | 0.920 |
+| 13 | A | 41.9 | 79.5% | 0.925 |
+
+A scored 79.5% on seed 13. B was still training at the snapshot, so seed 13 is excluded from the paired comparison. The 80% rule applies to each version’s five-seed mean. The view checks and full validation decision remain open.
+
+[Download the five evaluations](docs/mind-progress/data/stage1b-2026-12-29.csv) · [Read the fixed protocol](https://github.com/CerealNose/AWARE/blob/ecc383656229a782cbe7781ad64516ae2c2dc0a3/docs/mind/STAGE1B.md) · [View the configuration](https://github.com/CerealNose/AWARE/blob/ecc383656229a782cbe7781ad64516ae2c2dc0a3/configs/mind_stage1b.json) · [Stage 1b on the website](https://cerealnose.github.io/AWARE/#stage1b)
 
 AWARE-Mind studies learning and memory in a small agent. The language interface runs separately from the core that chooses actions.
 
