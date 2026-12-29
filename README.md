@@ -37,39 +37,44 @@ AWARE tests that question with controlled interventions in language models. A se
 
 ## AWARE-Mind: experimental cognitive agent
 
-### Stage 1b · Balanced training caught more harmful meals
+### Stage 1b · Balanced training cleared the prediction requirement
 
-**Interim snapshot · 29 December 2026 · 11:49 UTC · 9 of 10 candidate evaluations** · [Latest status](https://cerealnose.github.io/AWARE/#badges)
+**Interim results · 29 December 2026, 13:08 UTC · 13 of 15 runs complete** · [Latest status](https://cerealnose.github.io/AWARE/#badges)
 
-Across seeds 11–14, B identified more harmful meals than A on every seed. At the fixed 0.5 cutoff, B caught 22.3 percentage points more harmful meals while recognising 10.1 points fewer beneficial meals. Balanced accuracy rose by 6.1 points.
+B averaged 85.3% balanced accuracy across five seeds, clearing the 80% threshold and both view checks. A averaged 78.8%. Full validation is pending.
+
+#### Candidate results · Five seeds (11–15)
 
 | Metric | A · Standard | B · Balanced |
 | --- | ---: | ---: |
-| Balanced prediction accuracy | 78.7% | 84.8% |
-| Harmful meals identified | 61.8% | 84.0% |
-| Beneficial meals identified | 95.6% | 85.5% |
-| Adaptation | 91.5% | 89.8% |
-| Energy | 42.81 | 42.04 |
-| Ranking (AUC) | 0.931 | 0.922 |
-| Brier score (lower is better) | 0.059 | 0.114 |
+| Balanced prediction accuracy | 78.8% | 85.3% |
+| Harmful meals identified | 62.1% | 85.6% |
+| Beneficial meals identified | 95.5% | 85.0% |
+| Adaptation | 92.0% | 90.8% |
+| Energy | 43.26 | 42.78 |
+| Ranking (AUC) | 0.932 | 0.927 |
+| Brier score (lower is better) | 0.059 | 0.115 |
+| Prediction requirement | Failed | Passed |
 
-B was more likely to predict harm. Its average ranking score was slightly lower and its probability estimates had more error. The gain at the cutoff is consistent with greater caution. These four pairs give no clear evidence that B learned to rank meals better.
+At the fixed 0.5 cutoff, B recognised more harmful meals and missed more beneficial ones. Its ranking score was slightly lower and its probability estimates had more error. This pattern suggests greater caution. It gives little evidence of better ranking.
 
-On the same four seeds, the last-meal rule averaged 80.6% and an observer given the valley rules averaged 87.3%. The fixed prediction threshold is 80% over five seeds.
+#### Memory comparison · Three matched seeds (11–13)
 
-#### Meal prediction by seed
+Only seeds 11–13 had completed all three runs at this snapshot. Both candidate averages below use just those seeds so each comparison covers the same test cases.
 
-| Seed | A · Prediction | B · Prediction |
-| --- | ---: | ---: |
-| 11 | 79.0% | 85.0% |
-| 12 | 79.4% | 85.4% |
-| 13 | 79.5% | 83.6% |
-| 14 | 76.9% | 85.1% |
-| 15 | 79.3% | Pending |
+| Metric | A · Standard | B · Balanced | No memory |
+| --- | ---: | ---: | ---: |
+| Balanced prediction accuracy | 79.3% | 84.6% | 56.0% |
+| Adaptation | 92.0% | 90.1% | 64.4% |
+| Energy | 43.11 | 42.08 | 28.00 |
+| Ranking (AUC) | 0.936 | 0.922 | 0.618 |
+| Harmful meals identified | 62.8% | 83.5% | 22.1% |
 
-At this snapshot, A averaged 78.8% over all five seeds. B was still training on seed 15, so the comparison above excludes that seed for both versions. The view checks, any required no-memory controls and independent review still matter for validation.
+Compared with B, the no-memory control scored 28.7 percentage points lower on prediction and 25.7 points lower on adaptation. It collected 33.5% less energy. The largest gap was in recognising harmful meals, where the control identified just 22.1%.
 
-[Download all nine evaluations (CSV)](docs/mind-progress/data/stage1b-seeds-11-14-interim.csv) · [Read the fixed protocol](https://github.com/CerealNose/AWARE/blob/ecc383656229a782cbe7781ad64516ae2c2dc0a3/docs/mind/STAGE1B.md) · [View the configuration](https://github.com/CerealNose/AWARE/blob/ecc383656229a782cbe7781ad64516ae2c2dc0a3/configs/mind_stage1b.json) · [Stage 1b on the website](https://cerealnose.github.io/AWARE/#stage1b)
+These early results suggest memory helps the agent anticipate harm and adapt after a change. Two controls and independent review remained outstanding at this snapshot. Differences use unrounded scores.
+
+[Download all 13 evaluations (CSV)](docs/mind-progress/data/stage1b-13-evaluations.csv) · [Read the fixed protocol](https://github.com/CerealNose/AWARE/blob/ecc383656229a782cbe7781ad64516ae2c2dc0a3/docs/mind/STAGE1B.md) · [View the configuration](https://github.com/CerealNose/AWARE/blob/ecc383656229a782cbe7781ad64516ae2c2dc0a3/configs/mind_stage1b.json) · [Stage 1b on the website](https://cerealnose.github.io/AWARE/#stage1b)
 
 AWARE-Mind studies learning and memory in a small agent. The language interface runs separately from the core that chooses actions.
 
