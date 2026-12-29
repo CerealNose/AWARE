@@ -33,3 +33,12 @@
 **16. Version B passed without ranking meals any better.** AUC did not change and probability errors grew. The pass comes from calling harm more often. It is a pass under the fixed rule and not evidence that B knows more.
 
 **17. The memory test (H7) did not measure memory alone.** After 50 empty steps the stage 1b cores ranked the good berry first only 1% (A) and 3% (B) of the time. It first looked like forgetting. It is not: with the same stretch placed before step 60, when no swap is possible, they score 99% or more. Training swaps the rule once between steps 60 and 139, the test holds it fixed, and the cores bet on the swap. The test should have taken the training timing into account. Its recorded result is unchanged.
+
+**18. Stage 3b practice run 1 failed the rule-change mark.** With old meals counting half after 8 visits, 52.5% of first meals were right 16 visits after a reversal. The counting rule read the same facts almost perfectly.
+
+**19. A wrong explanation of 18.** Reversing rules during training (run 2) did not help: 50.2%. The cause found next was in the facts themselves. A visit holds about seven good meals for each harmful one, so slowly halved counts still showed both berries as good.
+
+**20. The half-life was then tuned on practice data.** Halving every 2 visits met the mark in practice (84.5%) and in the scored run (84.8%). It is engineered forgetting, chosen by hand, and says nothing about learned forgetting.
+
+**21. One re-measured figure in 330 did not agree.** A difference in the sixth decimal place of a starting state changed one action, and the shared random stream carried it to other places. Single lives are not reproducible across implementations.
+

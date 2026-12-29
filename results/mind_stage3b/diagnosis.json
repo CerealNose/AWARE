@@ -1,0 +1,152 @@
+{
+ "network": "B_11",
+ "development_regions": 985000,
+ "fed_meals_per_visit": 46.2822265625,
+ "harmed_meals_per_visit": 6.5595703125,
+ "conditions": {
+  "no change, half-life 8": {
+   "deciding trait": {
+    "good_berry": 0.9949248433113098,
+    "bad_berry": -0.9645942449569702,
+    "good_ahead": 1.0
+   },
+   "other traits": {
+    "good_berry": 0.6888666749000549,
+    "bad_berry": 0.6888667345046997,
+    "good_ahead": 0.5
+   }
+  },
+  "4 visits after the reversal, half-life 8": {
+   "deciding trait": {
+    "good_berry": 0.5040031671524048,
+    "bad_berry": 0.8410912156105042,
+    "good_ahead": 0.1015625
+   },
+   "other traits": {
+    "good_berry": 0.6938227415084839,
+    "bad_berry": 0.6938228607177734,
+    "good_ahead": 0.5
+   }
+  },
+  "8 visits after the reversal, half-life 8": {
+   "deciding trait": {
+    "good_berry": 0.774256706237793,
+    "bad_berry": 0.6695083975791931,
+    "good_ahead": 0.71875
+   },
+   "other traits": {
+    "good_berry": 0.6990030407905579,
+    "bad_berry": 0.6990030407905579,
+    "good_ahead": 0.5
+   }
+  },
+  "16 visits after the reversal, half-life 8": {
+   "deciding trait": {
+    "good_berry": 0.9229283332824707,
+    "bad_berry": 0.2647528052330017,
+    "good_ahead": 1.0
+   },
+   "other traits": {
+    "good_berry": 0.7120726108551025,
+    "bad_berry": 0.7120725512504578,
+    "good_ahead": 0.5
+   }
+  },
+  "no change, half-life 4": {
+   "deciding trait": {
+    "good_berry": 0.9920324087142944,
+    "bad_berry": -0.9449067115783691,
+    "good_ahead": 1.0
+   },
+   "other traits": {
+    "good_berry": 0.659787118434906,
+    "bad_berry": 0.6597871780395508,
+    "good_ahead": 0.5
+   }
+  },
+  "4 visits after the reversal, half-life 4": {
+   "deciding trait": {
+    "good_berry": 0.6717616319656372,
+    "bad_berry": 0.7141292095184326,
+    "good_ahead": 0.53125
+   },
+   "other traits": {
+    "good_berry": 0.6562325954437256,
+    "bad_berry": 0.6562325954437256,
+    "good_ahead": 0.5
+   }
+  },
+  "8 visits after the reversal, half-life 4": {
+   "deciding trait": {
+    "good_berry": 0.8857955932617188,
+    "bad_berry": 0.37009790539741516,
+    "good_ahead": 0.953125
+   },
+   "other traits": {
+    "good_berry": 0.6597177386283875,
+    "bad_berry": 0.6597177982330322,
+    "good_ahead": 0.5
+   }
+  },
+  "16 visits after the reversal, half-life 4": {
+   "deciding trait": {
+    "good_berry": 0.9729170203208923,
+    "bad_berry": -0.3569697439670563,
+    "good_ahead": 1.0
+   },
+   "other traits": {
+    "good_berry": 0.6676013469696045,
+    "bad_berry": 0.6676012873649597,
+    "good_ahead": 0.5
+   }
+  },
+  "no change, half-life 2": {
+   "deciding trait": {
+    "good_berry": 0.9845781326293945,
+    "bad_berry": -0.8981989622116089,
+    "good_ahead": 1.0
+   },
+   "other traits": {
+    "good_berry": 0.581774890422821,
+    "bad_berry": 0.581774890422821,
+    "good_ahead": 0.5
+   }
+  },
+  "4 visits after the reversal, half-life 2": {
+   "deciding trait": {
+    "good_berry": 0.8187564611434937,
+    "bad_berry": 0.3710232973098755,
+    "good_ahead": 0.90625
+   },
+   "other traits": {
+    "good_berry": 0.5587018132209778,
+    "bad_berry": 0.5587018132209778,
+    "good_ahead": 0.5
+   }
+  },
+  "8 visits after the reversal, half-life 2": {
+   "deciding trait": {
+    "good_berry": 0.951747715473175,
+    "bad_berry": -0.27450746297836304,
+    "good_ahead": 0.9921875
+   },
+   "other traits": {
+    "good_berry": 0.5609020590782166,
+    "bad_berry": 0.5609021186828613,
+    "good_ahead": 0.5
+   }
+  },
+  "16 visits after the reversal, half-life 2": {
+   "deciding trait": {
+    "good_berry": 0.9826059341430664,
+    "bad_berry": -0.8413498997688293,
+    "good_ahead": 1.0
+   },
+   "other traits": {
+    "good_berry": 0.5612043738365173,
+    "bad_berry": 0.5612043738365173,
+    "good_ahead": 0.5
+   }
+  }
+ }
+}

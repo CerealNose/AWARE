@@ -1,0 +1,9 @@
+shown to the reader: largest difference 4.99e-07, in 1024 of 1024 places
+starting state: largest difference 3.1e-06, in 1024 places
+run's state, run's life loop: mean energy 43.768066; lives unlike the first 0 of 1024
+run's state, run's loop again: mean energy 43.768066; lives unlike the first 0 of 1024
+run's state, re-check's life loop: mean energy 43.768066; lives unlike the first 0 of 1024
+re-check's state, run's life loop: mean energy 43.630859; lives unlike the first 945 of 1024
+re-check's state, re-check's loop: mean energy 43.630859; lives unlike the first 945 of 1024
+first step with a different action: 86 of 200, in 1 of 1024 places; places unlike at any step: 994
+first step with a different meal: 97 of 200, in 1 of 1024 places; places unlike at any step: 994

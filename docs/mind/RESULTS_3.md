@@ -97,6 +97,10 @@ Seed 11, place 0. The good berry was swapped partway through the stored visit. T
 - The file digests printed by the scored run match those published with the rules.
 - The scored run took 53 minutes. Its log and records are in `results/mind_stage3/`.
 
+## Related work
+
+The closest prior work found, [Ritter et al. 2018](https://doi.org/10.48550/arXiv.1805.09692), gives an agent a memory of its own earlier states and trains the gates that bring them back as part of the agent. Here the store holds meals, the agent is frozen and only a separate reader is trained.
+
 ## To reproduce
 
 ```

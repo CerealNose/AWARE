@@ -20,6 +20,8 @@
 
 **Few seeds mislead.** Reinforcement learning results vary widely between seeds ([Henderson 2018](https://doi.org/10.1609/aaai.v32i1.11694), not read in full), and comparisons on a handful of runs need intervals ([Agarwal 2021](https://doi.org/10.48550/arXiv.2108.13264), not read in full).
 
+**Training method.** The agents are trained with proximal policy optimisation, using its clipped objective ([Schulman 2017](https://doi.org/10.48550/arXiv.1707.06347)), with advantages from generalised advantage estimation ([Schulman 2015](https://doi.org/10.48550/arXiv.1506.02438)).
+
 ## Theories of consciousness, used only as sources of mechanisms
 
 A review by 19 authors turned the main theories into computational properties and found no strong candidate for consciousness among existing systems ([Butlin 2023](https://doi.org/10.48550/arXiv.2308.08708)). We take testable mechanisms from them, not claims.
@@ -49,8 +51,22 @@ The ratings are our judgement for a first agent on one RTX 3060, not measurement
 | MicroPsi, Leabra, hierarchical temporal memory, OpenCog, NARS ([Bach 2009](https://doi.org/10.1093/acprof:oso/9780195370676.001.0001) and [Hawkins 2016](https://doi.org/10.3389/fncir.2016.00023), not read in full) | ideas on needs, biology and sequence memory | we did not find a direct comparison on tasks like ours | not reviewed in depth |
 | Neuro-symbolic ([Garcez 2023](https://doi.org/10.1007/s10462-023-10448-w), not read in full) | readable knowledge | needs concepts to exist first | stage 9 |
 
-A survey of 40 years of cognitive architectures ([Kotseruba 2018](https://doi.org/10.1007/s10462-018-9646-y), not read in full) is the starting point for a deeper comparison before stage 3.
+A survey of 40 years of cognitive architectures ([Kotseruba 2018](https://doi.org/10.1007/s10462-018-9646-y), not read in full) would be the starting point for a deeper comparison. That comparison was not made before stage 3.
+
+## Memory and forgetting, added for stage 3
+
+Stage 3 used neither a learned external memory nor a longer-context model. The program writes meals or counts into a store, and a small reader turns them into the frozen agent's starting state.
+
+| Question | Prior work | Bearing on this project |
+|---|---|---|
+| Bringing back an earlier state | [Ritter et al. 2018](https://doi.org/10.48550/arXiv.1805.09692): an agent stores its own states under a key for the situation and brings them back through learned gates | closest prior work found for stage 3a; ours stores meals, not states |
+| Facts apart from episodes | [Kim et al. 2023](https://doi.org/10.1609/aaai.v37i1.25075): facts with counts, apart from dated episodes; a learned rule chooses what to store | closest prior work found for stage 3b; our storing is fixed and the reading is learned |
+| A fast store and a slow one | [McClelland et al. 1995](https://doi.org/10.1037/0033-295X.102.3.419) (not read in full); [Kumaran et al. 2016](https://doi.org/10.1016/j.tics.2016.05.004) (not read in full): specifics are learned fast and shared structure slowly, in separate systems | background only; a table of counts is not slow learning in weights, so this is not a test of it |
+| Inferring hidden rules | [Wang et al. 2021](https://doi.org/10.48550/arXiv.2102.02926): agents far below an ideal observer on the Alchemy benchmark | a harder test that has not been attempted here |
+| Which feature matters | [Niv et al. 2015](https://doi.org/10.1523/JNEUROSCI.2978-14.2015); [Wilson and Niv 2012](https://doi.org/10.3389/fnhum.2011.00189): people narrow attention to a few features | background for the choice between traits |
+| Forgetting by a fixed discount | [Garivier and Moulines 2008](https://doi.org/10.48550/arXiv.0805.3415): older rewards count for less, so changes can be followed | the same kind of discount as the two-visit half-life, which was set by hand |
+| Learning how fast to forget | [Nassar et al. 2010](https://doi.org/10.1523/JNEUROSCI.0822-10.2010); [Behrens et al. 2007](https://doi.org/10.1038/nn1954) (not read in full): people raise their learning rate when the world changes | candidate for a separate experiment |
 
 ## Coverage
 
-This is the review needed to choose stage 1, not the full review in the master specification. Developmental robotics, artificial life, open-ended learning and meta-learning beyond recurrent agents still need proper reading.
+This is the review needed to choose stage 1, with the memory work for stage 3 added later. It is not the full review in the master specification. Developmental robotics, artificial life, open-ended learning and meta-learning beyond recurrent agents still need proper reading.

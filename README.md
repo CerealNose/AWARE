@@ -1,6 +1,6 @@
 # AWARE
 
-> **Development branch `artificial-mind`.** Two separate lines of work live here. The published research on self-monitoring in language models (release v0.1.0) is unchanged and starts at [Language model research](#language-model-research). This first part describes **AWARE-Mind**, a new experiment whose first stage, a follow-up to it and a first memory study have finished.
+> **Development branch `artificial-mind`.** Two separate lines of work live here. The published research on self-monitoring in language models (release v0.1.0) is unchanged and starts at [Language model research](#language-model-research). This first part describes **AWARE-Mind**, a new experiment whose first stage, a follow-up to it and two memory studies have finished.
 
 ## AWARE-Mind
 
@@ -11,6 +11,10 @@ A small agent that learns by experience in a simulated valley. It has no languag
 ![Asking it questions](docs/screenshots/02-communication.png)
 
 More screens: [dashboard](docs/screenshots/01-dashboard.png), [neural activity](docs/screenshots/03-neural-activity.png), [language model](docs/screenshots/13-language-settings.png), [controls](docs/screenshots/14-system-controls.png). All are from the running Windows program. They show the standard core, seed 1, which is **not validated**. Replies were reworded by llava:7b, with AWARE's own facts beneath.
+
+### Stage 3b in brief
+
+Can facts counted at some places help at places never visited? The first meal at a new place was right 85.4% of the time [80.7, 90.1] with the facts and 50.1% without, and **all six pass rules fixed before scoring were met**. A plain counting rule reading the same facts was right 100% of the time. After a rule reversal the agent recovered only because old meals are discounted at a rate set by hand, after two practice runs with slower discounting had failed: this is engineered forgetting, not learned. [Full results](docs/mind/RESULTS_3B.md), [rules](docs/mind/STAGE3B.md) and [memory screen](docs/screenshots/16-claims.png).
 
 ### Stage 3a in brief
 
@@ -45,7 +49,8 @@ Training the network to predict slowed learning to act. With twice the training 
 | Identity, journal, exact restart | Implemented, covered by automated tests |
 | Language interface | Implemented, covered by automated tests; recognises 58% of test messages with keywords, no better with the two local models tried |
 | Using a named place's past meals on a later visit | Measured: stage 3a criteria met; a study, the living agent does not use it |
-| Semantic memory, self-model, metacognition, curiosity, own goals, internet research, voice, images | Planned, not built |
+| Using facts about traits at places never visited | Measured: stage 3b criteria met; a study, the living agent does not use it; forgetting is a fixed setting, not learned |
+| Semantic concepts formed by the agent, learned forgetting, self-model, metacognition, curiosity, own goals, internet research, voice, images | Planned, not built |
 
 Criteria were fixed before the runs: [hypotheses](docs/mind/HYPOTHESES.md). See also the [results](docs/mind/RESULTS.md), [research review](docs/mind/RESEARCH.md), [architecture](docs/mind/ARCHITECTURE.md), [language interface](docs/mind/LANGUAGE_INTERFACE.md), [roadmap](docs/mind/ROADMAP.md), [decisions](docs/mind/DECISIONS.md) and [failure log](docs/mind/FAILURE_LOG.md).
 
@@ -56,6 +61,7 @@ pip install -e .[lab]
 python -m aware_mind.stage1        # train and test every configuration, resumes if stopped
 python -m aware_mind.stage1b       # the follow-up: ten runs, then the control
 python -m aware_mind.stage3        # stored meals: needs the stage 1b networks
+python -m aware_mind.stage3b       # facts about traits: needs the stage 1b networks
 python -m aware_mind.gui           # open the laboratory
 python -m aware_mind.check         # test that the language interface changes nothing
 ```
@@ -139,6 +145,16 @@ pytest -q
 Python 3.12 or later. The tests need no download or GPU.
 
 ## Key references
+
+For the artificial mind (the [research review](docs/mind/RESEARCH.md) gives the full list):
+
+- [Wang 2016](https://doi.org/10.48550/arXiv.1611.05763) (not read in full) and [Duan 2016](https://doi.org/10.48550/arXiv.1611.02779): a recurrent network can learn to adapt within one life without changing its weights.
+- [Schulman 2017](https://doi.org/10.48550/arXiv.1707.06347): proximal policy optimisation, used to train the agents.
+- [Ritter et al. 2018](https://doi.org/10.48550/arXiv.1805.09692): bringing back stored states in such an agent; the closest prior work found for stage 3a.
+- [Kim et al. 2023](https://doi.org/10.1609/aaai.v37i1.25075): general facts stored with counts; the closest prior work found for stage 3b.
+- [Garivier and Moulines 2008](https://doi.org/10.48550/arXiv.0805.3415): a fixed discount on old rewards, the same kind of rule as stage 3b's half-life.
+
+For the language model research:
 
 - [Hahami et al. 2025](https://doi.org/10.48550/arXiv.2512.12411): localising disturbances in a model's processing, and the question wording reused in experiment 001.
 

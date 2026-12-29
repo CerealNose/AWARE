@@ -1,0 +1,22 @@
+{
+  "stage": "3b",
+  "seeds": [11, 12, 13, 14, 15],
+  "network": "results/mind_stage1b/B_{seed}.pt",
+  "test_seed": 1310000,
+  "regions": 64,
+  "visited": 16,
+  "new": 16,
+  "half_life": 8,
+  "after_change": [4, 8, 16],
+  "practice_changed_share": 0.5,
+  "updates": 300,
+  "worlds": 256,
+  "early_steps": 50,
+  "criteria": {
+    "first_meal_right": 0.8,
+    "control_low": 0.45,
+    "control_high": 0.55,
+    "recovery_within": 0.05,
+    "identical_within": 1e-6
+  }
+}

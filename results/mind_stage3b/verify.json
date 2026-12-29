@@ -1,0 +1,16 @@
+{
+ "device": "cuda",
+ "figures": 330,
+ "largest_difference": 0.13720703125,
+ "where": "seed 12 changed_after_8 energy",
+ "different": [
+  "12 changed_after_8 energy: 43.630859375 against 43.76806640625"
+ ],
+ "rules": {
+  "T1": true,
+  "T2": true,
+  "T3": true,
+  "T4": true,
+  "T5": true
+ }
+}

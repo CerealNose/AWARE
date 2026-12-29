@@ -1,7 +1,8 @@
 """AWARE Cognitive Laboratory: a window onto one running Mind. Everything shown is read from the Mind, its journal or saved results.
 
-    python -m aware_mind.gui [--mind FOLDER] [--core FILE] [--results FOLDER] [--memory FOLDER] [--shots FOLDER]
+    python -m aware_mind.gui [--mind FOLDER] [--core FILE] [--results FOLDER] [--memory FOLDER] [--claims FOLDER] [--shots FOLDER]
     python -m aware_mind.gui --memory-shot FILE [--place N]     one picture of the memory screen
+    python -m aware_mind.gui --claims-shot FILE [--region N] [--place N] [--after K]    one picture of the claims screen
 """
 import argparse
 import collections
@@ -17,9 +18,11 @@ import torch
 from PySide6 import QtCore, QtGui, QtWidgets
 from PySide6.QtCore import Qt
 
-from . import VERSION, language, learn
+from . import VERSION, language, learn, stage3b
 from .life import Mind
 from .memory import Store, knows, load_reader
+from .semantic import NO_SWAP, Claims, evidence, rule_of_thumb, swapped
+from .semantic import load_reader as load_claim_reader
 from .world import ACTIONS, TRAIN, VIEW, R, Valley
 
 W = QtWidgets
@@ -37,12 +40,13 @@ QPushButton {{ background: #26323e; border: 1px solid #3a4854; border-radius: 4p
 QPushButton#stop {{ background: #6b2c25; border-color: {BAD}; }}
 QLineEdit, QComboBox, QTextBrowser, QTableWidget, QSpinBox {{ background: #141b22; border: 1px solid {LINE}; border-radius: 4px; padding: 6px; }}
 QComboBox QAbstractItemView {{ background: #141b22; }}
+QTabWidget::pane {{ border: none; }} QTabBar::tab {{ background: {PANE}; color: {DIM}; border: 1px solid {LINE}; padding: 8px 18px; }} QTabBar::tab:selected {{ color: {INK}; border-bottom: 2px solid {A}; }}
 QHeaderView::section {{ background: {PANE}; color: {DIM}; border: none; border-bottom: 1px solid {LINE}; padding: 6px; }}
 QTableWidget {{ gridline-color: {LINE}; }}
 """
 PARTS = [  # name, what is true today
     ("Perception", "Working", "learned"), ("Recurrent state (working memory)", "Working", "learned"), ("Action selection", "Working", "learned"), ("Prediction of view and outcome", "Working", "learned"),
-    ("Journal", "Working", "programmed; the core cannot read it"), ("Language interface", "Working", "programmed; outside the core"), ("Episodic memory, kept by place", "Study only", "stage 3a; the living agent does not use it"), ("Semantic memory", "Not built", "stage 3b"), ("Self-model", "Not built", "stage 5"),
+    ("Journal", "Working", "programmed; the core cannot read it"), ("Language interface", "Working", "programmed; outside the core"), ("Episodic memory, kept by place", "Study only", "stage 3a; the living agent does not use it"), ("Semantic memory", "Study only", "stage 3b; the living agent does not use it"), ("Self-model", "Not built", "stage 5"),
     ("Metacognition", "Not built", "stage 6"), ("Curiosity and own goals", "Not built", "stage 7"), ("Internet research", "Not built", "stage 8"),
 ]
 
@@ -137,9 +141,9 @@ def gpu_line():
     except Exception: return "GPU: not readable"
 
 
-def first_meals(core, h, n=200):
+def first_meals(core, h, n=200, rules=TRAIN):
     """Which kind the frozen network eats first in `n` layouts it has not seen, starting from the state `h` (one row, or None for blank)."""
-    w = Valley(n, TRAIN, 970_000)
+    w = Valley(n, rules, 970_000)
     L = learn.live(core, w, rng=torch.Generator().manual_seed(970_007), h=None if h is None else h.expand(1, n, -1).contiguous())
     meal = L["ate"] > 0
     ate = meal.any(1)
@@ -148,10 +152,11 @@ def first_meals(core, h, n=200):
 
 
 class Window(W.QMainWindow):
-    def __init__(s, mind, results, memory=None):
+    def __init__(s, mind, results, memory=None, claims=None):
         super().__init__()
         s.mind, s.results, s.face, s.jobs, s.t0 = mind, pathlib.Path(results), language.Interface(), set(), time.time()
         s.memory, s.root, s.loaded = pathlib.Path(memory) if memory else pathlib.Path(__file__).resolve().parents[1] / "results" / "mind_stage3", pathlib.Path(__file__).resolve().parents[1], {}
+        s.claims = pathlib.Path(claims) if claims else s.root / "results" / "mind_stage3b"
         s.track = collections.deque(maxlen=400)
         s.setWindowTitle("AWARE Cognitive Laboratory"); s.resize(1920, 1080); s.setStyleSheet(STYLE)
         s.menu, s.pages = W.QListWidget(), W.QStackedWidget(); s.menu.setObjectName("menu"); s.menu.setFixedWidth(210)
@@ -272,6 +277,13 @@ class Window(W.QMainWindow):
         return g
 
     def _memory(s):
+        v, s.m_tabs = W.QVBoxLayout(), W.QTabWidget()
+        for name, make in (("Places visited before (stage 3a)", s._stored), ("Places never visited (stage 3b)", s._claims)):
+            page = W.QWidget(); page.setObjectName("page"); g = make(); g.setContentsMargins(0, 12, 0, 0); page.setLayout(g); s.m_tabs.addTab(page, name)
+        v.addWidget(s.m_tabs)
+        return v
+
+    def _stored(s):
         g = W.QGridLayout(); g.setSpacing(14)
         seeds = sorted(int(f.stem.split("_")[1]) for f in s.memory.glob("store_*.pt")) if s.memory.exists() else []
         s.m_done = True
@@ -320,6 +332,86 @@ class Window(W.QMainWindow):
             (a, b, n), (a0, b0, n0) = r
             s.m_does.setText(f"<b>First meal, starting from the reader's state</b><br>berry A {a:.0%}, berry B {b:.0%} ({n} of 200 ate)<br><br><b>First meal, starting blank</b><br>berry A {a0:.0%}, berry B {b0:.0%} ({n0} of 200 ate)<br><br><b>The latest stored meal alone says</b><br>{says} (a fixed rule in the program, not the agent)")
         s.job(lambda: (first_meals(core, h), first_meals(core, None)), then)
+
+    def _claims(s):
+        g = W.QGridLayout(); g.setSpacing(14)
+        s.c_done, s.c_loaded, s.c_asked = True, {}, 0
+        seeds = sorted(int(f.stem.split("_")[1]) for f in s.claims.glob("claims_*_changed.pt")) if s.claims.exists() else []
+        if not seeds: g.addWidget(pane("Claims", label("No claims were found. Run the stage 3b experiment to fill this screen.", "", True))); return g
+        c = s.c_conf = json.loads(stage3b.CONFIG.read_text(encoding="utf-8"))
+        s.c_seed, s.c_region, s.c_place, s.c_when, s.c_go = W.QComboBox(), W.QSpinBox(), W.QSpinBox(), W.QComboBox(), W.QPushButton("Show")
+        s.c_seed.addItems([str(x) for x in seeds]); s.c_region.setRange(0, c["regions"] - 1); s.c_place.setRange(0, c["new"] - 1)
+        s.c_when.addItem("Before any reversal", -1); s.c_when.addItem("Rule just reversed, nothing seen since", 0)
+        for k in c["after_change"]: s.c_when.addItem(f"{k} visits after the reversal", k)
+        s.c_go.clicked.connect(s.show_claims); s.c_when.currentIndexChanged.connect(lambda *_: s.show_claims()); s.c_seed.currentIndexChanged.connect(lambda *_: s.show_claims())
+        s.c_region.editingFinished.connect(s.show_claims); s.c_place.editingFinished.connect(s.show_claims)
+        row = W.QHBoxLayout()
+        for t, x in (("Network seed", s.c_seed), ("Region", s.c_region), ("Place never visited", s.c_place), ("Claims as they stood", s.c_when)): row.addWidget(label(t, "dim")); row.addWidget(x)
+        row.addWidget(s.c_go); row.addStretch()
+        s.c_claims = table(["Trait", "Value", "A fed", "A harmed", "B fed", "B harmed", "Reader's trust"], 1)
+        s.c_claims.horizontalHeader().setSectionResizeMode(0, W.QHeaderView.Fixed); s.c_claims.setColumnWidth(0, 92)  # room for "Trait 1" with its padding
+        s.c_meals, s.c_behind = table(["Visit", "That place's traits", "Berry", "Energy", "Counts for"], 1), label("", "dim", True)
+        p = chart("", ""); p.hideAxis("left"); p.hideAxis("bottom"); s.c_state = pg.ImageItem(axisOrder="row-major"); s.c_state.setColorMap(pg.ColorMap([0, .5, 1], ["#58a9d6", "#141b22", "#e3aa45"])); p.addItem(s.c_state); p.setAspectLocked(True)
+        s.c_does, s.c_rules = label("", "", True), table(["Pass rule", "Found", "Result"], 0)
+        s.c_rules.horizontalHeader().setSectionResizeMode(1, W.QHeaderView.Fixed); s.c_rules.setColumnWidth(1, 340)
+        s.c_rules.verticalHeader().setMinimumSectionSize(22); s.c_rules.verticalHeader().setDefaultSectionSize(24)  # all six rules in view
+        g.addLayout(row, 0, 0, 1, 3)
+        g.addWidget(pane("Claims about this region's traits", s.c_claims, note=f"Meals counted by the program. A meal counts half as much for every {c['half_life']} visits made to its region since: a fixed setting, not learned."), 1, 0)
+        g.addWidget(pane("Evidence: the meals behind one claim", s.c_behind, s.c_meals), 2, 0)
+        g.addWidget(pane("Starting state the reader drew", p, note="192 values. Amber is positive, blue negative. With no claims it is exactly blank."), 1, 1)
+        g.addWidget(pane("What the frozen network does from it", s.c_does, note="Measured when you press Show, on 200 layouts that were not used for scoring."), 1, 2)
+        summary = s.claims / "summary.json"
+        if summary.exists():
+            rows = json.loads(summary.read_text(encoding="utf8"))["criteria"]
+            fill(s.c_rules, [(r["id"], r["found"], r["result"]) for r in rows], {(i, 2): OK if r["result"] == "pass" else BAD for i, r in enumerate(rows)})
+        g.addWidget(pane("Stage 3b results, five networks", s.c_rules, note="These claims are a study. The agent living on the other screens does not use them." + ("" if summary.exists() else " No finished results were found.")), 2, 1, 1, 2)
+        g.setColumnStretch(0, 5); g.setColumnStretch(1, 3); g.setColumnStretch(2, 3); g.setRowStretch(1, 1); g.setRowStretch(2, 1)
+        s.show_claims()
+        return g
+
+    def show_claims(s):
+        seed, region, c, when = int(s.c_seed.currentText()), s.c_region.value(), s.c_conf, s.c_when.currentData()
+        if seed not in s.c_loaded:
+            _, rule, _, new, _ = stage3b.regions_for(seed, c)
+            s.c_loaded[seed] = (learn.load(s.root / c["network"].format(seed=seed))[0], load_claim_reader(s.claims / f"reader_{seed}.pt")[0], Claims.load(s.claims / f"claims_{seed}.pt"), Claims.load(s.claims / f"claims_{seed}_changed.pt"), rule, new)
+        core, reader, first, later, rule, new = s.c_loaded[seed]
+        claims = later.before(c["visited"] + when) if when > 0 else first
+        at = region * c["new"] + s.c_place.value()
+        traits, counts = new["traits"][at].tolist(), claims.counts(c["regions"], c["half_life"])
+        x = evidence(counts, new["region"][at:at + 1], new["traits"][at:at + 1])
+        with torch.no_grad(): h, trust = reader(x), reader.leaned(x)[0]
+        word, rows, colours = ("no", "yes"), [], {}
+        for i in range(3):
+            for v in (0, 1):
+                n = counts[region, i, v].tolist()
+                if traits[i] == v: colours[len(rows), 1] = A
+                for j in range(4):
+                    if n[j] >= .05: colours[len(rows), 2 + j] = OK if j % 2 == 0 else BAD
+                rows.append((f"Trait\u00a0{i + 1}" if v == 0 else "", word[v] + (", as this place" if traits[i] == v else ""), *(f"{y:.1f}" for y in n), f"{float(trust[i]):.0%}" if v == 0 else ""))
+        fill(s.c_claims, rows, colours)
+        top = int(trust.argmax())
+        r = claims.rows
+        here = ((r["region"] == region) & (r[f"t{top}"] == traits[top])).nonzero()[:, 0].tolist()
+        here.sort(key=lambda i: int(r["visit"][i]), reverse=True)
+        latest = max((int(y) for y in r["visit"][r["region"] == region]), default=0)
+        fill(s.c_meals, [(int(r["visit"][i]) + 1, " / ".join(word[int(r[f"t{j}"][i])] for j in range(3)), "A" if int(r["berry"][i]) == 2 else "B", f"{float(r['outcome'][i]):+.1f}", f"{.5 ** ((latest - int(r['visit'][i])) / c['half_life']):.2f}") for i in here],
+             {(k, 3): OK if float(r["outcome"][i]) > 0 else BAD for k, i in enumerate(here)})
+        s.c_behind.setText(f"Region {region}, trait {top + 1} = {word[traits[top]]}, the one the reader trusted most: {len(here)} stored meals, newest first.")
+        s.c_state.setImage(h[0, 0].reshape(-1, 16).numpy(), levels=(-1, 1))
+        says = {2: "berry A feeds", 3: "berry B feeds", 0: "the counts do not say"}[int(rule_of_thumb(x)[0])]
+        now = swapped(rule) if when >= 0 else rule
+        value = traits[int(now["trait"][region])]
+        fed = int(now["first"][region]) if value == 0 else 5 - int(now["first"][region])
+        truth = f"trait {int(now['trait'][region]) + 1} decides, and here berry {'A' if fed == 2 else 'B'} feeds"
+        s.c_asked += 1; asked = s.c_asked
+        s.c_go.setEnabled(False); s.c_done = False; s.c_does.setText("Measuring.")
+        def then(result):
+            if asked != s.c_asked: return
+            s.c_go.setEnabled(True); s.c_done = True
+            if isinstance(result, Exception): s.c_does.setText(f"The trial lives failed: {type(result).__name__}"); return
+            (a, b, n), (a0, b0, n0) = result
+            s.c_does.setText(f"<b>First meal, starting from the reader's state</b><br>berry A {a:.0%}, berry B {b:.0%} ({n} of 200 ate)<br><br><b>First meal, starting blank</b><br>berry A {a0:.0%}, berry B {b0:.0%} ({n0} of 200 ate)<br><br><b>A plain counting rule says</b><br>{says} (a program, not the agent)<br><br><b>The truth, never given to reader or agent</b><br>{truth}")
+        s.job(lambda: (first_meals(core, h, rules=NO_SWAP), first_meals(core, None, rules=NO_SWAP)), then)
 
     def _language(s):
         s.l_kind, s.l_model, s.l_url, s.l_key = W.QComboBox(), W.QComboBox(), W.QLineEdit("http://127.0.0.1:11434"), W.QLineEdit(); s.l_kind.addItems(language.BACKENDS); s.l_model.setEditable(True); s.l_key.setPlaceholderText("name of an environment variable, for example ANTHROPIC_API_KEY")
@@ -407,6 +499,8 @@ def shots(app, win, folder, model):
     for q in ("Which berry should you eat right now?", "Why did you make that last move?", "Are you conscious?", "What is the capital of France?"): win.ask(q); wait(lambda: win.send.isEnabled(), 120)
     for i, n in ((0, "01-dashboard"), (1, "02-communication"), (2, "03-neural-activity"), (3, "04-virtual-environment"), (4, "11-experiment-results"), (5, "15-memory"), (6, "13-language-settings"), (7, "14-system-controls")):
         win.menu.setCurrentRow(i); wait(lambda: win.m_done, 30); wait(lambda: False, 1.5); win.grab().save(str(folder / f"{n}.png"))
+    if hasattr(win, "c_go"):
+        win.menu.setCurrentRow(5); win.m_tabs.setCurrentIndex(1); wait(lambda: win.c_done, 60); wait(lambda: False, 1.5); win.grab().save(str(folder / "16-claims.png"))
     (folder / "chat.txt").write_text(win.chat.toPlainText(), encoding="utf8")
     win.close()
 
@@ -421,11 +515,26 @@ def memory_shot(app, win, path, place):
     win.close()
 
 
+def claims_shot(app, win, path, region, place, after):
+    """One real screenshot of the claims screen, taken by the program itself."""
+    win.menu.setCurrentRow(5); win.m_tabs.setCurrentIndex(1)
+    if hasattr(win, "c_go"):
+        win.c_region.setValue(region); win.c_place.setValue(place); win.c_when.setCurrentIndex(win.c_when.findData(after)); win.show_claims()
+    t = time.time()
+    while not win.c_done and time.time() - t < 90: app.processEvents(); time.sleep(.02)
+    t = time.time()
+    while time.time() - t < 2: app.processEvents(); time.sleep(.02)  # let the window lay out the text that has just arrived
+    path = pathlib.Path(path); path.parent.mkdir(parents=True, exist_ok=True); win.grab().save(str(path))
+    win.close()
+
+
 def main():
     p = argparse.ArgumentParser(); root = pathlib.Path(__file__).resolve().parents[1]
     p.add_argument("--mind", default=root / "mind_state"); p.add_argument("--core", default=root / "results" / "mind_stage1" / "core.pt"); p.add_argument("--results", default=root / "results" / "mind_stage1"); p.add_argument("--shots"); p.add_argument("--model", default=""); p.add_argument("--memory", default=root / "results" / "mind_stage3"); p.add_argument("--memory-shot"); p.add_argument("--place", type=int, default=0)
+    p.add_argument("--claims", default=root / "results" / "mind_stage3b"); p.add_argument("--claims-shot"); p.add_argument("--region", type=int, default=0); p.add_argument("--after", type=int, default=-1)
     a = p.parse_args(); app = W.QApplication(sys.argv[:1]); app.setApplicationName(f"AWARE Cognitive Laboratory {VERSION}"); pg.setConfigOptions(antialias=True, foreground=DIM); torch.set_num_threads(2)
-    win = Window(Mind(a.mind, a.core), a.results, a.memory); win.show()
+    win = Window(Mind(a.mind, a.core), a.results, a.memory, a.claims); win.show()
+    if a.claims_shot: claims_shot(app, win, a.claims_shot, a.region, a.place, a.after); return
     if a.memory_shot: memory_shot(app, win, a.memory_shot, a.place); return
     if a.shots: shots(app, win, a.shots, a.model); return
     sys.exit(app.exec())
