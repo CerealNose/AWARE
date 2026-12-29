@@ -18,11 +18,11 @@ A separate research track investigates learning, memory, adaptation and, ultimat
 
 [**Current Stage 1 results**](docs/mind-progress/current.md) · <!--stage1-->
 
-![39/52 experiments complete (75.0%). About 2h 53m left. Estimated finish   29 Dec  03:25 UTC. Evaluating · Main run · NoP large batch · seed 5 · update 150/150 · energy 39.3 · good choices 85%](docs/mind-progress/figures/current-progress.svg)
+![40/52 experiments complete (76.9%). About 2h 51m left. Estimated finish   29 Dec  03:26 UTC.](docs/mind-progress/figures/current-progress.svg)
 
 Time remaining is estimated at the last reported update, assuming uninterrupted training on one worker. It includes evaluation time. Until longer timings are available, 600-update training is estimated at twice the corresponding 300-update duration.
 
-39/40 main evaluations · 0/12 longer evaluations · 210 training checkpoints
+40/40 main evaluations · 0/12 longer evaluations · 210 training checkpoints
 
 ![Mean adaptation and outcome prediction percentages by configuration, with completed seed counts](docs/mind-progress/figures/current-main.svg)
 
@@ -39,7 +39,7 @@ Each bar averages the available seeds. Counts can differ while runs finish. [Exp
 | Outcome only | 82% | 80% | 80% | 84% | 77% |
 | No memory | 57% | 57% | 58% | 56% | 56% |
 | Standard large batch | 51% | 52% | 51% | 50% | 54% |
-| NoP large batch | 92% | 90% | 89% | 89% | — |
+| NoP large batch | 92% | 90% | 89% | 89% | 88% |
 
 Each column shows one seed for the main runs. A dash marks an unavailable result. The scores alone cannot isolate the effect of memory. [Longer runs and full metrics](docs/mind-progress/current.md) · [Original interim report](docs/mind-progress/2026-12-28.md)
 
