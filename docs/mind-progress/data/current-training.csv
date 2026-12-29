@@ -173,6 +173,12 @@ No memory,4,150,18.8,52
 No memory,4,200,21.8,55
 No memory,4,250,23.5,57
 No memory,4,300,24.1,57
+No memory,5,50,12.9,50
+No memory,5,100,17.3,50
+No memory,5,150,18.5,52
+No memory,5,200,20.5,53
+No memory,5,250,21.8,55
+No memory,5,300,23.1,56
 Standard large batch,1,50,11.9,50
 Standard large batch,1,100,17.2,50
 Standard large batch,1,150,19.6,52
@@ -197,9 +203,3 @@ NoP large batch,3,150,39.0,85
 NoP large batch,4,50,15.2,51
 NoP large batch,4,100,36.0,80
 NoP large batch,4,150,39.3,87
-No memory,5,50,12.9,50
-No memory,5,100,17.3,50
-No memory,5,150,18.5,52
-No memory,5,200,20.5,53
-No memory,5,250,21.8,55
-No memory,5,300,23.1,56
