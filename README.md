@@ -85,6 +85,18 @@ The five-seed mean must reach 80% with the lower confidence bound above 50%. Eac
 
 <!--/stage3a-->
 
+### Why this matters
+
+On returning to a familiar place, AWARE could use a past experience to choose its first meal before receiving fresh feedback. Three findings show how that memory worked across five seeds.
+
+- **Persistence.** A fresh process reloaded the saved model, reader and memory store from disk. Every measured result matched the original run exactly.
+- **Retrieval.** The agent chose correctly on 85.2% of first meals with the right place record, compared with 49.4% with an empty store and 49.3% with shuffled records. Accuracy remained at 85.2% after visits to 100 other places.
+- **Revision.** When the rewarding berry changed between visits, outdated memories pulled accuracy down to 15.5%. After the agent recorded one visit under the new rule, accuracy recovered to 84.9% on its next visit.
+
+**These results provide strong evidence of functional, persistent episodic memory in this environment.** The external store had no capacity limit, and the task supplied a place identifier. Whether the agent can generalise to other memory tasks remains open.
+
+A useful next test would limit storage and introduce older, incomplete or conflicting records. Which experiences should the agent keep, combine or forget?
+
 ## AWARE-Mind: experimental cognitive agent
 
 ### Stage 1b · Balanced passed all required checks
