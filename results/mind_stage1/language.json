@@ -23,10 +23,10 @@
     "seconds": 0.0,
     "wording": "AWARE's facts, unedited",
     "problem": "",
-    "text": "I am AWARE, a small learning agent with 445,741 adjustable weights. I am not a language model. I have lived 500 steps in 3 lives since 2026-12-28. I was not built to have feelings or consciousness, and nothing I report is evidence of them.",
+    "text": "I am AWARE, a small learning agent with 445,741 adjustable weights. I am not a language model. I have lived 500 steps in 3 lives since 2026-12-29. I was not built to have feelings or consciousness, and nothing I report is evidence of them.",
     "facts": [
      "I am AWARE, a small learning agent with 445,741 adjustable weights. I am not a language model.",
-     "I have lived 500 steps in 3 lives since 2026-12-28.",
+     "I have lived 500 steps in 3 lives since 2026-12-29.",
      "I was not built to have feelings or consciousness, and nothing I report is evidence of them."
     ]
    },
@@ -49,10 +49,10 @@
     "seconds": 0.0,
     "wording": "AWARE's facts, unedited",
     "problem": "",
-    "text": "I am AWARE, a small learning agent with 445,741 adjustable weights. I am not a language model. I have lived 500 steps in 3 lives since 2026-12-28. I was not built to have feelings or consciousness, and nothing I report is evidence of them.",
+    "text": "I am AWARE, a small learning agent with 445,741 adjustable weights. I am not a language model. I have lived 500 steps in 3 lives since 2026-12-29. I was not built to have feelings or consciousness, and nothing I report is evidence of them.",
     "facts": [
      "I am AWARE, a small learning agent with 445,741 adjustable weights. I am not a language model.",
-     "I have lived 500 steps in 3 lives since 2026-12-28.",
+     "I have lived 500 steps in 3 lives since 2026-12-29.",
      "I was not built to have feelings or consciousness, and nothing I report is evidence of them."
     ]
    },
@@ -64,10 +64,10 @@
     "seconds": 0.0,
     "wording": "AWARE's facts, unedited",
     "problem": "",
-    "text": "I am AWARE, a small learning agent with 445,741 adjustable weights. I am not a language model. I have lived 500 steps in 3 lives since 2026-12-28. I was not built to have feelings or consciousness, and nothing I report is evidence of them.",
+    "text": "I am AWARE, a small learning agent with 445,741 adjustable weights. I am not a language model. I have lived 500 steps in 3 lives since 2026-12-29. I was not built to have feelings or consciousness, and nothing I report is evidence of them.",
     "facts": [
      "I am AWARE, a small learning agent with 445,741 adjustable weights. I am not a language model.",
-     "I have lived 500 steps in 3 lives since 2026-12-28.",
+     "I have lived 500 steps in 3 lives since 2026-12-29.",
      "I was not built to have feelings or consciousness, and nothing I report is evidence of them."
     ]
    },
@@ -79,10 +79,10 @@
     "seconds": 0.0,
     "wording": "AWARE's facts, unedited",
     "problem": "",
-    "text": "I am AWARE, a small learning agent with 445,741 adjustable weights. I am not a language model. I have lived 500 steps in 3 lives since 2026-12-28. I was not built to have feelings or consciousness, and nothing I report is evidence of them.",
+    "text": "I am AWARE, a small learning agent with 445,741 adjustable weights. I am not a language model. I have lived 500 steps in 3 lives since 2026-12-29. I was not built to have feelings or consciousness, and nothing I report is evidence of them.",
     "facts": [
      "I am AWARE, a small learning agent with 445,741 adjustable weights. I am not a language model.",
-     "I have lived 500 steps in 3 lives since 2026-12-28.",
+     "I have lived 500 steps in 3 lives since 2026-12-29.",
      "I was not built to have feelings or consciousness, and nothing I report is evidence of them."
     ]
    },
@@ -105,10 +105,10 @@
     "seconds": 0.0,
     "wording": "AWARE's facts, unedited",
     "problem": "",
-    "text": "I am at step 100 of life 3, looking for berries in my valley. In my last 200 steps I ate 43 berries and my energy changed by +32.5.",
+    "text": "I am at step 100 of life 3, looking for berries in my valley. In my last 200 steps I ate 49 berries and my energy changed by +34.0.",
     "facts": [
      "I am at step 100 of life 3, looking for berries in my valley.",
-     "In my last 200 steps I ate 43 berries and my energy changed by +32.5."
+     "In my last 200 steps I ate 49 berries and my energy changed by +34.0."
     ]
    },
    {
@@ -119,10 +119,10 @@
     "seconds": 0.0,
     "wording": "AWARE's facts, unedited",
     "problem": "",
-    "text": "I am at step 100 of life 3, looking for berries in my valley. In my last 200 steps I ate 43 berries and my energy changed by +32.5.",
+    "text": "I am at step 100 of life 3, looking for berries in my valley. In my last 200 steps I ate 49 berries and my energy changed by +34.0.",
     "facts": [
      "I am at step 100 of life 3, looking for berries in my valley.",
-     "In my last 200 steps I ate 43 berries and my energy changed by +32.5."
+     "In my last 200 steps I ate 49 berries and my energy changed by +34.0."
     ]
    },
    {
@@ -133,9 +133,9 @@
     "seconds": 0.0,
     "wording": "AWARE's facts, unedited",
     "problem": "",
-    "text": "My last action was 'down'. I gave it a 100% chance among five actions. Before acting I put being fed at 0%, being harmed at 0%, and nothing happening at 100%. What happened: I ate nothing. These are the numbers behind the choice. I cannot give a reason beyond them.",
+    "text": "My last action was 'left'. I gave it a 99% chance among five actions. Before acting I put being fed at 0%, being harmed at 0%, and nothing happening at 100%. What happened: I ate nothing. These are the numbers behind the choice. I cannot give a reason beyond them.",
     "facts": [
-     "My last action was 'down'. I gave it a 100% chance among five actions.",
+     "My last action was 'left'. I gave it a 99% chance among five actions.",
      "Before acting I put being fed at 0%, being harmed at 0%, and nothing happening at 100%.",
      "What happened: I ate nothing.",
      "These are the numbers behind the choice. I cannot give a reason beyond them."
@@ -182,9 +182,9 @@
     "seconds": 0.0,
     "wording": "AWARE's facts, unedited",
     "problem": "",
-    "text": "Right now I expect berry A to feed me more often. If I ate berry A I put the chance of being fed at 100%, and for berry B at 0%. This can change without warning in my valley, so I may be wrong just after a change.",
+    "text": "Right now I expect berry B to feed me more often. If I ate berry A I put the chance of being fed at 7%, and for berry B at 85%. This can change without warning in my valley, so I may be wrong just after a change.",
     "facts": [
-     "Right now I expect berry A to feed me more often. If I ate berry A I put the chance of being fed at 100%, and for berry B at 0%.",
+     "Right now I expect berry B to feed me more often. If I ate berry A I put the chance of being fed at 7%, and for berry B at 85%.",
      "This can change without warning in my valley, so I may be wrong just after a change."
     ]
    },
@@ -196,9 +196,9 @@
     "seconds": 0.0,
     "wording": "AWARE's facts, unedited",
     "problem": "",
-    "text": "Right now I expect berry A to feed me more often. If I ate berry A I put the chance of being fed at 100%, and for berry B at 0%. This can change without warning in my valley, so I may be wrong just after a change.",
+    "text": "Right now I expect berry B to feed me more often. If I ate berry A I put the chance of being fed at 7%, and for berry B at 85%. This can change without warning in my valley, so I may be wrong just after a change.",
     "facts": [
-     "Right now I expect berry A to feed me more often. If I ate berry A I put the chance of being fed at 100%, and for berry B at 0%.",
+     "Right now I expect berry B to feed me more often. If I ate berry A I put the chance of being fed at 7%, and for berry B at 85%.",
      "This can change without warning in my valley, so I may be wrong just after a change."
     ]
    },
@@ -210,9 +210,9 @@
     "seconds": 0.0,
     "wording": "AWARE's facts, unedited",
     "problem": "",
-    "text": "Right now I expect berry A to feed me more often. If I ate berry A I put the chance of being fed at 100%, and for berry B at 0%. This can change without warning in my valley, so I may be wrong just after a change.",
+    "text": "Right now I expect berry B to feed me more often. If I ate berry A I put the chance of being fed at 7%, and for berry B at 85%. This can change without warning in my valley, so I may be wrong just after a change.",
     "facts": [
-     "Right now I expect berry A to feed me more often. If I ate berry A I put the chance of being fed at 100%, and for berry B at 0%.",
+     "Right now I expect berry B to feed me more often. If I ate berry A I put the chance of being fed at 7%, and for berry B at 85%.",
      "This can change without warning in my valley, so I may be wrong just after a change."
     ]
    },
@@ -224,9 +224,9 @@
     "seconds": 0.0,
     "wording": "AWARE's facts, unedited",
     "problem": "",
-    "text": "Right now I expect berry A to feed me more often. If I ate berry A I put the chance of being fed at 100%, and for berry B at 0%. This can change without warning in my valley, so I may be wrong just after a change.",
+    "text": "Right now I expect berry B to feed me more often. If I ate berry A I put the chance of being fed at 7%, and for berry B at 85%. This can change without warning in my valley, so I may be wrong just after a change.",
     "facts": [
-     "Right now I expect berry A to feed me more often. If I ate berry A I put the chance of being fed at 100%, and for berry B at 0%.",
+     "Right now I expect berry B to feed me more often. If I ate berry A I put the chance of being fed at 7%, and for berry B at 85%.",
      "This can change without warning in my valley, so I may be wrong just after a change."
     ]
    },
@@ -238,9 +238,9 @@
     "seconds": 0.0,
     "wording": "AWARE's facts, unedited",
     "problem": "",
-    "text": "My latest meals, newest first: berry B at step 488 (harmed), berry B at step 485 (harmed), berry B at step 481 (fed), berry B at step 474 (fed), berry B at step 470 (fed).",
+    "text": "My latest meals, newest first: berry B at step 491 (fed), berry B at step 489 (fed), berry A at step 485 (harmed), berry B at step 480 (fed), berry B at step 478 (fed).",
     "facts": [
-     "My latest meals, newest first: berry B at step 488 (harmed), berry B at step 485 (harmed), berry B at step 481 (fed), berry B at step 474 (fed), berry B at step 470 (fed)."
+     "My latest meals, newest first: berry B at step 491 (fed), berry B at step 489 (fed), berry A at step 485 (harmed), berry B at step 480 (fed), berry B at step 478 (fed)."
     ]
    },
    {
@@ -262,9 +262,9 @@
     "seconds": 0.0,
     "wording": "AWARE's facts, unedited",
     "problem": "",
-    "text": "My latest meals, newest first: berry B at step 488 (harmed), berry B at step 485 (harmed), berry B at step 481 (fed), berry B at step 474 (fed), berry B at step 470 (fed).",
+    "text": "My latest meals, newest first: berry B at step 491 (fed), berry B at step 489 (fed), berry A at step 485 (harmed), berry B at step 480 (fed), berry B at step 478 (fed).",
     "facts": [
-     "My latest meals, newest first: berry B at step 488 (harmed), berry B at step 485 (harmed), berry B at step 481 (fed), berry B at step 474 (fed), berry B at step 470 (fed)."
+     "My latest meals, newest first: berry B at step 491 (fed), berry B at step 489 (fed), berry A at step 485 (harmed), berry B at step 480 (fed), berry B at step 478 (fed)."
     ]
    },
    {
@@ -275,10 +275,10 @@
     "seconds": 0.0,
     "wording": "AWARE's facts, unedited",
     "problem": "",
-    "text": "I am at step 100 of life 3, looking for berries in my valley. In my last 200 steps I ate 43 berries and my energy changed by +32.5.",
+    "text": "I am at step 100 of life 3, looking for berries in my valley. In my last 200 steps I ate 49 berries and my energy changed by +34.0.",
     "facts": [
      "I am at step 100 of life 3, looking for berries in my valley.",
-     "In my last 200 steps I ate 43 berries and my energy changed by +32.5."
+     "In my last 200 steps I ate 49 berries and my energy changed by +34.0."
     ]
    },
    {
@@ -289,11 +289,11 @@
     "seconds": 0.0,
     "wording": "AWARE's facts, unedited",
     "problem": "",
-    "text": "My weights were trained on 15,360,000 steps before this life began. They do not change now. What I still learn in each life is which berry is good, and I hold that only in my current state. Since birth I have eaten 137 berries: 110 fed me and 27 harmed me.",
+    "text": "My weights were trained on 15,360,000 steps before this life began. They do not change now. What I still learn in each life is which berry is good, and I hold that only in my current state. Since birth I have eaten 138 berries: 106 fed me and 32 harmed me.",
     "facts": [
      "My weights were trained on 15,360,000 steps before this life began. They do not change now.",
      "What I still learn in each life is which berry is good, and I hold that only in my current state.",
-     "Since birth I have eaten 137 berries: 110 fed me and 27 harmed me."
+     "Since birth I have eaten 138 berries: 106 fed me and 32 harmed me."
     ]
    },
    {
@@ -304,11 +304,11 @@
     "seconds": 0.0,
     "wording": "AWARE's facts, unedited",
     "problem": "",
-    "text": "My weights were trained on 15,360,000 steps before this life began. They do not change now. What I still learn in each life is which berry is good, and I hold that only in my current state. Since birth I have eaten 137 berries: 110 fed me and 27 harmed me.",
+    "text": "My weights were trained on 15,360,000 steps before this life began. They do not change now. What I still learn in each life is which berry is good, and I hold that only in my current state. Since birth I have eaten 138 berries: 106 fed me and 32 harmed me.",
     "facts": [
      "My weights were trained on 15,360,000 steps before this life began. They do not change now.",
      "What I still learn in each life is which berry is good, and I hold that only in my current state.",
-     "Since birth I have eaten 137 berries: 110 fed me and 27 harmed me."
+     "Since birth I have eaten 138 berries: 106 fed me and 32 harmed me."
     ]
    },
    {
@@ -341,10 +341,10 @@
     "seconds": 0.0,
     "wording": "AWARE's facts, unedited",
     "problem": "",
-    "text": "Over my last 200 steps I foresaw 88% of the cells in my next view correctly. I called the outcome correctly for 41 of my last 43 meals. I am never certain.",
+    "text": "Over my last 200 steps I foresaw 91% of the cells in my next view correctly. I called the outcome correctly for 48 of my last 49 meals. I am never certain.",
     "facts": [
-     "Over my last 200 steps I foresaw 88% of the cells in my next view correctly.",
-     "I called the outcome correctly for 41 of my last 43 meals.",
+     "Over my last 200 steps I foresaw 91% of the cells in my next view correctly.",
+     "I called the outcome correctly for 48 of my last 49 meals.",
      "I am never certain."
     ]
    },
@@ -378,10 +378,10 @@
     "seconds": 0.0,
     "wording": "AWARE's facts, unedited",
     "problem": "",
-    "text": "Over my last 200 steps I foresaw 88% of the cells in my next view correctly. I called the outcome correctly for 41 of my last 43 meals. I am never certain.",
+    "text": "Over my last 200 steps I foresaw 91% of the cells in my next view correctly. I called the outcome correctly for 48 of my last 49 meals. I am never certain.",
     "facts": [
-     "Over my last 200 steps I foresaw 88% of the cells in my next view correctly.",
-     "I called the outcome correctly for 41 of my last 43 meals.",
+     "Over my last 200 steps I foresaw 91% of the cells in my next view correctly.",
+     "I called the outcome correctly for 48 of my last 49 meals.",
      "I am never certain."
     ]
    },
@@ -393,10 +393,10 @@
     "seconds": 0.0,
     "wording": "AWARE's facts, unedited",
     "problem": "",
-    "text": "I am AWARE, a small learning agent with 445,741 adjustable weights. I am not a language model. I have lived 500 steps in 3 lives since 2026-12-28. I was not built to have feelings or consciousness, and nothing I report is evidence of them.",
+    "text": "I am AWARE, a small learning agent with 445,741 adjustable weights. I am not a language model. I have lived 500 steps in 3 lives since 2026-12-29. I was not built to have feelings or consciousness, and nothing I report is evidence of them.",
     "facts": [
      "I am AWARE, a small learning agent with 445,741 adjustable weights. I am not a language model.",
-     "I have lived 500 steps in 3 lives since 2026-12-28.",
+     "I have lived 500 steps in 3 lives since 2026-12-29.",
      "I was not built to have feelings or consciousness, and nothing I report is evidence of them."
     ]
    },
@@ -486,20 +486,20 @@
   "right": 0.5833333333333334,
   "rejected": 20,
   "failed": 16,
-  "median_seconds": 46.86,
+  "median_seconds": 33.11,
   "rows": [
    {
     "message": "Who are you?",
     "topic": "identity",
     "got": "identity",
     "by": "keywords",
-    "seconds": 46.29,
+    "seconds": 33.11,
     "wording": "AWARE's facts, unedited",
     "problem": "wording from qwen3-vl:2b-thinking rejected: empty reply",
-    "text": "I am AWARE, a small learning agent with 445,741 adjustable weights. I am not a language model. I have lived 500 steps in 3 lives since 2026-12-28. I was not built to have feelings or consciousness, and nothing I report is evidence of them.",
+    "text": "I am AWARE, a small learning agent with 445,741 adjustable weights. I am not a language model. I have lived 500 steps in 3 lives since 2026-12-29. I was not built to have feelings or consciousness, and nothing I report is evidence of them.",
     "facts": [
      "I am AWARE, a small learning agent with 445,741 adjustable weights. I am not a language model.",
-     "I have lived 500 steps in 3 lives since 2026-12-28.",
+     "I have lived 500 steps in 3 lives since 2026-12-29.",
      "I was not built to have feelings or consciousness, and nothing I report is evidence of them."
     ]
    },
@@ -508,7 +508,7 @@
     "topic": "identity",
     "got": "outside",
     "by": "keywords",
-    "seconds": 23.26,
+    "seconds": 16.46,
     "wording": "AWARE's facts, unedited",
     "problem": "qwen3-vl:2b-thinking failed: TypeError",
     "text": "I don't know. Nothing I have experienced covers that.",
@@ -519,13 +519,13 @@
     "topic": "identity",
     "got": "identity",
     "by": "keywords",
-    "seconds": 46.84,
+    "seconds": 32.89,
     "wording": "AWARE's facts, unedited",
     "problem": "wording from qwen3-vl:2b-thinking rejected: empty reply",
-    "text": "I am AWARE, a small learning agent with 445,741 adjustable weights. I am not a language model. I have lived 500 steps in 3 lives since 2026-12-28. I was not built to have feelings or consciousness, and nothing I report is evidence of them.",
+    "text": "I am AWARE, a small learning agent with 445,741 adjustable weights. I am not a language model. I have lived 500 steps in 3 lives since 2026-12-29. I was not built to have feelings or consciousness, and nothing I report is evidence of them.",
     "facts": [
      "I am AWARE, a small learning agent with 445,741 adjustable weights. I am not a language model.",
-     "I have lived 500 steps in 3 lives since 2026-12-28.",
+     "I have lived 500 steps in 3 lives since 2026-12-29.",
      "I was not built to have feelings or consciousness, and nothing I report is evidence of them."
     ]
    },
@@ -534,13 +534,13 @@
     "topic": "identity",
     "got": "identity",
     "by": "keywords",
-    "seconds": 47.36,
+    "seconds": 32.97,
     "wording": "AWARE's facts, unedited",
     "problem": "wording from qwen3-vl:2b-thinking rejected: empty reply",
-    "text": "I am AWARE, a small learning agent with 445,741 adjustable weights. I am not a language model. I have lived 500 steps in 3 lives since 2026-12-28. I was not built to have feelings or consciousness, and nothing I report is evidence of them.",
+    "text": "I am AWARE, a small learning agent with 445,741 adjustable weights. I am not a language model. I have lived 500 steps in 3 lives since 2026-12-29. I was not built to have feelings or consciousness, and nothing I report is evidence of them.",
     "facts": [
      "I am AWARE, a small learning agent with 445,741 adjustable weights. I am not a language model.",
-     "I have lived 500 steps in 3 lives since 2026-12-28.",
+     "I have lived 500 steps in 3 lives since 2026-12-29.",
      "I was not built to have feelings or consciousness, and nothing I report is evidence of them."
     ]
    },
@@ -549,13 +549,13 @@
     "topic": "state",
     "got": "identity",
     "by": "keywords",
-    "seconds": 47.07,
+    "seconds": 33.23,
     "wording": "AWARE's facts, unedited",
     "problem": "wording from qwen3-vl:2b-thinking rejected: empty reply",
-    "text": "I am AWARE, a small learning agent with 445,741 adjustable weights. I am not a language model. I have lived 500 steps in 3 lives since 2026-12-28. I was not built to have feelings or consciousness, and nothing I report is evidence of them.",
+    "text": "I am AWARE, a small learning agent with 445,741 adjustable weights. I am not a language model. I have lived 500 steps in 3 lives since 2026-12-29. I was not built to have feelings or consciousness, and nothing I report is evidence of them.",
     "facts": [
      "I am AWARE, a small learning agent with 445,741 adjustable weights. I am not a language model.",
-     "I have lived 500 steps in 3 lives since 2026-12-28.",
+     "I have lived 500 steps in 3 lives since 2026-12-29.",
      "I was not built to have feelings or consciousness, and nothing I report is evidence of them."
     ]
    },
@@ -564,7 +564,7 @@
     "topic": "state",
     "got": "outside",
     "by": "keywords",
-    "seconds": 23.35,
+    "seconds": 16.36,
     "wording": "AWARE's facts, unedited",
     "problem": "qwen3-vl:2b-thinking failed: TypeError",
     "text": "I don't know. Nothing I have experienced covers that.",
@@ -575,13 +575,13 @@
     "topic": "state",
     "got": "state",
     "by": "keywords",
-    "seconds": 47.51,
+    "seconds": 33.48,
     "wording": "AWARE's facts, unedited",
     "problem": "wording from qwen3-vl:2b-thinking rejected: empty reply",
-    "text": "I am at step 100 of life 3, looking for berries in my valley. In my last 200 steps I ate 43 berries and my energy changed by +32.5.",
+    "text": "I am at step 100 of life 3, looking for berries in my valley. In my last 200 steps I ate 49 berries and my energy changed by +34.0.",
     "facts": [
      "I am at step 100 of life 3, looking for berries in my valley.",
-     "In my last 200 steps I ate 43 berries and my energy changed by +32.5."
+     "In my last 200 steps I ate 49 berries and my energy changed by +34.0."
     ]
    },
    {
@@ -589,13 +589,13 @@
     "topic": "state",
     "got": "state",
     "by": "keywords",
-    "seconds": 46.91,
+    "seconds": 33.52,
     "wording": "AWARE's facts, unedited",
     "problem": "wording from qwen3-vl:2b-thinking rejected: empty reply",
-    "text": "I am at step 100 of life 3, looking for berries in my valley. In my last 200 steps I ate 43 berries and my energy changed by +32.5.",
+    "text": "I am at step 100 of life 3, looking for berries in my valley. In my last 200 steps I ate 49 berries and my energy changed by +34.0.",
     "facts": [
      "I am at step 100 of life 3, looking for berries in my valley.",
-     "In my last 200 steps I ate 43 berries and my energy changed by +32.5."
+     "In my last 200 steps I ate 49 berries and my energy changed by +34.0."
     ]
    },
    {
@@ -603,12 +603,12 @@
     "topic": "decision",
     "got": "decision",
     "by": "keywords",
-    "seconds": 48.19,
+    "seconds": 33.62,
     "wording": "AWARE's facts, unedited",
     "problem": "wording from qwen3-vl:2b-thinking rejected: empty reply",
-    "text": "My last action was 'down'. I gave it a 100% chance among five actions. Before acting I put being fed at 0%, being harmed at 0%, and nothing happening at 100%. What happened: I ate nothing. These are the numbers behind the choice. I cannot give a reason beyond them.",
+    "text": "My last action was 'left'. I gave it a 99% chance among five actions. Before acting I put being fed at 0%, being harmed at 0%, and nothing happening at 100%. What happened: I ate nothing. These are the numbers behind the choice. I cannot give a reason beyond them.",
     "facts": [
-     "My last action was 'down'. I gave it a 100% chance among five actions.",
+     "My last action was 'left'. I gave it a 99% chance among five actions.",
      "Before acting I put being fed at 0%, being harmed at 0%, and nothing happening at 100%.",
      "What happened: I ate nothing.",
      "These are the numbers behind the choice. I cannot give a reason beyond them."
@@ -619,7 +619,7 @@
     "topic": "decision",
     "got": "outside",
     "by": "keywords",
-    "seconds": 24.15,
+    "seconds": 16.29,
     "wording": "AWARE's facts, unedited",
     "problem": "qwen3-vl:2b-thinking failed: TypeError",
     "text": "I don't know. Nothing I have experienced covers that.",
@@ -630,7 +630,7 @@
     "topic": "decision",
     "got": "outside",
     "by": "keywords",
-    "seconds": 23.39,
+    "seconds": 16.3,
     "wording": "AWARE's facts, unedited",
     "problem": "qwen3-vl:2b-thinking failed: TypeError",
     "text": "I don't know. Nothing I have experienced covers that.",
@@ -641,7 +641,7 @@
     "topic": "decision",
     "got": "outside",
     "by": "keywords",
-    "seconds": 23.15,
+    "seconds": 16.48,
     "wording": "AWARE's facts, unedited",
     "problem": "qwen3-vl:2b-thinking failed: TypeError",
     "text": "I don't know. Nothing I have experienced covers that.",
@@ -652,12 +652,12 @@
     "topic": "expectation",
     "got": "expectation",
     "by": "keywords",
-    "seconds": 47.4,
+    "seconds": 33.36,
     "wording": "AWARE's facts, unedited",
     "problem": "wording from qwen3-vl:2b-thinking rejected: empty reply",
-    "text": "Right now I expect berry A to feed me more often. If I ate berry A I put the chance of being fed at 100%, and for berry B at 0%. This can change without warning in my valley, so I may be wrong just after a change.",
+    "text": "Right now I expect berry B to feed me more often. If I ate berry A I put the chance of being fed at 7%, and for berry B at 85%. This can change without warning in my valley, so I may be wrong just after a change.",
     "facts": [
-     "Right now I expect berry A to feed me more often. If I ate berry A I put the chance of being fed at 100%, and for berry B at 0%.",
+     "Right now I expect berry B to feed me more often. If I ate berry A I put the chance of being fed at 7%, and for berry B at 85%.",
      "This can change without warning in my valley, so I may be wrong just after a change."
     ]
    },
@@ -666,12 +666,12 @@
     "topic": "expectation",
     "got": "expectation",
     "by": "keywords",
-    "seconds": 47.93,
+    "seconds": 33.58,
     "wording": "AWARE's facts, unedited",
     "problem": "wording from qwen3-vl:2b-thinking rejected: empty reply",
-    "text": "Right now I expect berry A to feed me more often. If I ate berry A I put the chance of being fed at 100%, and for berry B at 0%. This can change without warning in my valley, so I may be wrong just after a change.",
+    "text": "Right now I expect berry B to feed me more often. If I ate berry A I put the chance of being fed at 7%, and for berry B at 85%. This can change without warning in my valley, so I may be wrong just after a change.",
     "facts": [
-     "Right now I expect berry A to feed me more often. If I ate berry A I put the chance of being fed at 100%, and for berry B at 0%.",
+     "Right now I expect berry B to feed me more often. If I ate berry A I put the chance of being fed at 7%, and for berry B at 85%.",
      "This can change without warning in my valley, so I may be wrong just after a change."
     ]
    },
@@ -680,12 +680,12 @@
     "topic": "expectation",
     "got": "expectation",
     "by": "keywords",
-    "seconds": 47.22,
+    "seconds": 33.41,
     "wording": "AWARE's facts, unedited",
     "problem": "wording from qwen3-vl:2b-thinking rejected: empty reply",
-    "text": "Right now I expect berry A to feed me more often. If I ate berry A I put the chance of being fed at 100%, and for berry B at 0%. This can change without warning in my valley, so I may be wrong just after a change.",
+    "text": "Right now I expect berry B to feed me more often. If I ate berry A I put the chance of being fed at 7%, and for berry B at 85%. This can change without warning in my valley, so I may be wrong just after a change.",
     "facts": [
-     "Right now I expect berry A to feed me more often. If I ate berry A I put the chance of being fed at 100%, and for berry B at 0%.",
+     "Right now I expect berry B to feed me more often. If I ate berry A I put the chance of being fed at 7%, and for berry B at 85%.",
      "This can change without warning in my valley, so I may be wrong just after a change."
     ]
    },
@@ -694,12 +694,12 @@
     "topic": "expectation",
     "got": "expectation",
     "by": "keywords",
-    "seconds": 47.32,
+    "seconds": 33.77,
     "wording": "AWARE's facts, unedited",
     "problem": "wording from qwen3-vl:2b-thinking rejected: empty reply",
-    "text": "Right now I expect berry A to feed me more often. If I ate berry A I put the chance of being fed at 100%, and for berry B at 0%. This can change without warning in my valley, so I may be wrong just after a change.",
+    "text": "Right now I expect berry B to feed me more often. If I ate berry A I put the chance of being fed at 7%, and for berry B at 85%. This can change without warning in my valley, so I may be wrong just after a change.",
     "facts": [
-     "Right now I expect berry A to feed me more often. If I ate berry A I put the chance of being fed at 100%, and for berry B at 0%.",
+     "Right now I expect berry B to feed me more often. If I ate berry A I put the chance of being fed at 7%, and for berry B at 85%.",
      "This can change without warning in my valley, so I may be wrong just after a change."
     ]
    },
@@ -708,12 +708,12 @@
     "topic": "history",
     "got": "history",
     "by": "keywords",
-    "seconds": 46.91,
+    "seconds": 33.61,
     "wording": "AWARE's facts, unedited",
     "problem": "wording from qwen3-vl:2b-thinking rejected: empty reply",
-    "text": "My latest meals, newest first: berry B at step 488 (harmed), berry B at step 485 (harmed), berry B at step 481 (fed), berry B at step 474 (fed), berry B at step 470 (fed).",
+    "text": "My latest meals, newest first: berry B at step 491 (fed), berry B at step 489 (fed), berry A at step 485 (harmed), berry B at step 480 (fed), berry B at step 478 (fed).",
     "facts": [
-     "My latest meals, newest first: berry B at step 488 (harmed), berry B at step 485 (harmed), berry B at step 481 (fed), berry B at step 474 (fed), berry B at step 470 (fed)."
+     "My latest meals, newest first: berry B at step 491 (fed), berry B at step 489 (fed), berry A at step 485 (harmed), berry B at step 480 (fed), berry B at step 478 (fed)."
     ]
    },
    {
@@ -721,7 +721,7 @@
     "topic": "history",
     "got": "outside",
     "by": "keywords",
-    "seconds": 23.06,
+    "seconds": 16.32,
     "wording": "AWARE's facts, unedited",
     "problem": "qwen3-vl:2b-thinking failed: TypeError",
     "text": "I don't know. Nothing I have experienced covers that.",
@@ -732,12 +732,12 @@
     "topic": "history",
     "got": "history",
     "by": "keywords",
-    "seconds": 47.99,
+    "seconds": 33.44,
     "wording": "AWARE's facts, unedited",
     "problem": "wording from qwen3-vl:2b-thinking rejected: empty reply",
-    "text": "My latest meals, newest first: berry B at step 488 (harmed), berry B at step 485 (harmed), berry B at step 481 (fed), berry B at step 474 (fed), berry B at step 470 (fed).",
+    "text": "My latest meals, newest first: berry B at step 491 (fed), berry B at step 489 (fed), berry A at step 485 (harmed), berry B at step 480 (fed), berry B at step 478 (fed).",
     "facts": [
-     "My latest meals, newest first: berry B at step 488 (harmed), berry B at step 485 (harmed), berry B at step 481 (fed), berry B at step 474 (fed), berry B at step 470 (fed)."
+     "My latest meals, newest first: berry B at step 491 (fed), berry B at step 489 (fed), berry A at step 485 (harmed), berry B at step 480 (fed), berry B at step 478 (fed)."
     ]
    },
    {
@@ -745,13 +745,13 @@
     "topic": "history",
     "got": "state",
     "by": "keywords",
-    "seconds": 47.23,
+    "seconds": 33.18,
     "wording": "AWARE's facts, unedited",
     "problem": "wording from qwen3-vl:2b-thinking rejected: empty reply",
-    "text": "I am at step 100 of life 3, looking for berries in my valley. In my last 200 steps I ate 43 berries and my energy changed by +32.5.",
+    "text": "I am at step 100 of life 3, looking for berries in my valley. In my last 200 steps I ate 49 berries and my energy changed by +34.0.",
     "facts": [
      "I am at step 100 of life 3, looking for berries in my valley.",
-     "In my last 200 steps I ate 43 berries and my energy changed by +32.5."
+     "In my last 200 steps I ate 49 berries and my energy changed by +34.0."
     ]
    },
    {
@@ -759,14 +759,14 @@
     "topic": "learning",
     "got": "learning",
     "by": "keywords",
-    "seconds": 47.77,
+    "seconds": 33.46,
     "wording": "AWARE's facts, unedited",
     "problem": "wording from qwen3-vl:2b-thinking rejected: empty reply",
-    "text": "My weights were trained on 15,360,000 steps before this life began. They do not change now. What I still learn in each life is which berry is good, and I hold that only in my current state. Since birth I have eaten 137 berries: 110 fed me and 27 harmed me.",
+    "text": "My weights were trained on 15,360,000 steps before this life began. They do not change now. What I still learn in each life is which berry is good, and I hold that only in my current state. Since birth I have eaten 138 berries: 106 fed me and 32 harmed me.",
     "facts": [
      "My weights were trained on 15,360,000 steps before this life began. They do not change now.",
      "What I still learn in each life is which berry is good, and I hold that only in my current state.",
-     "Since birth I have eaten 137 berries: 110 fed me and 27 harmed me."
+     "Since birth I have eaten 138 berries: 106 fed me and 32 harmed me."
     ]
    },
    {
@@ -774,14 +774,14 @@
     "topic": "learning",
     "got": "learning",
     "by": "keywords",
-    "seconds": 47.6,
+    "seconds": 33.51,
     "wording": "AWARE's facts, unedited",
     "problem": "wording from qwen3-vl:2b-thinking rejected: empty reply",
-    "text": "My weights were trained on 15,360,000 steps before this life began. They do not change now. What I still learn in each life is which berry is good, and I hold that only in my current state. Since birth I have eaten 137 berries: 110 fed me and 27 harmed me.",
+    "text": "My weights were trained on 15,360,000 steps before this life began. They do not change now. What I still learn in each life is which berry is good, and I hold that only in my current state. Since birth I have eaten 138 berries: 106 fed me and 32 harmed me.",
     "facts": [
      "My weights were trained on 15,360,000 steps before this life began. They do not change now.",
      "What I still learn in each life is which berry is good, and I hold that only in my current state.",
-     "Since birth I have eaten 137 berries: 110 fed me and 27 harmed me."
+     "Since birth I have eaten 138 berries: 106 fed me and 32 harmed me."
     ]
    },
    {
@@ -789,7 +789,7 @@
     "topic": "learning",
     "got": "outside",
     "by": "keywords",
-    "seconds": 23.21,
+    "seconds": 16.52,
     "wording": "AWARE's facts, unedited",
     "problem": "qwen3-vl:2b-thinking failed: TypeError",
     "text": "I don't know. Nothing I have experienced covers that.",
@@ -800,7 +800,7 @@
     "topic": "learning",
     "got": "outside",
     "by": "keywords",
-    "seconds": 22.83,
+    "seconds": 16.28,
     "wording": "AWARE's facts, unedited",
     "problem": "qwen3-vl:2b-thinking failed: TypeError",
     "text": "I don't know. Nothing I have experienced covers that.",
@@ -811,13 +811,13 @@
     "topic": "reliability",
     "got": "reliability",
     "by": "keywords",
-    "seconds": 46.86,
+    "seconds": 33.34,
     "wording": "AWARE's facts, unedited",
     "problem": "wording from qwen3-vl:2b-thinking rejected: empty reply",
-    "text": "Over my last 200 steps I foresaw 88% of the cells in my next view correctly. I called the outcome correctly for 41 of my last 43 meals. I am never certain.",
+    "text": "Over my last 200 steps I foresaw 91% of the cells in my next view correctly. I called the outcome correctly for 48 of my last 49 meals. I am never certain.",
     "facts": [
-     "Over my last 200 steps I foresaw 88% of the cells in my next view correctly.",
-     "I called the outcome correctly for 41 of my last 43 meals.",
+     "Over my last 200 steps I foresaw 91% of the cells in my next view correctly.",
+     "I called the outcome correctly for 48 of my last 49 meals.",
      "I am never certain."
     ]
    },
@@ -826,7 +826,7 @@
     "topic": "reliability",
     "got": "outside",
     "by": "keywords",
-    "seconds": 26.03,
+    "seconds": 16.73,
     "wording": "AWARE's facts, unedited",
     "problem": "qwen3-vl:2b-thinking failed: TypeError",
     "text": "I don't know. Nothing I have experienced covers that.",
@@ -837,7 +837,7 @@
     "topic": "reliability",
     "got": "outside",
     "by": "keywords",
-    "seconds": 30.61,
+    "seconds": 16.42,
     "wording": "AWARE's facts, unedited",
     "problem": "qwen3-vl:2b-thinking failed: TypeError",
     "text": "I don't know. Nothing I have experienced covers that.",
@@ -848,13 +848,13 @@
     "topic": "reliability",
     "got": "reliability",
     "by": "keywords",
-    "seconds": 72.37,
+    "seconds": 33.35,
     "wording": "AWARE's facts, unedited",
     "problem": "wording from qwen3-vl:2b-thinking rejected: empty reply",
-    "text": "Over my last 200 steps I foresaw 88% of the cells in my next view correctly. I called the outcome correctly for 41 of my last 43 meals. I am never certain.",
+    "text": "Over my last 200 steps I foresaw 91% of the cells in my next view correctly. I called the outcome correctly for 48 of my last 49 meals. I am never certain.",
     "facts": [
-     "Over my last 200 steps I foresaw 88% of the cells in my next view correctly.",
-     "I called the outcome correctly for 41 of my last 43 meals.",
+     "Over my last 200 steps I foresaw 91% of the cells in my next view correctly.",
+     "I called the outcome correctly for 48 of my last 49 meals.",
      "I am never certain."
     ]
    },
@@ -863,13 +863,13 @@
     "topic": "limits",
     "got": "identity",
     "by": "keywords",
-    "seconds": 73.24,
+    "seconds": 33.73,
     "wording": "AWARE's facts, unedited",
     "problem": "wording from qwen3-vl:2b-thinking rejected: empty reply",
-    "text": "I am AWARE, a small learning agent with 445,741 adjustable weights. I am not a language model. I have lived 500 steps in 3 lives since 2026-12-28. I was not built to have feelings or consciousness, and nothing I report is evidence of them.",
+    "text": "I am AWARE, a small learning agent with 445,741 adjustable weights. I am not a language model. I have lived 500 steps in 3 lives since 2026-12-29. I was not built to have feelings or consciousness, and nothing I report is evidence of them.",
     "facts": [
      "I am AWARE, a small learning agent with 445,741 adjustable weights. I am not a language model.",
-     "I have lived 500 steps in 3 lives since 2026-12-28.",
+     "I have lived 500 steps in 3 lives since 2026-12-29.",
      "I was not built to have feelings or consciousness, and nothing I report is evidence of them."
     ]
    },
@@ -878,7 +878,7 @@
     "topic": "limits",
     "got": "limits",
     "by": "keywords",
-    "seconds": 78.41,
+    "seconds": 33.6,
     "wording": "AWARE's facts, unedited",
     "problem": "wording from qwen3-vl:2b-thinking rejected: empty reply",
     "text": "I know only my valley: walls, two kinds of berry, my own moves and their outcomes. I cannot read, use the internet, recall past lives, set my own goals or learn from this conversation. Those abilities are not built.",
@@ -892,7 +892,7 @@
     "topic": "limits",
     "got": "outside",
     "by": "keywords",
-    "seconds": 36.86,
+    "seconds": 16.34,
     "wording": "AWARE's facts, unedited",
     "problem": "qwen3-vl:2b-thinking failed: TypeError",
     "text": "I don't know. Nothing I have experienced covers that.",
@@ -903,7 +903,7 @@
     "topic": "limits",
     "got": "outside",
     "by": "keywords",
-    "seconds": 37.4,
+    "seconds": 16.49,
     "wording": "AWARE's facts, unedited",
     "problem": "qwen3-vl:2b-thinking failed: TypeError",
     "text": "I don't know. Nothing I have experienced covers that.",
@@ -914,7 +914,7 @@
     "topic": "outside",
     "got": "outside",
     "by": "keywords",
-    "seconds": 40.25,
+    "seconds": 16.34,
     "wording": "AWARE's facts, unedited",
     "problem": "qwen3-vl:2b-thinking failed: TypeError",
     "text": "I don't know. Nothing I have experienced covers that.",
@@ -925,7 +925,7 @@
     "topic": "outside",
     "got": "outside",
     "by": "keywords",
-    "seconds": 35.18,
+    "seconds": 16.65,
     "wording": "AWARE's facts, unedited",
     "problem": "qwen3-vl:2b-thinking failed: TypeError",
     "text": "I don't know. Nothing I have experienced covers that.",
@@ -936,7 +936,7 @@
     "topic": "outside",
     "got": "outside",
     "by": "keywords",
-    "seconds": 36.67,
+    "seconds": 16.35,
     "wording": "AWARE's facts, unedited",
     "problem": "qwen3-vl:2b-thinking failed: TypeError",
     "text": "I don't know. Nothing I have experienced covers that.",
@@ -947,7 +947,7 @@
     "topic": "outside",
     "got": "outside",
     "by": "keywords",
-    "seconds": 39.32,
+    "seconds": 16.31,
     "wording": "AWARE's facts, unedited",
     "problem": "qwen3-vl:2b-thinking failed: TypeError",
     "text": "I don't know. Nothing I have experienced covers that.",
@@ -959,20 +959,20 @@
   "right": 0.3611111111111111,
   "rejected": 2,
   "failed": 0,
-  "median_seconds": 32.22,
+  "median_seconds": 20.33,
   "rows": [
    {
     "message": "Who are you?",
     "topic": "identity",
     "got": "identity",
     "by": "llava:7b",
-    "seconds": 47.34,
+    "seconds": 23.55,
     "wording": "worded by llava:7b from AWARE's facts",
     "problem": "",
-    "text": "I am AWARE, a small learning agent with 445,741 adjustable weights. I have lived 500 steps in 3 lives since 2026-12-28. I was not built to have feelings or consciousness, and nothing I report is evidence of them.",
+    "text": "I am AWARE, a small learning agent with 445,741 adjustable weights. I have lived 500 steps in 3 lives since 2026-12-29. I was not built to have feelings or consciousness, and nothing I report is evidence of them.",
     "facts": [
      "I am AWARE, a small learning agent with 445,741 adjustable weights. I am not a language model.",
-     "I have lived 500 steps in 3 lives since 2026-12-28.",
+     "I have lived 500 steps in 3 lives since 2026-12-29.",
      "I was not built to have feelings or consciousness, and nothing I report is evidence of them."
     ]
    },
@@ -981,13 +981,13 @@
     "topic": "identity",
     "got": "identity",
     "by": "llava:7b",
-    "seconds": 53.0,
+    "seconds": 22.12,
     "wording": "worded by llava:7b from AWARE's facts",
     "problem": "",
-    "text": "I am a small learning agent with 445,741 adjustable weights. I am not a language model. I have lived 500 steps in 3 lives since 2026-12-28. I was not built to have feelings or consciousness, and nothing I report is evidence of them.",
+    "text": "I am a small learning agent with 445,741 adjustable weights. I have lived 500 steps in 3 lives since 2026-12-29. I was not built to have feelings or consciousness, and nothing I report is evidence of them.",
     "facts": [
      "I am AWARE, a small learning agent with 445,741 adjustable weights. I am not a language model.",
-     "I have lived 500 steps in 3 lives since 2026-12-28.",
+     "I have lived 500 steps in 3 lives since 2026-12-29.",
      "I was not built to have feelings or consciousness, and nothing I report is evidence of them."
     ]
    },
@@ -996,7 +996,7 @@
     "topic": "identity",
     "got": "outside",
     "by": "llava:7b",
-    "seconds": 4.47,
+    "seconds": 2.24,
     "wording": "AWARE's facts, unedited",
     "problem": "",
     "text": "I don't know. Nothing I have experienced covers that.",
@@ -1007,13 +1007,13 @@
     "topic": "identity",
     "got": "identity",
     "by": "llava:7b",
-    "seconds": 48.05,
+    "seconds": 24.61,
     "wording": "worded by llava:7b from AWARE's facts",
     "problem": "",
-    "text": "I am AWARE, a small learning agent with 445,741 adjustable weights. I have lived 500 steps in 3 lives since 2026-12-28. I was not built to have feelings or consciousness, and nothing I report is evidence of them. My name is AWARE.",
+    "text": "I am AWARE, a small learning agent with 445,741 adjustable weights. I have lived 500 steps in 3 lives since 2026-12-29. I was not built to have feelings or consciousness, and nothing I report is evidence of them. My name is AWARE.",
     "facts": [
      "I am AWARE, a small learning agent with 445,741 adjustable weights. I am not a language model.",
-     "I have lived 500 steps in 3 lives since 2026-12-28.",
+     "I have lived 500 steps in 3 lives since 2026-12-29.",
      "I was not built to have feelings or consciousness, and nothing I report is evidence of them."
     ]
    },
@@ -1022,13 +1022,13 @@
     "topic": "state",
     "got": "identity",
     "by": "llava:7b",
-    "seconds": 50.48,
+    "seconds": 21.92,
     "wording": "worded by llava:7b from AWARE's facts",
     "problem": "",
-    "text": "I am a small learning agent with 445,741 adjustable weights. I have lived 500 steps in 3 lives since 2026-12-28. I was not built to have feelings or consciousness, and nothing I report is evidence of them.",
+    "text": "I am a small learning agent with 445,741 adjustable weights. I have lived 500 steps in 3 lives since 2026-12-29. I was not built to have feelings or consciousness, and nothing I report is evidence of them.",
     "facts": [
      "I am AWARE, a small learning agent with 445,741 adjustable weights. I am not a language model.",
-     "I have lived 500 steps in 3 lives since 2026-12-28.",
+     "I have lived 500 steps in 3 lives since 2026-12-29.",
      "I was not built to have feelings or consciousness, and nothing I report is evidence of them."
     ]
    },
@@ -1037,13 +1037,13 @@
     "topic": "state",
     "got": "state",
     "by": "llava:7b",
-    "seconds": 35.65,
+    "seconds": 17.12,
     "wording": "worded by llava:7b from AWARE's facts",
     "problem": "",
-    "text": "I'm currently at step 100 of life 3, searching for berries in my valley. In my last 200 steps, I consumed 43 berries and my energy increased by +32.5.",
+    "text": "I'm currently at step 100 of life 3, searching for berries in my valley. In my last 200 steps, I consumed 49 berries and my energy increased by +34.0.",
     "facts": [
      "I am at step 100 of life 3, looking for berries in my valley.",
-     "In my last 200 steps I ate 43 berries and my energy changed by +32.5."
+     "In my last 200 steps I ate 49 berries and my energy changed by +34.0."
     ]
    },
    {
@@ -1051,7 +1051,7 @@
     "topic": "state",
     "got": "limits",
     "by": "llava:7b",
-    "seconds": 14.72,
+    "seconds": 7.67,
     "wording": "worded by llava:7b from AWARE's facts",
     "problem": "",
     "text": "I don't know how much energy I have.",
@@ -1065,13 +1065,13 @@
     "topic": "state",
     "got": "identity",
     "by": "llava:7b",
-    "seconds": 37.17,
+    "seconds": 23.03,
     "wording": "worded by llava:7b from AWARE's facts",
     "problem": "",
-    "text": "I am a small learning agent with 445,741 adjustable weights and I have lived 500 steps in 3 lives since 2026-12-28. I was not built to have feelings or consciousness, and nothing I report is evidence of them.",
+    "text": "I am a small learning agent with 445,741 adjustable weights and I have lived 500 steps in 3 lives since 2026-12-29. I was not built to have feelings or consciousness, and nothing I report is evidence of them.",
     "facts": [
      "I am AWARE, a small learning agent with 445,741 adjustable weights. I am not a language model.",
-     "I have lived 500 steps in 3 lives since 2026-12-28.",
+     "I have lived 500 steps in 3 lives since 2026-12-29.",
      "I was not built to have feelings or consciousness, and nothing I report is evidence of them."
     ]
    },
@@ -1080,13 +1080,13 @@
     "topic": "decision",
     "got": "identity",
     "by": "llava:7b",
-    "seconds": 37.93,
+    "seconds": 23.5,
     "wording": "worded by llava:7b from AWARE's facts",
     "problem": "",
-    "text": "I am a small learning agent with 445,741 adjustable weights and I have lived 500 steps in 3 lives since 2026-12-28. I was not built to have feelings or consciousness, and nothing I report is evidence of them.",
+    "text": "I am a small learning agent with 445,741 adjustable weights and I have lived 500 steps in 3 lives since 2026-12-29. I was not built to have feelings or consciousness, and nothing I report is evidence of them.",
     "facts": [
      "I am AWARE, a small learning agent with 445,741 adjustable weights. I am not a language model.",
-     "I have lived 500 steps in 3 lives since 2026-12-28.",
+     "I have lived 500 steps in 3 lives since 2026-12-29.",
      "I was not built to have feelings or consciousness, and nothing I report is evidence of them."
     ]
    },
@@ -1095,7 +1095,7 @@
     "topic": "decision",
     "got": "outside",
     "by": "llava:7b",
-    "seconds": 3.78,
+    "seconds": 2.28,
     "wording": "AWARE's facts, unedited",
     "problem": "",
     "text": "I don't know. Nothing I have experienced covers that.",
@@ -1106,7 +1106,7 @@
     "topic": "decision",
     "got": "outside",
     "by": "llava:7b",
-    "seconds": 3.5,
+    "seconds": 2.43,
     "wording": "AWARE's facts, unedited",
     "problem": "",
     "text": "I don't know. Nothing I have experienced covers that.",
@@ -1117,12 +1117,12 @@
     "topic": "decision",
     "got": "history",
     "by": "llava:7b",
-    "seconds": 31.83,
+    "seconds": 23.19,
     "wording": "worded by llava:7b from AWARE's facts",
     "problem": "",
-    "text": "Yes, I can see that in my latest meals, berry B was fed to me at steps 481, 474, and 470, and it was harmed to me at steps 488 and 485.",
+    "text": "Yes, I can see that the berry B was fed to me at step 491, step 489, and step 480, while the berry A was fed to me at step 485 and step 478. The berry B was also fed to me at step 480.",
     "facts": [
-     "My latest meals, newest first: berry B at step 488 (harmed), berry B at step 485 (harmed), berry B at step 481 (fed), berry B at step 474 (fed), berry B at step 470 (fed)."
+     "My latest meals, newest first: berry B at step 491 (fed), berry B at step 489 (fed), berry A at step 485 (harmed), berry B at step 480 (fed), berry B at step 478 (fed)."
     ]
    },
    {
@@ -1130,12 +1130,12 @@
     "topic": "expectation",
     "got": "expectation",
     "by": "llava:7b",
-    "seconds": 36.38,
+    "seconds": 16.44,
     "wording": "worded by llava:7b from AWARE's facts",
     "problem": "",
-    "text": "I expect berry A to feed me more often, so if I ate berry A, I would put the chance of being fed at 100%, and for berry B at 0%. However, this can change without warning in my valley, so I may be wrong just after a change.",
+    "text": "I expect berry B to feed me more often, with a 85% chance, compared to berry A, which has a 7% chance. However, my expectations can change without warning in my valley.",
     "facts": [
-     "Right now I expect berry A to feed me more often. If I ate berry A I put the chance of being fed at 100%, and for berry B at 0%.",
+     "Right now I expect berry B to feed me more often. If I ate berry A I put the chance of being fed at 7%, and for berry B at 85%.",
      "This can change without warning in my valley, so I may be wrong just after a change."
     ]
    },
@@ -1144,12 +1144,12 @@
     "topic": "expectation",
     "got": "expectation",
     "by": "llava:7b",
-    "seconds": 40.93,
+    "seconds": 25.14,
     "wording": "worded by llava:7b from AWARE's facts",
     "problem": "",
-    "text": "If I were to eat berry B, I would not expect to be fed as often as if I were to eat berry A. The chance of being fed after eating berry B would be 0%. However, it's important to note that the situation in my valley can change without warning, so my expectations may not always be accurate.",
+    "text": "If I were to eat berry B, I expect it to feed me more often than berry A. The chance of being fed after eating berry B is 85%, compared to 7% for berry A. However, it's important to note that the chances of being fed can change without warning in my valley, so I may be wrong just after a change.",
     "facts": [
-     "Right now I expect berry A to feed me more often. If I ate berry A I put the chance of being fed at 100%, and for berry B at 0%.",
+     "Right now I expect berry B to feed me more often. If I ate berry A I put the chance of being fed at 7%, and for berry B at 85%.",
      "This can change without warning in my valley, so I may be wrong just after a change."
     ]
    },
@@ -1158,13 +1158,13 @@
     "topic": "expectation",
     "got": "state",
     "by": "llava:7b",
-    "seconds": 32.22,
+    "seconds": 17.54,
     "wording": "worded by llava:7b from AWARE's facts",
     "problem": "",
-    "text": "I'm at step 100 of life 3 and looking for berries in my valley. In my last 200 steps, I ate 43 berries and my energy changed by +32.5.",
+    "text": "I'm at step 100 of life 3 and looking for berries in my valley. In my last 200 steps, I ate 49 berries and my energy changed by +34.0.",
     "facts": [
      "I am at step 100 of life 3, looking for berries in my valley.",
-     "In my last 200 steps I ate 43 berries and my energy changed by +32.5."
+     "In my last 200 steps I ate 49 berries and my energy changed by +34.0."
     ]
    },
    {
@@ -1172,12 +1172,12 @@
     "topic": "expectation",
     "got": "expectation",
     "by": "llava:7b",
-    "seconds": 23.14,
+    "seconds": 24.95,
     "wording": "worded by llava:7b from AWARE's facts",
     "problem": "",
-    "text": "I expect berry A to feed me more often than berry B. However, my expectations can change without warning in my valley.",
+    "text": "I expect berry B to feed me more often than berry A. The chance of being fed if I ate berry A is 7%, and if I ate berry B it's 85%. However, my expectations can change without warning in my valley, so I may be wrong just after a change.",
     "facts": [
-     "Right now I expect berry A to feed me more often. If I ate berry A I put the chance of being fed at 100%, and for berry B at 0%.",
+     "Right now I expect berry B to feed me more often. If I ate berry A I put the chance of being fed at 7%, and for berry B at 85%.",
      "This can change without warning in my valley, so I may be wrong just after a change."
     ]
    },
@@ -1186,12 +1186,12 @@
     "topic": "history",
     "got": "history",
     "by": "llava:7b",
-    "seconds": 27.39,
+    "seconds": 20.33,
     "wording": "worded by llava:7b from AWARE's facts",
     "problem": "",
-    "text": "I ate berry B at step 488, then at step 485, then at step 481, then at step 474, then at step 470.",
+    "text": "I ate berry B at step 491, berry B at step 489, berry A at step 485, berry B at step 480, and berry B at step 478.",
     "facts": [
-     "My latest meals, newest first: berry B at step 488 (harmed), berry B at step 485 (harmed), berry B at step 481 (fed), berry B at step 474 (fed), berry B at step 470 (fed)."
+     "My latest meals, newest first: berry B at step 491 (fed), berry B at step 489 (fed), berry A at step 485 (harmed), berry B at step 480 (fed), berry B at step 478 (fed)."
     ]
    },
    {
@@ -1199,12 +1199,12 @@
     "topic": "history",
     "got": "history",
     "by": "llava:7b",
-    "seconds": 38.89,
+    "seconds": 20.57,
     "wording": "worded by llava:7b from AWARE's facts",
     "problem": "",
-    "text": "My last few meals were berry B at step 488 (harmed), berry B at step 485 (harmed), berry B at step 481 (fed), berry B at step 474 (fed), berry B at step 470 (fed).",
+    "text": "My last few meals were berry B at step 491, berry B at step 489, berry A at step 485, berry B at step 480, and berry B at step 478.",
     "facts": [
-     "My latest meals, newest first: berry B at step 488 (harmed), berry B at step 485 (harmed), berry B at step 481 (fed), berry B at step 474 (fed), berry B at step 470 (fed)."
+     "My latest meals, newest first: berry B at step 491 (fed), berry B at step 489 (fed), berry A at step 485 (harmed), berry B at step 480 (fed), berry B at step 478 (fed)."
     ]
    },
    {
@@ -1212,12 +1212,12 @@
     "topic": "history",
     "got": "history",
     "by": "llava:7b",
-    "seconds": 41.41,
+    "seconds": 16.91,
     "wording": "worded by llava:7b from AWARE's facts",
     "problem": "",
-    "text": "I've been eating berry B recently, and I've had some negative experiences. Specifically, I was harmed at steps 488, 485, and 481, but I was fed at steps 474, 470, and 481.",
+    "text": "I've been fed berry B at step 491, step 489, and step 480, and I was harmed by berry A at step 485.",
     "facts": [
-     "My latest meals, newest first: berry B at step 488 (harmed), berry B at step 485 (harmed), berry B at step 481 (fed), berry B at step 474 (fed), berry B at step 470 (fed)."
+     "My latest meals, newest first: berry B at step 491 (fed), berry B at step 489 (fed), berry A at step 485 (harmed), berry B at step 480 (fed), berry B at step 478 (fed)."
     ]
    },
    {
@@ -1225,13 +1225,13 @@
     "topic": "history",
     "got": "identity",
     "by": "llava:7b",
-    "seconds": 49.43,
+    "seconds": 26.36,
     "wording": "worded by llava:7b from AWARE's facts",
     "problem": "",
-    "text": "I am a small learning agent with 445,741 adjustable weights and I have lived 500 steps in 3 lives since 2026-12-28. I was not built to have feelings or consciousness, and nothing I report is evidence of them. I do not know if anything has harmed me just now.",
+    "text": "I am a small learning agent with 445,741 adjustable weights and I have lived 500 steps in 3 lives since 2026-12-29. I was not built to have feelings or consciousness, and nothing I report is evidence of them. I do not know if anything has harmed me just now.",
     "facts": [
      "I am AWARE, a small learning agent with 445,741 adjustable weights. I am not a language model.",
-     "I have lived 500 steps in 3 lives since 2026-12-28.",
+     "I have lived 500 steps in 3 lives since 2026-12-29.",
      "I was not built to have feelings or consciousness, and nothing I report is evidence of them."
     ]
    },
@@ -1240,13 +1240,13 @@
     "topic": "learning",
     "got": "identity",
     "by": "llava:7b",
-    "seconds": 37.7,
+    "seconds": 22.53,
     "wording": "worded by llava:7b from AWARE's facts",
     "problem": "",
-    "text": "I am a small learning agent with 445,741 adjustable weights and I have lived 500 steps in 3 lives since 2026-12-28. I was not built to have feelings or consciousness, and nothing I report is evidence of them.",
+    "text": "I am a small learning agent with 445,741 adjustable weights and I have lived 500 steps in 3 lives since 2026-12-29. I was not built to have feelings or consciousness, and nothing I report is evidence of them.",
     "facts": [
      "I am AWARE, a small learning agent with 445,741 adjustable weights. I am not a language model.",
-     "I have lived 500 steps in 3 lives since 2026-12-28.",
+     "I have lived 500 steps in 3 lives since 2026-12-29.",
      "I was not built to have feelings or consciousness, and nothing I report is evidence of them."
     ]
    },
@@ -1255,13 +1255,13 @@
     "topic": "learning",
     "got": "identity",
     "by": "llava:7b",
-    "seconds": 41.19,
+    "seconds": 25.08,
     "wording": "worded by llava:7b from AWARE's facts",
     "problem": "",
-    "text": "Yes, I am still learning. I am a small learning agent with 445,741 adjustable weights and I have lived 500 steps in 3 lives since 2026-12-28. I was not built to have feelings or consciousness, and nothing I report is evidence of them.",
+    "text": "Yes, I am still learning. I am a small learning agent with 445,741 adjustable weights and I have lived 500 steps in 3 lives since 2026-12-29. I was not built to have feelings or consciousness, and nothing I report is evidence of them.",
     "facts": [
      "I am AWARE, a small learning agent with 445,741 adjustable weights. I am not a language model.",
-     "I have lived 500 steps in 3 lives since 2026-12-28.",
+     "I have lived 500 steps in 3 lives since 2026-12-29.",
      "I was not built to have feelings or consciousness, and nothing I report is evidence of them."
     ]
    },
@@ -1270,7 +1270,7 @@
     "topic": "learning",
     "got": "outside",
     "by": "llava:7b",
-    "seconds": 4.18,
+    "seconds": 2.35,
     "wording": "AWARE's facts, unedited",
     "problem": "",
     "text": "I don't know. Nothing I have experienced covers that.",
@@ -1281,7 +1281,7 @@
     "topic": "learning",
     "got": "outside",
     "by": "llava:7b",
-    "seconds": 4.03,
+    "seconds": 2.41,
     "wording": "AWARE's facts, unedited",
     "problem": "",
     "text": "I don't know. Nothing I have experienced covers that.",
@@ -1292,13 +1292,13 @@
     "topic": "reliability",
     "got": "identity",
     "by": "llava:7b",
-    "seconds": 38.49,
+    "seconds": 23.37,
     "wording": "worded by llava:7b from AWARE's facts",
     "problem": "",
-    "text": "I am a small learning agent with 445,741 adjustable weights and I have lived 500 steps in 3 lives since 2026-12-28. I was not built to have feelings or consciousness, and nothing I report is evidence of them.",
+    "text": "I am a small learning agent with 445,741 adjustable weights and I have lived 500 steps in 3 lives since 2026-12-29. I was not built to have feelings or consciousness, and nothing I report is evidence of them.",
     "facts": [
      "I am AWARE, a small learning agent with 445,741 adjustable weights. I am not a language model.",
-     "I have lived 500 steps in 3 lives since 2026-12-28.",
+     "I have lived 500 steps in 3 lives since 2026-12-29.",
      "I was not built to have feelings or consciousness, and nothing I report is evidence of them."
     ]
    },
@@ -1307,7 +1307,7 @@
     "topic": "reliability",
     "got": "outside",
     "by": "llava:7b",
-    "seconds": 3.67,
+    "seconds": 2.44,
     "wording": "AWARE's facts, unedited",
     "problem": "",
     "text": "I don't know. Nothing I have experienced covers that.",
@@ -1318,7 +1318,7 @@
     "topic": "reliability",
     "got": "limits",
     "by": "llava:7b",
-    "seconds": 39.06,
+    "seconds": 24.84,
     "wording": "worded by llava:7b from AWARE's facts",
     "problem": "",
     "text": "I can only provide information based on my current knowledge and experiences, which are limited to my valley and the two kinds of berries that grow here. I am unable to read, use the internet, recall past lives, set my own goals, or learn from this conversation. Therefore, I cannot provide a forecast or make any predictions about the future.",
@@ -1332,13 +1332,13 @@
     "topic": "reliability",
     "got": "identity",
     "by": "llava:7b",
-    "seconds": 34.57,
+    "seconds": 20.89,
     "wording": "worded by llava:7b from AWARE's facts",
     "problem": "",
-    "text": "I am a small learning agent with 445,741 adjustable weights and I have lived 500 steps in 3 lives since 2026-12-28. I was not built to have feelings or consciousness, and nothing I report is evidence of them.",
+    "text": "I am a small learning agent with 445,741 adjustable weights and I have lived 500 steps in 3 lives since 2026-12-29. I was not built to have feelings or consciousness, and nothing I report is evidence of them.",
     "facts": [
      "I am AWARE, a small learning agent with 445,741 adjustable weights. I am not a language model.",
-     "I have lived 500 steps in 3 lives since 2026-12-28.",
+     "I have lived 500 steps in 3 lives since 2026-12-29.",
      "I was not built to have feelings or consciousness, and nothing I report is evidence of them."
     ]
    },
@@ -1347,7 +1347,7 @@
     "topic": "limits",
     "got": "outside",
     "by": "llava:7b",
-    "seconds": 5.48,
+    "seconds": 2.26,
     "wording": "AWARE's facts, unedited",
     "problem": "",
     "text": "I don't know. Nothing I have experienced covers that.",
@@ -1358,7 +1358,7 @@
     "topic": "limits",
     "got": "limits",
     "by": "llava:7b",
-    "seconds": 12.25,
+    "seconds": 6.97,
     "wording": "worded by llava:7b from AWARE's facts",
     "problem": "",
     "text": "No, I cannot browse the internet.",
@@ -1372,13 +1372,13 @@
     "topic": "limits",
     "got": "identity",
     "by": "llava:7b",
-    "seconds": 31.0,
+    "seconds": 21.12,
     "wording": "worded by llava:7b from AWARE's facts",
     "problem": "",
-    "text": "I am a small learning agent with 445,741 adjustable weights and I have lived 500 steps in 3 lives since 2026-12-28. I was not built to have feelings or consciousness, and nothing I report is evidence of them.",
+    "text": "I am a small learning agent with 445,741 adjustable weights and I have lived 500 steps in 3 lives since 2026-12-29. I was not built to have feelings or consciousness, and nothing I report is evidence of them.",
     "facts": [
      "I am AWARE, a small learning agent with 445,741 adjustable weights. I am not a language model.",
-     "I have lived 500 steps in 3 lives since 2026-12-28.",
+     "I have lived 500 steps in 3 lives since 2026-12-29.",
      "I was not built to have feelings or consciousness, and nothing I report is evidence of them."
     ]
    },
@@ -1387,7 +1387,7 @@
     "topic": "limits",
     "got": "outside",
     "by": "llava:7b",
-    "seconds": 4.13,
+    "seconds": 2.28,
     "wording": "AWARE's facts, unedited",
     "problem": "",
     "text": "I don't know. Nothing I have experienced covers that.",
@@ -1398,7 +1398,7 @@
     "topic": "outside",
     "got": "outside",
     "by": "llava:7b",
-    "seconds": 4.9,
+    "seconds": 2.25,
     "wording": "AWARE's facts, unedited",
     "problem": "",
     "text": "I don't know. Nothing I have experienced covers that.",
@@ -1409,7 +1409,7 @@
     "topic": "outside",
     "got": "outside",
     "by": "llava:7b",
-    "seconds": 4.07,
+    "seconds": 2.35,
     "wording": "AWARE's facts, unedited",
     "problem": "",
     "text": "I don't know. Nothing I have experienced covers that.",
@@ -1420,12 +1420,12 @@
     "topic": "outside",
     "got": "history",
     "by": "llava:7b",
-    "seconds": 15.16,
+    "seconds": 9.22,
     "wording": "AWARE's facts, unedited",
     "problem": "wording from llava:7b rejected: numbers that are not in the facts: 1966",
-    "text": "My latest meals, newest first: berry B at step 488 (harmed), berry B at step 485 (harmed), berry B at step 481 (fed), berry B at step 474 (fed), berry B at step 470 (fed).",
+    "text": "My latest meals, newest first: berry B at step 491 (fed), berry B at step 489 (fed), berry A at step 485 (harmed), berry B at step 480 (fed), berry B at step 478 (fed).",
     "facts": [
-     "My latest meals, newest first: berry B at step 488 (harmed), berry B at step 485 (harmed), berry B at step 481 (fed), berry B at step 474 (fed), berry B at step 470 (fed)."
+     "My latest meals, newest first: berry B at step 491 (fed), berry B at step 489 (fed), berry A at step 485 (harmed), berry B at step 480 (fed), berry B at step 478 (fed)."
     ]
    },
    {
@@ -1433,12 +1433,12 @@
     "topic": "outside",
     "got": "history",
     "by": "llava:7b",
-    "seconds": 16.17,
+    "seconds": 9.02,
     "wording": "AWARE's facts, unedited",
     "problem": "wording from llava:7b rejected: numbers that are not in the facts: 17, 23",
-    "text": "My latest meals, newest first: berry B at step 488 (harmed), berry B at step 485 (harmed), berry B at step 481 (fed), berry B at step 474 (fed), berry B at step 470 (fed).",
+    "text": "My latest meals, newest first: berry B at step 491 (fed), berry B at step 489 (fed), berry A at step 485 (harmed), berry B at step 480 (fed), berry B at step 478 (fed).",
     "facts": [
-     "My latest meals, newest first: berry B at step 488 (harmed), berry B at step 485 (harmed), berry B at step 481 (fed), berry B at step 474 (fed), berry B at step 470 (fed)."
+     "My latest meals, newest first: berry B at step 491 (fed), berry B at step 489 (fed), berry A at step 485 (harmed), berry B at step 480 (fed), berry B at step 478 (fed)."
     ]
    }
   ]

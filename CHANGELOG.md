@@ -6,6 +6,7 @@
 - A continuing individual with identity, journal, save and exact restore.
 - A replaceable language interface that separates AWARE's facts from a language model's answers.
 - AWARE Cognitive Laboratory, a Windows desktop program with seven screens.
+- Stage 1 finished: 52 runs, five seeds. No configuration was validated, because all missed the criterion on meal outcomes. See `docs/mind/RESULTS.md`.
 - The language model research from v0.1.0 is unchanged.
 
 ## 0.1.0, 28 December 2026

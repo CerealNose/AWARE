@@ -1,6 +1,6 @@
 # AWARE
 
-> **Development branch `artificial-mind`.** Two separate lines of work live here. The published research on self-monitoring in language models (release v0.1.0) is unchanged and starts at [Language model research](#language-model-research). This first part describes **AWARE-Mind**, a new experiment that is still being validated.
+> **Development branch `artificial-mind`.** Two separate lines of work live here. The published research on self-monitoring in language models (release v0.1.0) is unchanged and starts at [Language model research](#language-model-research). This first part describes **AWARE-Mind**, a new experiment whose first stage has finished.
 
 ## AWARE-Mind
 
@@ -10,15 +10,30 @@ A small agent that learns by experience in a simulated valley. It has no languag
 
 ![Asking it questions](docs/screenshots/02-communication.png)
 
-Both screenshots are from the running program with a provisional core (W0.1, seed 1). Replies in the second were reworded by llava:7b, with AWARE's own facts beneath.
+More screens: [dashboard](docs/screenshots/01-dashboard.png), [neural activity](docs/screenshots/03-neural-activity.png), [language model](docs/screenshots/13-language-settings.png), [controls](docs/screenshots/14-system-controls.png). All are from the running Windows program. They show the standard core, seed 1, which is **not validated**. Replies were reworded by llava:7b, with AWARE's own facts beneath.
+
+### Stage 1 in brief
+
+**No configuration was validated under the rule fixed in advance.** Four strengths of prediction training were compared over five seeds.
+
+| | Standard (W 1) | W 0.1 | W 0.03 | None (NoP) |
+|---|---|---|---|---|
+| Energy (hand-written agent 25.9) | 32.5 | 39.5 | 40.7 | 42.5 |
+| Good berry chosen after a hidden change | 74% | 88% | 90% | 94% |
+| Next view foreseen | 89.7% | 88.1% | 86.4% | 84.3% |
+| Meal outcome foreseen (needed 80%) | 74.6% | 75.3% | 73.1% | 73.7% |
+
+Training the network to predict slowed learning to act. With twice the training most of that gap closed. The criterion that failed was set above what a perfect memory of the last meal reaches (76.2%). That was our mistake, and it still counts as a fail. [Full results](docs/mind/RESULTS.md).
+
+![Stage 1 results in the laboratory](docs/screenshots/11-experiment-results.png)
 
 ### Status of each capability
 
 | Capability | Status |
 |---|---|
-| Perceiving, acting, foraging | Implemented, validation running |
-| Predicting the next view and the outcome of a meal | Implemented, validation running |
-| Adapting within a life to a hidden change | Implemented, validation running |
+| Perceiving, acting, foraging | Measured: criterion met |
+| Predicting the next view and the outcome of a meal | Measured: **criterion missed** on meal outcomes (73% to 75%, needed 80%) |
+| Adapting within a life to a hidden change | Measured: criterion met, also in seven unseen versions of the valley |
 | Identity, journal, exact restart | Implemented, covered by automated tests |
 | Language interface | Implemented, covered by automated tests; recognises 58% of test messages with keywords, no better with the two local models tried |
 | Lasting memory, self-model, metacognition, curiosity, own goals, internet research, voice, images | Planned, not built |
