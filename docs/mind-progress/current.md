@@ -1,6 +1,6 @@
 # AWARE-Mind · Stage 1 results
 
-37/40 main evaluations · 0/12 longer evaluations · 199 training checkpoints
+37/40 main evaluations · 0/12 longer evaluations · 200 training checkpoints
 
 Only completed evaluations appear below. Results use the same-rules environment. Values are rounded as in the training console. Missing runs are omitted. The outcome prediction metric uses the shared evaluation. These observations cannot establish self-awareness.
 
