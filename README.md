@@ -35,6 +35,53 @@ AWARE tests that question with controlled interventions in language models. A se
 
 **Help test the findings.** [Report a replication or propose a stronger control](https://github.com/CerealNose/AWARE/issues/new). Include the experiment, commit, seed and observed result. Failed replications are especially useful.
 
+<!--stage3a-->
+
+## Stage 3a · Can the agent remember a place?
+
+![2/5 seeds evaluated · 825/1500 updates · Seed 13 · 225/300 updates · Training ETA ~16:26 UTC](docs/mind-progress/figures/stage3a-progress.svg?v=a3b9f3e610)
+
+Provisional · 29 Dec 2026, 16:02 UTC · 1,024 places per evaluation. Early energy covers the first 50 steps.
+
+On a return visit, can the agent choose a good berry before tasting anything new? A small reader uses up to eight past meals from that place to initialise the frozen Stage 1b Balanced model. The store records experience without a label for the correct berry.
+
+Across 2 completed seeds, the first meal was correct 84.2% of the time with the right record, 50.3% with no record and 50.1% with records shuffled between places.
+
+### Does the right record matter?
+
+| Seed | Correct place | Empty | Shuffled |
+| --- | ---: | ---: | ---: |
+| 11 | 83.0% | 49.5% | 49.7% |
+| 12 | 85.4% | 51.1% | 50.5% |
+| Mean | 84.2% | 50.3% | 50.1% |
+
+![First-meal accuracy by seed and store condition, with the 80% target](docs/mind-progress/figures/stage3a-seeds.svg?v=ec2bd1a6dd)
+
+### What happens when the rule changes?
+
+| Memory condition | First meal correct | Early energy | Total energy |
+| --- | ---: | ---: | ---: |
+| Correct place | 84.2% | 10.81 | 42.53 |
+| Empty store | 50.3% | 10.44 | 42.25 |
+| Shuffled places | 50.1% | 10.21 | 42.05 |
+| Outdated memory | 16.9% | 9.55 | 41.39 |
+| Updated memory | 83.7% | 10.77 | 42.72 |
+| 100 other places | 84.2% | 10.81 | 42.53 |
+
+![Mean first-meal accuracy for all six memory conditions](docs/mind-progress/figures/stage3a-conditions.svg?v=3575ec5044)
+
+When the rule reversed between visits, outdated records led to 16.9% correct first meals. After one more visit updated the records, accuracy reached 83.7%. After 100 other places, accuracy was 84.2%. The store has no capacity limit, so this tests retrieval by place.
+
+The latest recorded meal alone identified the good berry in 100.0% of places with a usable record. The key question is how well the reader uses that information.
+
+### How Stage 3a is judged
+
+The five-seed mean must reach 80% with the lower confidence bound above 50%. Each control must average 45–55%. The early energy gain over the empty store must have a positive lower bound, mean total energy must not fall, and reloading must reproduce results within 0.000001.
+
+[Live website](https://cerealnose.github.io/AWARE/#stage3a) · Refresh GitHub to see new checkpoints.
+
+<!--/stage3a-->
+
 ## AWARE-Mind: experimental cognitive agent
 
 ### Stage 1b · Balanced passed all required checks
@@ -94,11 +141,11 @@ B passed learning, prediction including both view checks, adaptation, transfer t
 
 A separate scoring script re-evaluated all 15 saved models. No figures differed beyond tolerance. The largest absolute rate difference was 0.00000007 and energy scores matched exactly. All 27 automated tests passed. This checks the saved models without retraining them.
 
-#### Next · Stage 3 and lasting memory
+#### Background · Stage 3 and lasting memory
 
 Stage 3 will need to distinguish forgetting from anticipating a rule change. A follow-up probe varied when berries disappeared. Among B agents that had eaten, 99.6% identified the rewarding berry after a 50-step gap starting at step 9, compared with 3.2% after the same gap starting at step 60. A repeat on fresh lives gave 99.6% and 2.8%.
 
-The proposed next experiment varies the timing of rule changes independently of the gap length and tests whether earlier knowledge survives new learning. Persistent memory remains an open question. The follow-up probe did not change the Stage 1b verdict.
+A separate proposed experiment varies the timing of rule changes independently of the gap length and tests whether earlier knowledge survives new learning. Persistent memory remains an open question. The follow-up probe did not change the Stage 1b verdict.
 
 [Per-seed report](docs/mind-progress/stage1b-final.md) · [Download all 15 evaluations](docs/mind-progress/data/stage1b-final.csv) · [Read the fixed protocol](https://github.com/CerealNose/AWARE/blob/ecc383656229a782cbe7781ad64516ae2c2dc0a3/docs/mind/STAGE1B.md) · [View the configuration](https://github.com/CerealNose/AWARE/blob/ecc383656229a782cbe7781ad64516ae2c2dc0a3/configs/mind_stage1b.json) · [Stage 1b on the website](https://cerealnose.github.io/AWARE/#stage1b)
 
