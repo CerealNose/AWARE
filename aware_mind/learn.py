@@ -41,6 +41,16 @@ def live(core, world, greedy=False, rng=None):
     return dict(zip(("obs", "a", "lp", "val", "r", "ate", "view", "next", "good"), (torch.stack(x, 1) for x in zip(*out))))
 
 
+def meal_weights(r, hp):
+    """Class weights for harmed, nothing, fed. With `balance_meals` (stage 1b, off by default), harmed and fed meals in the batch
+    carry equal total weight, and the two together weigh what they did before."""
+    w = torch.tensor([5., 1., 5.], device=r.device)
+    if hp.get("balance_meals"):
+        harmed, fed = int((r < 0).sum()), int((r > 0).sum())
+        if harmed and fed: w[0], w[2] = 5 * (harmed + fed) / (2 * harmed), 5 * (harmed + fed) / (2 * fed)
+    return w
+
+
 def losses(core, B, weights, hp):
     y, _ = core(B["obs"], core.start(len(B["obs"]), B["obs"].device))
     lp = core.act(y).log_softmax(-1)
@@ -52,7 +62,7 @@ def losses(core, B, weights, hp):
     # cannot shape the state: that is all "no prediction" removes.
     guess = lambda w, k: core.foresee(y if w else y.detach(), B["a"])[k]
     seen = F.cross_entropy(guess(weights[0], 0).flatten(0, 2), B["next"].flatten())
-    felt = F.cross_entropy(guess(weights[1], 1).flatten(0, 1), (B["r"].sign().long() + 1).flatten(), weight=torch.tensor([5., 1., 5.], device=y.device))
+    felt = F.cross_entropy(guess(weights[1], 1).flatten(0, 1), (B["r"].sign().long() + 1).flatten(), weight=meal_weights(B["r"], hp))
     total = act + hp["value"] * value - hp["entropy"] * entropy + (weights[0] or 1.) * seen + (weights[1] or 1.) * felt
     return total, dict(act=act, value=value, entropy=entropy, see=seen, feel=felt)
 
@@ -66,7 +76,7 @@ def pulls(core, B, weights, hp):
     act = -(ratio * B["adv"]).mean() + hp["value"] * F.mse_loss(core.value(y)[..., 0], B["ret"]) + hp["entropy"] * (lp.exp() * lp).sum(-1).mean()
     see, feel = core.foresee(y, B["a"])
     seen = F.cross_entropy(see.flatten(0, 2), B["next"].flatten())
-    felt = F.cross_entropy(feel.flatten(0, 1), (B["r"].sign().long() + 1).flatten(), weight=torch.tensor([5., 1., 5.], device=y.device))
+    felt = F.cross_entropy(feel.flatten(0, 1), (B["r"].sign().long() + 1).flatten(), weight=meal_weights(B["r"], hp))
     g = [torch.cat([p.flatten() for p in torch.autograd.grad(x, shared, retain_graph=True)]) for x in (act, seen, felt)]
     cos = lambda a, b: float(F.cosine_similarity(a, b, 0))
     return dict(size_act=float(g[0].norm()), size_view=float(g[1].norm()), size_outcome=float(g[2].norm()), act_view=cos(g[0], g[1]), act_outcome=cos(g[0], g[2]))

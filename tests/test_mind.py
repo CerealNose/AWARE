@@ -1,12 +1,14 @@
 """AWARE-Mind: the valley, the core, persistence and the language interface."""
+import json
 import pathlib
 import subprocess
 import sys
 
+import numpy as np
 import pytest
 import torch
 
-from aware_mind import baselines, evaluate, language, learn, life, world
+from aware_mind import baselines, evaluate, language, learn, life, stage1b, world
 from aware_mind.core import Core
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -201,3 +203,34 @@ def test_every_topic_can_be_answered_without_a_language_model(tmp_path, core_fil
 
 def test_cloud_models_are_not_called_local():
     assert language.Ollama("small:1b").local and not language.Ollama("big:cloud").local and not language.Anthropic("m").local
+
+
+def test_balanced_meals_is_off_by_default_and_keeps_the_total_weight():
+    r = torch.tensor([[1., 1., 1., 1., 1., 1., 1., 1., 1., -.5, 0., 0.]])
+    assert torch.equal(learn.meal_weights(r, {}), torch.tensor([5., 1., 5.]))
+    assert torch.equal(learn.meal_weights(r, dict(balance_meals=False)), torch.tensor([5., 1., 5.]))
+    w = learn.meal_weights(r, dict(balance_meals=True))
+    assert torch.isclose(w[0] * 1, w[2] * 9) and torch.isclose(w[0] * 1 + w[2] * 9, torch.tensor(50.)) and w[1] == 1
+
+
+def test_ranking_measure():
+    truth = np.array([True, True, False, False])
+    assert stage1b.auc(np.array([.9, .8, .2, .1]), truth) == 1 and stage1b.auc(np.array([.1, .2, .8, .9]), truth) == 0
+    assert stage1b.auc(np.array([.5, .5, .5, .5]), truth) == .5 and stage1b.auc(np.array([.9, .5, .5, .1]), truth) == .875
+
+
+def test_holm_intervals_agree_with_the_adjusted_p_values():
+    x = dict(a=dict(mean=1., low=.72236, high=1.27764, p=.001), b=dict(mean=.2, low=-.07764, high=.47764, p=.03), c=dict(mean=.3, low=.02236, high=.57764, p=.04), d=dict(mean=0., low=-.27764, high=.27764, p=.9))
+    C = stage1b.holm_intervals(x)
+    assert C["a"]["p_holm"] < .05 < C["b"]["p_holm"] and C["a"]["low_holm"] > 0 and all(C[k]["low_holm"] < 0 for k in "bcd")
+    assert np.isclose(C["a"]["high_holm"] - 1, .27764 * 4.3147 / 2.7764)
+
+
+def test_stage1b_keeps_the_stage1_criteria():
+    a, b = json.loads((ROOT / "configs" / "mind_stage1.json").read_text()), stage1b.load_config()
+    assert a["criteria"] == b["criteria"] and a["forgetting"] == b["forgetting"] and not set(a["seeds"]) & set(b["seeds"]) and a["test_seed"] != b["test_seed"]
+
+
+def test_stage1b_rehearsal_runs_the_whole_path():
+    out = subprocess.run([sys.executable, "-m", "aware_mind.stage1b", "--rehearse"], cwd=ROOT, capture_output=True, text=True, timeout=900)
+    assert out.returncode == 0 and "rehearsal finished" in out.stdout, out.stdout[-2000:] + out.stderr[-2000:]
