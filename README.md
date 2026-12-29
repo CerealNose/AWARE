@@ -14,7 +14,7 @@ More screens: [dashboard](docs/screenshots/01-dashboard.png), [neural activity](
 
 ### Stage 1b in brief
 
-A follow-up gave harmful and good meals equal weight in training. **That version is validated under its fixed rule:** it foresaw meal outcomes 85.3% of the time [83.5, 87.1], needing 80%. The same length of training without the change reached 78.8%. It does not tell good berries from bad any better: it says "harm" more often, and its probabilities are less accurate. Both versions fail the two reported tests of memory across empty steps and of keeping a skill after other training. [Full results](docs/mind/RESULTS_1B.md).
+A follow-up gave harmful and good meals equal weight in training. **That version is validated under its fixed rule:** it foresaw meal outcomes 85.3% of the time [83.5, 87.1], needing 80%. The same length of training without the change reached 78.8%. It does not tell good berries from bad any better: it says "harm" more often, and its probabilities are less accurate. Both versions fail the two reported tests. The one for memory across empty steps turned out to be flawed: the cores remember which berry was good, but expect the rule to have swapped, as it does in training. [Full results](docs/mind/RESULTS_1B.md).
 
 ### Stage 1 in brief
 

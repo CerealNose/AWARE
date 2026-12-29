@@ -21,7 +21,7 @@ Rules: [STAGE1B.md](STAGE1B.md), published before training. Five seeds (11 to 15
 
 In H2a, both versions also foresaw the next view better than the simple guesses. They differ only on meal outcomes.
 
-H7 is far worse than in Stage 1 (standard 30%, NoP 83%). A score near zero, not near 50%, suggests something systematic. The cause was not investigated.
+H7 is far worse than in Stage 1 (standard 30%, NoP 83%). A follow-up shows that this is not forgetting. See [What H7 actually measured](#what-h7-actually-measured).
 
 ## A against B
 
@@ -67,6 +67,30 @@ The no-memory control was run because B passed: 55.3% balanced [54.1, 56.5], AUC
 
 The observer's AUC is 0.979, so there is real ranking left to learn. Even this observer gains about five points by leaning towards harm, which shows how much the measure rewards caution. A simple rule that remembers one meal is above A and below B.
 
+## What H7 actually measured
+
+Added after scoring. It changes no criterion, and H7 stays recorded as a fail.
+
+In training the rule swaps once, at some step from 60 to 139. H7 removes the berries at step 60, keeps the rule fixed, and asks later what the core expects. A core that has learned the timing should bet on a swap after a long wait, and the test then marks it wrong. A core that had forgotten would score near 50%, not near zero.
+
+`tools/memory_check.py` repeats the test with the empty stretch at different times of life. Share of lives in which the core still ranks the truly good berry first, mean of five cores, among lives that had eaten before the berries vanished (at least 98.9% of lives):
+
+| Berries vanish at step | Empty steps | Asked at step | Chance of a swap by then | A | B |
+|---|---|---|---|---|---|
+| 34 | 25 | 59 | 0% | 99.9% | 99.6% |
+| 9 | 50 | 59 | 0% | 99.0% | 99.6% |
+| 60 | 25 | 85 | 32% | 80.0% | 79.9% |
+| 60 | 50 | 110 | 64% | 1.3% | 3.2% |
+| 100 | 25 | 125 | 65% | 0.6% | 6.8% |
+
+"Chance of a swap" is what the training rules imply for someone who saw none before the berries vanished.
+
+**The same empty stretch gives opposite answers depending on when it happens.** The cores remember which berry was good across 50 empty steps, and reverse their expectation when the training rules make a swap likely. They reverse somewhat early: at 32% chance some cores are already at 50%.
+
+The two versions reverse differently. Late in life, A expects the other berry to feed it (12.6% for the good one, 85.1% for the other, asked at step 110). B turns against the good one and is unsure about the other (4.1% and 45.3%), and in 60% of lives expects harm from both.
+
+Longer empty stretches without any chance of a swap cannot be tested in this valley, because they run past step 60. Stage 1 cores were not rechecked.
+
 ## Which core the laboratory shows
 
 The fixed rule selects version B, seed 11 (the first seed, not the best). The Stage 1b screenshots use it. The program still opens the Stage 1 core unless given `--core results/mind_stage1b/core.pt`.
@@ -86,6 +110,7 @@ The fixed rule selects version B, seed 11 (the first seed, not the best). The St
 ```
 python -m aware_mind.stage1b       # ten runs, then the control if a version passes
 python tools/verify_stage1b.py
+python tools/memory_check.py 3060   # the follow-up on H7; the argument is part of the card's name
 ```
 
 The weighting is `meal_weights` in `aware_mind/learn.py`: within each batch, harmful and good meals get equal total weight and together keep the weight they had before. If a batch holds no meal of one kind, the original weights are used. It is off by default, and a test checks that the default weights are unchanged. File hashes of the code that ran are in the first line of `results/mind_stage1b/log.txt`. Raw runs are in `results/mind_stage1b/runs.tgz`.

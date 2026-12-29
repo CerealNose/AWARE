@@ -32,4 +32,4 @@
 
 **16. Version B passed without ranking meals any better.** AUC did not change and probability errors grew. The pass comes from calling harm more often. It is a pass under the fixed rule and not evidence that B knows more.
 
-**17. Memory across empty steps collapsed with longer training.** After 50 empty steps the cores expected the good berry to feed them 1% (A) and 3% (B) of the time. The cause has not been investigated.
+**17. The memory test (H7) did not measure memory alone.** After 50 empty steps the stage 1b cores ranked the good berry first only 1% (A) and 3% (B) of the time. It first looked like forgetting. It is not: with the same stretch placed before step 60, when no swap is possible, they score 99% or more. Training swaps the rule once between steps 60 and 139, the test holds it fixed, and the cores bet on the swap. The test should have taken the training timing into account. Its recorded result is unchanged.
