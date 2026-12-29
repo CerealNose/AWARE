@@ -22,27 +22,27 @@
 
 <section id="stage3a"><h2>Stage 3a · Can the agent remember a place?</h2>
 
-<img src="mind-progress/figures/stage3a-progress.svg?v=5f6e6e1e09" alt="2/5 seeds evaluated · 900/1500 updates · Seed 13 · evaluating · Training ETA ~16:26 UTC" style="display:block;width:100%;height:auto;margin:18px 0">
+<img src="mind-progress/figures/stage3a-progress.svg?v=5694ad3fe2" alt="3/5 seeds evaluated · 900/1500 updates · Seed 14 · 0/300 updates · Training ETA ~16:26 UTC" style="display:block;width:100%;height:auto;margin:18px 0">
 
 <p>Provisional · 29 Dec 2026, 16:05 UTC · 1,024 places per evaluation. Early energy covers the first 50 steps.</p>
 
 <p>On a return visit, can the agent choose a good berry before tasting anything new? A small reader uses up to eight past meals from that place to initialise the frozen Stage 1b Balanced model. The store records experience without a label for the correct berry.</p>
 
-<p>Across 2 completed seeds, the first meal was correct 84.2% of the time with the right record, 50.3% with no record and 50.1% with records shuffled between places.</p>
+<p>Across 3 completed seeds, the first meal was correct 84.5% of the time with the right record, 49.9% with no record and 50.4% with records shuffled between places.</p>
 
 <h3>Does the right record matter?</h3>
 
-<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Seed</th><th scope="col">Correct place</th><th scope="col">Empty</th><th scope="col">Shuffled</th></tr></thead><tbody><tr><th scope="row">11</th><td>83.0%</td><td>49.5%</td><td>49.7%</td></tr><tr><th scope="row">12</th><td>85.4%</td><td>51.1%</td><td>50.5%</td></tr><tr><th scope="row">Mean</th><td>84.2%</td><td>50.3%</td><td>50.1%</td></tr></tbody></table></div>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Seed</th><th scope="col">Correct place</th><th scope="col">Empty</th><th scope="col">Shuffled</th></tr></thead><tbody><tr><th scope="row">11</th><td>83.0%</td><td>49.5%</td><td>49.7%</td></tr><tr><th scope="row">12</th><td>85.4%</td><td>51.1%</td><td>50.5%</td></tr><tr><th scope="row">13</th><td>85.2%</td><td>49.0%</td><td>51.0%</td></tr><tr><th scope="row">Mean</th><td>84.5%</td><td>49.9%</td><td>50.4%</td></tr></tbody></table></div>
 
-<img src="mind-progress/figures/stage3a-seeds.svg?v=ec2bd1a6dd" alt="First-meal accuracy by seed and store condition, with the 80% target" style="display:block;width:100%;height:auto;margin:18px 0">
+<img src="mind-progress/figures/stage3a-seeds.svg?v=8c54eaf47d" alt="First-meal accuracy by seed and store condition, with the 80% target" style="display:block;width:100%;height:auto;margin:18px 0">
 
 <h3>What happens when the rule changes?</h3>
 
-<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Memory condition</th><th scope="col">First meal correct</th><th scope="col">Early energy</th><th scope="col">Total energy</th></tr></thead><tbody><tr><th scope="row">Correct place</th><td>84.2%</td><td>10.81</td><td>42.53</td></tr><tr><th scope="row">Empty store</th><td>50.3%</td><td>10.44</td><td>42.25</td></tr><tr><th scope="row">Shuffled places</th><td>50.1%</td><td>10.21</td><td>42.05</td></tr><tr><th scope="row">Outdated memory</th><td>16.9%</td><td>9.55</td><td>41.39</td></tr><tr><th scope="row">Updated memory</th><td>83.7%</td><td>10.77</td><td>42.72</td></tr><tr><th scope="row">100 other places</th><td>84.2%</td><td>10.81</td><td>42.53</td></tr></tbody></table></div>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Memory condition</th><th scope="col">First meal correct</th><th scope="col">Early energy</th><th scope="col">Total energy</th></tr></thead><tbody><tr><th scope="row">Correct place</th><td>84.5%</td><td>10.78</td><td>42.49</td></tr><tr><th scope="row">Empty store</th><td>49.9%</td><td>10.40</td><td>42.09</td></tr><tr><th scope="row">Shuffled places</th><td>50.4%</td><td>10.21</td><td>41.92</td></tr><tr><th scope="row">Outdated memory</th><td>16.7%</td><td>9.51</td><td>41.33</td></tr><tr><th scope="row">Updated memory</th><td>83.9%</td><td>10.84</td><td>42.54</td></tr><tr><th scope="row">100 other places</th><td>84.5%</td><td>10.78</td><td>42.49</td></tr></tbody></table></div>
 
-<img src="mind-progress/figures/stage3a-conditions.svg?v=3575ec5044" alt="Mean first-meal accuracy for all six memory conditions" style="display:block;width:100%;height:auto;margin:18px 0">
+<img src="mind-progress/figures/stage3a-conditions.svg?v=82b9804355" alt="Mean first-meal accuracy for all six memory conditions" style="display:block;width:100%;height:auto;margin:18px 0">
 
-<p>When the rule reversed between visits, outdated records led to 16.9% correct first meals. After one more visit updated the records, accuracy reached 83.7%. After 100 other places, accuracy was 84.2%. The store has no capacity limit, so this tests retrieval by place.</p>
+<p>When the rule reversed between visits, outdated records led to 16.7% correct first meals. After one more visit updated the records, accuracy reached 83.9%. After 100 other places, accuracy was 84.5%. The store has no capacity limit, so this tests retrieval by place.</p>
 
 <p>The latest recorded meal alone identified the good berry in 100.0% of places with a usable record. The key question is how well the reader uses that information.</p>
 
