@@ -156,6 +156,16 @@ B passed learning, prediction including both view checks, adaptation, transfer t
 
 A separate scoring script re-evaluated all 15 saved models. No figures differed beyond tolerance. The largest absolute rate difference was 0.00000007 and energy scores matched exactly. All 27 automated tests passed. This checks the saved models without retraining them.
 
+#### Why this matters
+
+Stage 1b showed how the agent used recent experience to predict the consequences of a meal and adjust when the rewarding berry changed.
+
+- **Recognising harm.** Giving harmful and beneficial meals equal weight during training raised detection of harmful meals from 62.1% to 85.6%. The trade-off was more false alarms. Recognition of beneficial meals fell from 95.5% to 85.0%.
+- **Using memory.** Across five matched seeds, Balanced predicted meal outcomes with 85.3% balanced accuracy, compared with 55.3% for the no-memory control. After a rule change, Balanced made good choices 90.8% of the time, compared with 64.2% for the control.
+- **Interpreting the gain.** Balanced was more cautious at the fixed decision threshold. Its probability estimates were less accurate, and the tests found no clear improvement in how well it ranked meals by risk.
+
+**The evidence supports memory within a single life.** Balanced passed the required checks but failed the separate retention and forgetting tests. That left a question for Stage 3a. Could the agent use a record of an earlier visit to choose its first meal when it returned?
+
 #### Background · Stage 3 and lasting memory
 
 Stage 3 will need to distinguish forgetting from anticipating a rule change. A follow-up probe varied when berries disappeared. Among B agents that had eaten, 99.6% identified the rewarding berry after a 50-step gap starting at step 9, compared with 3.2% after the same gap starting at step 60. A repeat on fresh lives gave 99.6% and 2.8%.

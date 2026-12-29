@@ -50,6 +50,11 @@
 
 <p>The five-seed mean must reach 80% with the lower confidence bound above 50%. Each control must average 45–55%. The early energy gain over the empty store must have a positive lower bound, mean total energy must not fall, and reloading must reproduce results within 0.000001.</p>
 
+<h3 id="stage3a-why">Why this matters</h3>
+<p>On returning to a familiar place, AWARE could use a past experience to choose its first meal before receiving fresh feedback. Three findings show how that memory worked across five seeds.</p>
+<ul><li><strong>Persistence.</strong> A fresh process reloaded the saved model, reader and memory store from disk. Every measured result matched the original run exactly.</li><li><strong>Retrieval.</strong> The agent chose correctly on 85.2% of first meals with the right place record, compared with 49.4% with an empty store and 49.3% with shuffled records. Accuracy remained at 85.2% after visits to 100 other places.</li><li><strong>Revision.</strong> When the rewarding berry changed between visits, outdated memories pulled accuracy down to 15.5%. After the agent recorded one visit under the new rule, accuracy recovered to 84.9% on its next visit.</li></ul>
+<p><strong>These results provide strong evidence of functional, persistent episodic memory in this environment.</strong> The external store had no capacity limit, and the task supplied a place identifier. Whether the agent can generalise to other memory tasks remains open.</p>
+<p>A useful next test would limit storage and introduce older, incomplete or conflicting records. Which experiences should the agent keep, combine or forget?</p>
 </section>
 
 <!--/stage3a-->
@@ -78,6 +83,10 @@
 <h3>Validation and independent verification</h3>
 <p>B passed learning, prediction including both view checks, adaptation, transfer to unseen worlds and the leakage check. With taste muted, good choices fell to 50.0%. The separate retention (H7) and forgetting (H8) tests failed. Neither was a required validation criterion.</p>
 <p>A separate scoring script re-evaluated all 15 saved models. No figures differed beyond tolerance. The largest absolute rate difference was 0.00000007 and energy scores matched exactly. All 27 automated tests passed. This checks the saved models without retraining them.</p>
+<h3 id="stage1b-why">Why this matters</h3>
+<p>Stage 1b showed how the agent used recent experience to predict the consequences of a meal and adjust when the rewarding berry changed.</p>
+<ul><li><strong>Recognising harm.</strong> Giving harmful and beneficial meals equal weight during training raised detection of harmful meals from 62.1% to 85.6%. The trade-off was more false alarms. Recognition of beneficial meals fell from 95.5% to 85.0%.</li><li><strong>Using memory.</strong> Across five matched seeds, Balanced predicted meal outcomes with 85.3% balanced accuracy, compared with 55.3% for the no-memory control. After a rule change, Balanced made good choices 90.8% of the time, compared with 64.2% for the control.</li><li><strong>Interpreting the gain.</strong> Balanced was more cautious at the fixed decision threshold. Its probability estimates were less accurate, and the tests found no clear improvement in how well it ranked meals by risk.</li></ul>
+<p><strong>The evidence supports memory within a single life.</strong> Balanced passed the required checks but failed the separate retention and forgetting tests. That left a question for Stage 3a. Could the agent use a record of an earlier visit to choose its first meal when it returned?</p>
 <h3>Background · Stage 3 and lasting memory</h3>
 <p>Stage 3 will need to distinguish forgetting from anticipating a rule change. A follow-up probe varied when berries disappeared. Among B agents that had eaten, 99.6% identified the rewarding berry after a 50-step gap starting at step 9, compared with 3.2% after the same gap starting at step 60. A repeat on fresh lives gave 99.6% and 2.8%.</p>
 <p>A separate proposed experiment varies the timing of rule changes independently of the gap length and tests whether earlier knowledge survives new learning. Persistent memory remains an open question. The follow-up probe did not change the Stage 1b verdict.</p>
