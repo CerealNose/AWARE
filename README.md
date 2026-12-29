@@ -1,6 +1,6 @@
 # AWARE
 
-> **Development branch `artificial-mind`.** Two separate lines of work live here. The published research on self-monitoring in language models (release v0.1.0) is unchanged and starts at [Language model research](#language-model-research). This first part describes **AWARE-Mind**, a new experiment whose first stage, and a follow-up to it, have finished.
+> **Development branch `artificial-mind`.** Two separate lines of work live here. The published research on self-monitoring in language models (release v0.1.0) is unchanged and starts at [Language model research](#language-model-research). This first part describes **AWARE-Mind**, a new experiment whose first stage, a follow-up to it and a first memory study have finished.
 
 ## AWARE-Mind
 
@@ -11,6 +11,10 @@ A small agent that learns by experience in a simulated valley. It has no languag
 ![Asking it questions](docs/screenshots/02-communication.png)
 
 More screens: [dashboard](docs/screenshots/01-dashboard.png), [neural activity](docs/screenshots/03-neural-activity.png), [language model](docs/screenshots/13-language-settings.png), [controls](docs/screenshots/14-system-controls.png). All are from the running Windows program. They show the standard core, seed 1, which is **not validated**. Replies were reworded by llava:7b, with AWARE's own facts beneath.
+
+### Stage 3a in brief
+
+Can a frozen agent use meals stored outside its weights when it returns to a place? Its first meal was right 85.2% of the time [80.5, 89.8] with the store and 49.4% without, and **all six pass rules fixed in advance were met**. The energy gain was small, an out-of-date memory did harm, and a plain rule reading the latest meal does better than the agent. This is one part of stage 3, not all of it. [Full results](docs/mind/RESULTS_3.md) and [memory screen](docs/screenshots/15-memory.png).
 
 ### Stage 1b in brief
 
@@ -40,7 +44,8 @@ Training the network to predict slowed learning to act. With twice the training 
 | Adapting within a life to a hidden change | Measured: criterion met, also in seven unseen versions of the valley |
 | Identity, journal, exact restart | Implemented, covered by automated tests |
 | Language interface | Implemented, covered by automated tests; recognises 58% of test messages with keywords, no better with the two local models tried |
-| Lasting memory, self-model, metacognition, curiosity, own goals, internet research, voice, images | Planned, not built |
+| Using a named place's past meals on a later visit | Measured: stage 3a criteria met; a study, the living agent does not use it |
+| Semantic memory, self-model, metacognition, curiosity, own goals, internet research, voice, images | Planned, not built |
 
 Criteria were fixed before the runs: [hypotheses](docs/mind/HYPOTHESES.md). See also the [results](docs/mind/RESULTS.md), [research review](docs/mind/RESEARCH.md), [architecture](docs/mind/ARCHITECTURE.md), [language interface](docs/mind/LANGUAGE_INTERFACE.md), [roadmap](docs/mind/ROADMAP.md), [decisions](docs/mind/DECISIONS.md) and [failure log](docs/mind/FAILURE_LOG.md).
 
@@ -50,6 +55,7 @@ Criteria were fixed before the runs: [hypotheses](docs/mind/HYPOTHESES.md). See 
 pip install -e .[lab]
 python -m aware_mind.stage1        # train and test every configuration, resumes if stopped
 python -m aware_mind.stage1b       # the follow-up: ten runs, then the control
+python -m aware_mind.stage3        # stored meals: needs the stage 1b networks
 python -m aware_mind.gui           # open the laboratory
 python -m aware_mind.check         # test that the language interface changes nothing
 ```

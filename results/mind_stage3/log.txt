@@ -1,0 +1,88 @@
+15:33:34 card before starting: NVIDIA GeForce RTX 3060, 0% busy, 1228 MB in use
+15:33:34 stage 3a on NVIDIA GeForce RTX 3060, torch 2.14.1+cu126; files [('configs/mind_stage3.json', 'dfd8d9ede51c'), ('aware_mind/world.py', 'e4035e2e343e'), ('aware_mind/core.py', '8281ce8f59e7'), ('aware_mind/learn.py', '71eeea3078da'), ('aware_mind/memory.py', '7002388b0509'), ('aware_mind/stage3.py', '90a8443823df')]
+15:34:28 seed 11: update 25, first meal right 72%, early energy 10.69, energy 42.6
+15:35:19 seed 11: update 50, first meal right 81%, early energy 10.49, energy 42.6
+15:36:10 seed 11: update 75, first meal right 80%, early energy 10.50, energy 41.8
+15:37:03 seed 11: update 100, first meal right 82%, early energy 10.85, energy 42.6
+15:37:55 seed 11: update 125, first meal right 81%, early energy 10.77, energy 42.8
+15:38:46 seed 11: update 150, first meal right 78%, early energy 10.59, energy 41.9
+15:39:39 seed 11: update 175, first meal right 79%, early energy 10.53, energy 41.4
+15:40:31 seed 11: update 200, first meal right 86%, early energy 10.69, energy 42.4
+15:41:21 seed 11: update 225, first meal right 86%, early energy 10.44, energy 41.6
+15:42:12 seed 11: update 250, first meal right 83%, early energy 10.66, energy 42.2
+15:43:03 seed 11: update 275, first meal right 81%, early energy 10.57, energy 42.3
+15:43:54 seed 11: update 300, first meal right 80%, early energy 10.58, energy 41.7
+15:44:04 seed 11 done in 10.5 min: first meal right 83.0% with the store, 49.5% empty, 49.7% shuffled
+15:44:56 seed 12: update 25, first meal right 82%, early energy 10.69, energy 42.8
+15:45:49 seed 12: update 50, first meal right 83%, early energy 10.86, energy 42.6
+15:46:42 seed 12: update 75, first meal right 85%, early energy 10.89, energy 42.5
+15:47:34 seed 12: update 100, first meal right 85%, early energy 10.52, energy 43.1
+15:48:26 seed 12: update 125, first meal right 83%, early energy 11.04, energy 42.8
+15:49:19 seed 12: update 150, first meal right 87%, early energy 10.91, energy 43.3
+15:50:11 seed 12: update 175, first meal right 84%, early energy 10.81, energy 43.1
+15:51:03 seed 12: update 200, first meal right 88%, early energy 10.79, energy 42.5
+15:51:55 seed 12: update 225, first meal right 84%, early energy 10.80, energy 42.6
+15:52:48 seed 12: update 250, first meal right 81%, early energy 10.81, energy 43.4
+15:53:40 seed 12: update 275, first meal right 83%, early energy 11.07, energy 43.8
+15:54:32 seed 12: update 300, first meal right 85%, early energy 10.65, energy 42.6
+15:54:41 seed 12 done in 10.6 min: first meal right 85.4% with the store, 51.1% empty, 50.5% shuffled
+15:55:32 seed 13: update 25, first meal right 80%, early energy 11.13, energy 43.0
+15:56:24 seed 13: update 50, first meal right 85%, early energy 10.65, energy 42.0
+15:57:15 seed 13: update 75, first meal right 79%, early energy 10.49, energy 42.0
+15:58:06 seed 13: update 100, first meal right 86%, early energy 10.52, energy 41.4
+15:59:00 seed 13: update 125, first meal right 80%, early energy 10.84, energy 42.1
+15:59:52 seed 13: update 150, first meal right 79%, early energy 10.61, energy 42.3
+16:00:43 seed 13: update 175, first meal right 88%, early energy 10.93, energy 42.8
+16:01:35 seed 13: update 200, first meal right 88%, early energy 10.85, energy 42.5
+16:02:29 seed 13: update 225, first meal right 84%, early energy 10.66, energy 42.4
+16:03:22 seed 13: update 250, first meal right 83%, early energy 10.80, energy 42.5
+16:04:15 seed 13: update 275, first meal right 77%, early energy 10.45, energy 42.0
+16:05:07 seed 13: update 300, first meal right 83%, early energy 10.80, energy 42.0
+16:05:17 seed 13 done in 10.6 min: first meal right 85.2% with the store, 49.0% empty, 51.0% shuffled
+16:06:09 seed 14: update 25, first meal right 79%, early energy 10.37, energy 41.5
+16:07:02 seed 14: update 50, first meal right 77%, early energy 10.70, energy 42.2
+16:07:54 seed 14: update 75, first meal right 79%, early energy 10.44, energy 41.6
+16:08:45 seed 14: update 100, first meal right 79%, early energy 10.90, energy 42.3
+16:09:37 seed 14: update 125, first meal right 81%, early energy 10.35, energy 41.8
+16:10:29 seed 14: update 150, first meal right 80%, early energy 10.84, energy 41.9
+16:11:20 seed 14: update 175, first meal right 82%, early energy 10.87, energy 42.9
+16:12:12 seed 14: update 200, first meal right 81%, early energy 10.70, energy 42.7
+16:13:03 seed 14: update 225, first meal right 80%, early energy 10.76, energy 42.3
+16:13:55 seed 14: update 250, first meal right 80%, early energy 10.80, energy 42.4
+16:14:46 seed 14: update 275, first meal right 77%, early energy 10.81, energy 42.5
+16:15:38 seed 14: update 300, first meal right 81%, early energy 10.67, energy 42.2
+16:15:47 seed 14 done in 10.5 min: first meal right 81.2% with the store, 49.5% empty, 47.6% shuffled
+16:16:39 seed 15: update 25, first meal right 85%, early energy 11.51, energy 46.2
+16:17:30 seed 15: update 50, first meal right 87%, early energy 11.36, energy 45.8
+16:18:21 seed 15: update 75, first meal right 88%, early energy 12.00, energy 46.4
+16:19:12 seed 15: update 100, first meal right 91%, early energy 11.86, energy 46.2
+16:20:03 seed 15: update 125, first meal right 88%, early energy 11.55, energy 45.8
+16:20:54 seed 15: update 150, first meal right 87%, early energy 11.66, energy 46.2
+16:21:45 seed 15: update 175, first meal right 88%, early energy 11.55, energy 45.8
+16:22:35 seed 15: update 200, first meal right 92%, early energy 11.47, energy 45.6
+16:23:28 seed 15: update 225, first meal right 90%, early energy 11.60, energy 45.3
+16:24:19 seed 15: update 250, first meal right 90%, early energy 11.87, energy 46.1
+16:25:10 seed 15: update 275, first meal right 86%, early energy 11.41, energy 45.9
+16:26:03 seed 15: update 300, first meal right 90%, early energy 11.36, energy 45.5
+16:26:12 seed 15 done in 10.4 min: first meal right 91.1% with the store, 47.7% empty, 47.9% shuffled
+16:26:24 seed 11 reloaded: 43 figures, largest difference 0
+16:26:33 seed 12 reloaded: 43 figures, largest difference 0
+16:26:43 seed 13 reloaded: 43 figures, largest difference 0
+16:26:51 seed 14 reloaded: 43 figures, largest difference 0
+16:27:01 seed 15 reloaded: 43 figures, largest difference 0
+16:27:01 S1 first meal right, true store: PASS 85.2% [80.5%, 89.8%]
+16:27:01 S2 first meal right, empty store: PASS 49.4% [47.8%, 50.9%]
+16:27:01 S3 first meal right, shuffled store: PASS 49.3% [47.4%, 51.2%]
+16:27:01 S4 early energy, true minus empty: PASS +0.37 [+0.19, +0.54]
+16:27:01 S5 whole-life energy, true minus empty: PASS +0.38 [-0.02, +0.77]
+16:27:01 S6 identical after restart: PASS largest difference 0
+16:27:01 true: first meal right 85.2%, early energy 10.89, energy 43.1
+16:27:01 empty: first meal right 49.4%, early energy 10.52, energy 42.7
+16:27:01 shuffled: first meal right 49.3%, early energy 10.27, energy 42.4
+16:27:01 first_visit: first meal right 49.3%, early energy 10.59, energy 42.9
+16:27:01 changed_stale: first meal right 15.5%, early energy 9.61, energy 41.9
+16:27:01 changed_updated: first meal right 84.9%, early energy 10.94, energy 43.1
+16:27:01 crowded: first meal right 85.2%, early energy 10.89, energy 43.1
+16:27:01 the store's latest meal alone names the good berry in 100.0% of places
+16:27:01 all criteria passed: True
+16:27:01 stage 3a finished

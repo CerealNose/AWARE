@@ -1,0 +1,14 @@
+{
+ "device": "cuda",
+ "figures": 215,
+ "largest_difference": 1.796304360812684e-08,
+ "where": "seed 15 true first_meal_right",
+ "different": [],
+ "rules": {
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S4": true,
+  "S5": true
+ }
+}
