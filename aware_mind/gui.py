@@ -1,6 +1,7 @@
 """AWARE Cognitive Laboratory: a window onto one running Mind. Everything shown is read from the Mind, its journal or saved results.
 
-    python -m aware_mind.gui [--mind FOLDER] [--core FILE] [--results FOLDER] [--shots FOLDER]
+    python -m aware_mind.gui [--mind FOLDER] [--core FILE] [--results FOLDER] [--memory FOLDER] [--shots FOLDER]
+    python -m aware_mind.gui --memory-shot FILE [--place N]     one picture of the memory screen
 """
 import argparse
 import collections
@@ -16,9 +17,10 @@ import torch
 from PySide6 import QtCore, QtGui, QtWidgets
 from PySide6.QtCore import Qt
 
-from . import VERSION, language
+from . import VERSION, language, learn
 from .life import Mind
-from .world import ACTIONS, VIEW, R
+from .memory import Store, knows, load_reader
+from .world import ACTIONS, TRAIN, VIEW, R, Valley
 
 W = QtWidgets
 INK, DIM, BACK, PANE, LINE = "#e6e8ea", "#93a0ab", "#11161b", "#19212a", "#2c3742"
@@ -40,7 +42,7 @@ QTableWidget {{ gridline-color: {LINE}; }}
 """
 PARTS = [  # name, what is true today
     ("Perception", "Working", "learned"), ("Recurrent state (working memory)", "Working", "learned"), ("Action selection", "Working", "learned"), ("Prediction of view and outcome", "Working", "learned"),
-    ("Journal", "Working", "programmed; the core cannot read it"), ("Language interface", "Working", "programmed; outside the core"), ("Episodic and semantic memory", "Not built", "stage 3"), ("Self-model", "Not built", "stage 5"),
+    ("Journal", "Working", "programmed; the core cannot read it"), ("Language interface", "Working", "programmed; outside the core"), ("Episodic memory, kept by place", "Study only", "stage 3a; the living agent does not use it"), ("Semantic memory", "Not built", "stage 3b"), ("Self-model", "Not built", "stage 5"),
     ("Metacognition", "Not built", "stage 6"), ("Curiosity and own goals", "Not built", "stage 7"), ("Internet research", "Not built", "stage 8"),
 ]
 
@@ -135,15 +137,26 @@ def gpu_line():
     except Exception: return "GPU: not readable"
 
 
+def first_meals(core, h, n=200):
+    """Which kind the frozen network eats first in `n` layouts it has not seen, starting from the state `h` (one row, or None for blank)."""
+    w = Valley(n, TRAIN, 970_000)
+    L = learn.live(core, w, rng=torch.Generator().manual_seed(970_007), h=None if h is None else h.expand(1, n, -1).contiguous())
+    meal = L["ate"] > 0
+    ate = meal.any(1)
+    first = L["ate"][torch.arange(n), meal.float().argmax(1)][ate]
+    return float((first == 2).float().mean()), float((first == 3).float().mean()), int(ate.sum())
+
+
 class Window(W.QMainWindow):
-    def __init__(s, mind, results):
+    def __init__(s, mind, results, memory=None):
         super().__init__()
         s.mind, s.results, s.face, s.jobs, s.t0 = mind, pathlib.Path(results), language.Interface(), set(), time.time()
+        s.memory, s.root, s.loaded = pathlib.Path(memory) if memory else pathlib.Path(__file__).resolve().parents[1] / "results" / "mind_stage3", pathlib.Path(__file__).resolve().parents[1], {}
         s.track = collections.deque(maxlen=400)
         s.setWindowTitle("AWARE Cognitive Laboratory"); s.resize(1920, 1080); s.setStyleSheet(STYLE)
         s.menu, s.pages = W.QListWidget(), W.QStackedWidget(); s.menu.setObjectName("menu"); s.menu.setFixedWidth(210)
         body = W.QWidget(); h = W.QHBoxLayout(body); h.setContentsMargins(0, 0, 0, 0); h.setSpacing(0); h.addWidget(s.menu); h.addWidget(s.pages, 1); s.setCentralWidget(body)
-        for name, make in (("Dashboard", s._dashboard), ("Communication", s._talk), ("Neural activity", s._neural), ("Valley and decisions", s._valley), ("Experiments", s._experiments), ("Language model", s._language), ("System controls", s._controls)):
+        for name, make in (("Dashboard", s._dashboard), ("Communication", s._talk), ("Neural activity", s._neural), ("Valley and decisions", s._valley), ("Experiments", s._experiments), ("Memory", s._memory), ("Language model", s._language), ("System controls", s._controls)):
             page = W.QWidget(); page.setObjectName("page"); v = W.QVBoxLayout(page); v.setContentsMargins(24, 18, 24, 20); v.setSpacing(14); v.addWidget(label(name, "title")); v.addLayout(make(), 1)
             s.pages.addWidget(page); s.menu.addItem(name)
         s.clock = QtCore.QTimer(s); s.clock.timeout.connect(s.tick)
@@ -258,6 +271,55 @@ class Window(W.QMainWindow):
         p.getPlotItem().legend.setOffset((-10, -10)); g.addWidget(pane("Adapting to a change, new lives", p), 1, 1); g.setRowStretch(0, 7); g.setRowStretch(1, 4)
         return g
 
+    def _memory(s):
+        g = W.QGridLayout(); g.setSpacing(14)
+        seeds = sorted(int(f.stem.split("_")[1]) for f in s.memory.glob("store_*.pt")) if s.memory.exists() else []
+        s.m_done = True
+        if not seeds: g.addWidget(pane("Stored meals", label("No stored meals were found. Run the stage 3 experiment to fill this screen.", "", True))); return g
+        s.m_seed, s.m_place, s.m_go = W.QComboBox(), W.QSpinBox(), W.QPushButton("Show")
+        s.m_seed.addItems([str(x) for x in seeds]); s.m_place.setRange(0, 1023); s.m_go.clicked.connect(s.show_place); s.m_place.editingFinished.connect(s.show_place)
+        row = W.QHBoxLayout()
+        for t, x in (("Network seed", s.m_seed), ("Place", s.m_place)): row.addWidget(label(t, "dim")); row.addWidget(x)
+        row.addWidget(s.m_go); row.addStretch()
+        s.m_meals = table(["Visit", "Step", "Berry", "Energy", "Shown to the reader"], 4)
+        p = chart("", ""); p.hideAxis("left"); p.hideAxis("bottom"); s.m_state = pg.ImageItem(axisOrder="row-major"); s.m_state.setColorMap(pg.ColorMap([0, .5, 1], ["#58a9d6", "#141b22", "#e3aa45"])); p.addItem(s.m_state); p.setAspectLocked(True)
+        s.m_does, s.m_rules = label("", "", True), table(["Pass rule", "Found", "Result"], 0)
+        g.addLayout(row, 0, 0, 1, 3)
+        g.addWidget(pane("Stored meals of this place", s.m_meals, note="Written by the program at each meal. It never records which berry is good."), 1, 0, 2, 1)
+        g.addWidget(pane("Starting state the reader drew from them", p, note="192 values. Amber is positive, blue negative. With no meals it is exactly blank."), 1, 1)
+        g.addWidget(pane("What the frozen network does from it", s.m_does, note="Measured when you press Show, on 200 layouts that were not used for scoring."), 1, 2)
+        summary = s.memory / "summary.json"
+        if summary.exists():
+            rows = json.loads(summary.read_text(encoding="utf8"))["criteria"]
+            fill(s.m_rules, [(r["id"], r["found"], r["result"]) for r in rows], {(i, 2): OK if r["result"] == "pass" else BAD for i, r in enumerate(rows)})
+        g.addWidget(pane("Stage 3a results, five networks", s.m_rules, note="This store is a study. The agent living on the other screens does not use it." + ("" if summary.exists() else " No finished results were found.")), 2, 1, 1, 2)
+        g.setColumnStretch(0, 4); g.setColumnStretch(1, 3); g.setColumnStretch(2, 3); g.setRowStretch(1, 3); g.setRowStretch(2, 2)
+        s.show_place()
+        return g
+
+    def show_place(s):
+        seed, place = int(s.m_seed.currentText()), s.m_place.value()
+        if seed not in s.loaded:
+            net = json.loads((s.root / "configs" / "mind_stage3.json").read_text(encoding="utf8"))["network"].format(seed=seed)
+            s.loaded[seed] = (learn.load(s.root / net)[0], load_reader(s.memory / f"reader_{seed}.pt")[0], Store.load(s.memory / f"store_{seed}.pt"))
+        core, reader, store = s.loaded[seed]
+        rows = store.rows
+        at = (rows["place"] == place).nonzero()[:, 0].tolist()
+        at.sort(key=lambda i: (int(rows["life"][i]), int(rows["step"][i])))
+        fill(s.m_meals, [(int(rows["life"][i]), int(rows["step"][i]), "A" if int(rows["berry"][i]) == 2 else "B", f"{float(rows['outcome'][i]):+.1f}", "yes" if k >= len(at) - reader.k else "") for k, i in enumerate(at)],
+             {(k, 3): OK if float(rows["outcome"][i]) > 0 else BAD for k, i in enumerate(at)})
+        meals = store.recent(torch.tensor([place]), reader.k)
+        with torch.no_grad(): h = reader(meals)
+        s.m_state.setImage(h[0, 0].reshape(-1, 16).numpy(), levels=(-1, 1))
+        says = {2: "berry A feeds", 3: "berry B feeds", 0: "nothing"}[int(knows(meals)[0])]
+        s.m_go.setEnabled(False); s.m_done = False; s.m_does.setText("Measuring.")
+        def then(r):
+            s.m_go.setEnabled(True); s.m_done = True
+            if isinstance(r, Exception): s.m_does.setText(f"The trial lives failed: {type(r).__name__}"); return
+            (a, b, n), (a0, b0, n0) = r
+            s.m_does.setText(f"<b>First meal, starting from the reader's state</b><br>berry A {a:.0%}, berry B {b:.0%} ({n} of 200 ate)<br><br><b>First meal, starting blank</b><br>berry A {a0:.0%}, berry B {b0:.0%} ({n0} of 200 ate)<br><br><b>The latest stored meal alone says</b><br>{says} (a fixed rule in the program, not the agent)")
+        s.job(lambda: (first_meals(core, h), first_meals(core, None)), then)
+
     def _language(s):
         s.l_kind, s.l_model, s.l_url, s.l_key = W.QComboBox(), W.QComboBox(), W.QLineEdit("http://127.0.0.1:11434"), W.QLineEdit(); s.l_kind.addItems(language.BACKENDS); s.l_model.setEditable(True); s.l_key.setPlaceholderText("name of an environment variable, for example ANTHROPIC_API_KEY")
         s.l_away, s.l_help, s.l_out = W.QCheckBox("Allow a model that sends my messages off this computer"), W.QCheckBox("When AWARE does not know, also show the model's own answer, marked as not AWARE's"), label("No language model is connected. Replies are AWARE's facts, unedited.", "", True)
@@ -342,17 +404,28 @@ def shots(app, win, folder, model):
     if model:
         win.list_models(); wait(lambda: win.l_model.count() > 0, 10); win.l_model.setCurrentText(model); win.l_help.setChecked(True); win.connect(); wait(lambda: win.face.model.name == model or "Not connected" in win.l_out.text(), 120)
     for q in ("Which berry should you eat right now?", "Why did you make that last move?", "Are you conscious?", "What is the capital of France?"): win.ask(q); wait(lambda: win.send.isEnabled(), 120)
-    for i, n in enumerate(("01-dashboard", "02-communication", "03-neural-activity", "04-virtual-environment", "11-experiment-results", "13-language-settings", "14-system-controls")):
-        win.menu.setCurrentRow(i); wait(lambda: False, 1.5); win.grab().save(str(folder / f"{n}.png"))
+    for i, n in ((0, "01-dashboard"), (1, "02-communication"), (2, "03-neural-activity"), (3, "04-virtual-environment"), (4, "11-experiment-results"), (5, "15-memory"), (6, "13-language-settings"), (7, "14-system-controls")):
+        win.menu.setCurrentRow(i); wait(lambda: win.m_done, 30); wait(lambda: False, 1.5); win.grab().save(str(folder / f"{n}.png"))
     (folder / "chat.txt").write_text(win.chat.toPlainText(), encoding="utf8")
+    win.close()
+
+
+def memory_shot(app, win, path, place):
+    """One real screenshot of the memory screen, taken by the program itself."""
+    win.menu.setCurrentRow(5)
+    if hasattr(win, "m_place"): win.m_place.setValue(place); win.show_place()
+    t = time.time()
+    while (not win.m_done or time.time() - t < 2) and time.time() - t < 90: app.processEvents(); time.sleep(.02)
+    path = pathlib.Path(path); path.parent.mkdir(parents=True, exist_ok=True); win.grab().save(str(path))
     win.close()
 
 
 def main():
     p = argparse.ArgumentParser(); root = pathlib.Path(__file__).resolve().parents[1]
-    p.add_argument("--mind", default=root / "mind_state"); p.add_argument("--core", default=root / "results" / "mind_stage1" / "core.pt"); p.add_argument("--results", default=root / "results" / "mind_stage1"); p.add_argument("--shots"); p.add_argument("--model", default="")
+    p.add_argument("--mind", default=root / "mind_state"); p.add_argument("--core", default=root / "results" / "mind_stage1" / "core.pt"); p.add_argument("--results", default=root / "results" / "mind_stage1"); p.add_argument("--shots"); p.add_argument("--model", default=""); p.add_argument("--memory", default=root / "results" / "mind_stage3"); p.add_argument("--memory-shot"); p.add_argument("--place", type=int, default=0)
     a = p.parse_args(); app = W.QApplication(sys.argv[:1]); app.setApplicationName(f"AWARE Cognitive Laboratory {VERSION}"); pg.setConfigOptions(antialias=True, foreground=DIM); torch.set_num_threads(2)
-    win = Window(Mind(a.mind, a.core), a.results); win.show()
+    win = Window(Mind(a.mind, a.core), a.results, a.memory); win.show()
+    if a.memory_shot: memory_shot(app, win, a.memory_shot, a.place); return
     if a.shots: shots(app, win, a.shots, a.model); return
     sys.exit(app.exec())
 
