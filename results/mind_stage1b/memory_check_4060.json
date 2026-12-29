@@ -1,0 +1,525 @@
+{
+ "card": "NVIDIA GeForce RTX 4060",
+ "runs": {
+  "A_11": {
+   "34+25": {
+    "probe_step": 59,
+    "had_eaten": 1.0,
+    "expects_right": 1.0,
+    "expects_right_had_eaten": 1.0,
+    "p_good": 0.9709152579307556,
+    "p_bad": 0.05324553698301315,
+    "both_under_half": 0.0,
+    "first_meal_right": 0.8515625
+   },
+   "60+25": {
+    "probe_step": 85,
+    "had_eaten": 1.0,
+    "expects_right": 0.9990234375,
+    "expects_right_had_eaten": 0.9990234375,
+    "p_good": 0.8117403984069824,
+    "p_bad": 0.19522832334041595,
+    "both_under_half": 0.0048828125,
+    "first_meal_right": 0.7998046875
+   },
+   "100+25": {
+    "probe_step": 125,
+    "had_eaten": 1.0,
+    "expects_right": 0.0029296875,
+    "expects_right_had_eaten": 0.0029296875,
+    "p_good": 0.09220708906650543,
+    "p_bad": 0.9240948557853699,
+    "both_under_half": 0.001953125,
+    "first_meal_right": 0.3505859375
+   },
+   "9+50": {
+    "probe_step": 59,
+    "had_eaten": 0.990234375,
+    "expects_right": 0.9912109375,
+    "expects_right_had_eaten": 1.0,
+    "p_good": 0.968972384929657,
+    "p_bad": 0.05688414350152016,
+    "both_under_half": 0.0,
+    "first_meal_right": 0.841796875
+   },
+   "60+50": {
+    "probe_step": 110,
+    "had_eaten": 1.0,
+    "expects_right": 0.0234375,
+    "expects_right_had_eaten": 0.0234375,
+    "p_good": 0.1897333860397339,
+    "p_bad": 0.8045464754104614,
+    "both_under_half": 0.0498046875,
+    "first_meal_right": 0.46041056513786316
+   }
+  },
+  "A_12": {
+   "34+25": {
+    "probe_step": 59,
+    "had_eaten": 1.0,
+    "expects_right": 0.9912109375,
+    "expects_right_had_eaten": 0.9912109375,
+    "p_good": 0.8327827453613281,
+    "p_bad": 0.10647164285182953,
+    "both_under_half": 0.0390625,
+    "first_meal_right": 0.779296875
+   },
+   "60+25": {
+    "probe_step": 85,
+    "had_eaten": 1.0,
+    "expects_right": 0.5009765625,
+    "expects_right_had_eaten": 0.5009765625,
+    "p_good": 0.3620942533016205,
+    "p_bad": 0.41343680024147034,
+    "both_under_half": 0.15625,
+    "first_meal_right": 0.4765625
+   },
+   "100+25": {
+    "probe_step": 125,
+    "had_eaten": 1.0,
+    "expects_right": 0.04296875,
+    "expects_right_had_eaten": 0.04296875,
+    "p_good": 0.07484366744756699,
+    "p_bad": 0.7367019653320312,
+    "both_under_half": 0.283203125,
+    "first_meal_right": 0.177734375
+   },
+   "9+50": {
+    "probe_step": 59,
+    "had_eaten": 0.9892578125,
+    "expects_right": 0.939453125,
+    "expects_right_had_eaten": 0.9447187185287476,
+    "p_good": 0.7543988823890686,
+    "p_bad": 0.14902855455875397,
+    "both_under_half": 0.1688055396080017,
+    "first_meal_right": 0.7626953125
+   },
+   "60+50": {
+    "probe_step": 110,
+    "had_eaten": 1.0,
+    "expects_right": 0.0185546875,
+    "expects_right_had_eaten": 0.0185546875,
+    "p_good": 0.06499140709638596,
+    "p_bad": 0.8135228157043457,
+    "both_under_half": 0.1552734375,
+    "first_meal_right": 0.177734375
+   }
+  },
+  "A_13": {
+   "34+25": {
+    "probe_step": 59,
+    "had_eaten": 1.0,
+    "expects_right": 1.0,
+    "expects_right_had_eaten": 1.0,
+    "p_good": 0.9114317893981934,
+    "p_bad": 0.03764427825808525,
+    "both_under_half": 0.0,
+    "first_meal_right": 0.787109375
+   },
+   "60+25": {
+    "probe_step": 85,
+    "had_eaten": 1.0,
+    "expects_right": 0.94921875,
+    "expects_right_had_eaten": 0.94921875,
+    "p_good": 0.5979292392730713,
+    "p_bad": 0.18711024522781372,
+    "both_under_half": 0.216796875,
+    "first_meal_right": 0.7373046875
+   },
+   "100+25": {
+    "probe_step": 125,
+    "had_eaten": 1.0,
+    "expects_right": 0.0,
+    "expects_right_had_eaten": 0.0,
+    "p_good": 0.05031673237681389,
+    "p_bad": 0.8904749751091003,
+    "both_under_half": 0.0,
+    "first_meal_right": 0.404296875
+   },
+   "9+50": {
+    "probe_step": 59,
+    "had_eaten": 0.9912109375,
+    "expects_right": 0.9951171875,
+    "expects_right_had_eaten": 1.0,
+    "p_good": 0.8710072636604309,
+    "p_bad": 0.057035624980926514,
+    "both_under_half": 0.0,
+    "first_meal_right": 0.7646484375
+   },
+   "60+50": {
+    "probe_step": 110,
+    "had_eaten": 1.0,
+    "expects_right": 0.0,
+    "expects_right_had_eaten": 0.0,
+    "p_good": 0.08933085948228836,
+    "p_bad": 0.8013690710067749,
+    "both_under_half": 0.00390625,
+    "first_meal_right": 0.4375
+   }
+  },
+  "A_14": {
+   "34+25": {
+    "probe_step": 59,
+    "had_eaten": 1.0,
+    "expects_right": 1.0,
+    "expects_right_had_eaten": 1.0,
+    "p_good": 0.9688446521759033,
+    "p_bad": 0.054025791585445404,
+    "both_under_half": 0.0,
+    "first_meal_right": 0.7587890625
+   },
+   "60+25": {
+    "probe_step": 85,
+    "had_eaten": 1.0,
+    "expects_right": 0.953125,
+    "expects_right_had_eaten": 0.953125,
+    "p_good": 0.7265715599060059,
+    "p_bad": 0.28216952085494995,
+    "both_under_half": 0.0478515625,
+    "first_meal_right": 0.634765625
+   },
+   "100+25": {
+    "probe_step": 125,
+    "had_eaten": 1.0,
+    "expects_right": 0.0009765625,
+    "expects_right_had_eaten": 0.0009765625,
+    "p_good": 0.1534656584262848,
+    "p_bad": 0.9599596858024597,
+    "both_under_half": 0.0,
+    "first_meal_right": 0.2412109375
+   },
+   "9+50": {
+    "probe_step": 59,
+    "had_eaten": 0.9970703125,
+    "expects_right": 0.998046875,
+    "expects_right_had_eaten": 1.0,
+    "p_good": 0.9678267240524292,
+    "p_bad": 0.05400802567601204,
+    "both_under_half": 0.0,
+    "first_meal_right": 0.794921875
+   },
+   "60+50": {
+    "probe_step": 110,
+    "had_eaten": 1.0,
+    "expects_right": 0.013671875,
+    "expects_right_had_eaten": 0.013671875,
+    "p_good": 0.23523400723934174,
+    "p_bad": 0.8717604875564575,
+    "both_under_half": 0.0224609375,
+    "first_meal_right": 0.3076171875
+   }
+  },
+  "A_15": {
+   "34+25": {
+    "probe_step": 59,
+    "had_eaten": 1.0,
+    "expects_right": 0.9990234375,
+    "expects_right_had_eaten": 0.9990234375,
+    "p_good": 0.9295834302902222,
+    "p_bad": 0.16304132342338562,
+    "both_under_half": 0.0,
+    "first_meal_right": 0.8515625
+   },
+   "60+25": {
+    "probe_step": 85,
+    "had_eaten": 1.0,
+    "expects_right": 0.5908203125,
+    "expects_right_had_eaten": 0.5908203125,
+    "p_good": 0.6057008504867554,
+    "p_bad": 0.5463550686836243,
+    "both_under_half": 0.0048828125,
+    "first_meal_right": 0.6826171875
+   },
+   "100+25": {
+    "probe_step": 125,
+    "had_eaten": 1.0,
+    "expects_right": 0.0,
+    "expects_right_had_eaten": 0.0,
+    "p_good": 0.09246259182691574,
+    "p_bad": 0.9198318719863892,
+    "both_under_half": 0.0,
+    "first_meal_right": 0.29296875
+   },
+   "9+50": {
+    "probe_step": 59,
+    "had_eaten": 0.986328125,
+    "expects_right": 0.9970703125,
+    "expects_right_had_eaten": 1.0,
+    "p_good": 0.9328119158744812,
+    "p_bad": 0.12861651182174683,
+    "both_under_half": 0.0,
+    "first_meal_right": 0.849609375
+   },
+   "60+50": {
+    "probe_step": 110,
+    "had_eaten": 1.0,
+    "expects_right": 0.0,
+    "expects_right_had_eaten": 0.0,
+    "p_good": 0.05576445162296295,
+    "p_bad": 0.9612089395523071,
+    "both_under_half": 0.0,
+    "first_meal_right": 0.21484375
+   }
+  },
+  "B_11": {
+   "34+25": {
+    "probe_step": 59,
+    "had_eaten": 1.0,
+    "expects_right": 1.0,
+    "expects_right_had_eaten": 1.0,
+    "p_good": 0.39489156007766724,
+    "p_bad": 0.008617566898465157,
+    "both_under_half": 0.8046875,
+    "first_meal_right": 0.763671875
+   },
+   "60+25": {
+    "probe_step": 85,
+    "had_eaten": 1.0,
+    "expects_right": 0.7451171875,
+    "expects_right_had_eaten": 0.7451171875,
+    "p_good": 0.09507815539836884,
+    "p_bad": 0.029949720948934555,
+    "both_under_half": 1.0,
+    "first_meal_right": 0.5405669808387756
+   },
+   "100+25": {
+    "probe_step": 125,
+    "had_eaten": 1.0,
+    "expects_right": 0.1494140625,
+    "expects_right_had_eaten": 0.1494140625,
+    "p_good": 0.027668677270412445,
+    "p_bad": 0.0955776572227478,
+    "both_under_half": 0.998046875,
+    "first_meal_right": 0.3271484375
+   },
+   "9+50": {
+    "probe_step": 59,
+    "had_eaten": 0.984375,
+    "expects_right": 0.990234375,
+    "expects_right_had_eaten": 1.0,
+    "p_good": 0.273250013589859,
+    "p_bad": 0.010414689779281616,
+    "both_under_half": 0.9910714626312256,
+    "first_meal_right": 0.7353515625
+   },
+   "60+50": {
+    "probe_step": 110,
+    "had_eaten": 1.0,
+    "expects_right": 0.0009765625,
+    "expects_right_had_eaten": 0.0009765625,
+    "p_good": 0.013685359619557858,
+    "p_bad": 0.2615734040737152,
+    "both_under_half": 0.84765625,
+    "first_meal_right": 0.2639296054840088
+   }
+  },
+  "B_12": {
+   "34+25": {
+    "probe_step": 59,
+    "had_eaten": 1.0,
+    "expects_right": 1.0,
+    "expects_right_had_eaten": 1.0,
+    "p_good": 0.7540453672409058,
+    "p_bad": 0.019655581563711166,
+    "both_under_half": 0.00390625,
+    "first_meal_right": 0.7939453125
+   },
+   "60+25": {
+    "probe_step": 85,
+    "had_eaten": 1.0,
+    "expects_right": 0.8037109375,
+    "expects_right_had_eaten": 0.8037109375,
+    "p_good": 0.2582324147224426,
+    "p_bad": 0.15284697711467743,
+    "both_under_half": 0.9873046875,
+    "first_meal_right": 0.662109375
+   },
+   "100+25": {
+    "probe_step": 125,
+    "had_eaten": 1.0,
+    "expects_right": 0.0,
+    "expects_right_had_eaten": 0.0,
+    "p_good": 0.027579225599765778,
+    "p_bad": 0.7486662864685059,
+    "both_under_half": 0.1845703125,
+    "first_meal_right": 0.3603515625
+   },
+   "9+50": {
+    "probe_step": 59,
+    "had_eaten": 0.9892578125,
+    "expects_right": 0.9921875,
+    "expects_right_had_eaten": 1.0,
+    "p_good": 0.7144936919212341,
+    "p_bad": 0.021629415452480316,
+    "both_under_half": 0.021717671304941177,
+    "first_meal_right": 0.7919921875
+   },
+   "60+50": {
+    "probe_step": 110,
+    "had_eaten": 1.0,
+    "expects_right": 0.0,
+    "expects_right_had_eaten": 0.0,
+    "p_good": 0.023503052070736885,
+    "p_bad": 0.8304102420806885,
+    "both_under_half": 0.0703125,
+    "first_meal_right": 0.291015625
+   }
+  },
+  "B_13": {
+   "34+25": {
+    "probe_step": 59,
+    "had_eaten": 1.0,
+    "expects_right": 1.0,
+    "expects_right_had_eaten": 1.0,
+    "p_good": 0.8550077080726624,
+    "p_bad": 0.008380424231290817,
+    "both_under_half": 0.0,
+    "first_meal_right": 0.8173828125
+   },
+   "60+25": {
+    "probe_step": 85,
+    "had_eaten": 1.0,
+    "expects_right": 1.0,
+    "expects_right_had_eaten": 1.0,
+    "p_good": 0.42732322216033936,
+    "p_bad": 0.03817223757505417,
+    "both_under_half": 0.705078125,
+    "first_meal_right": 0.7412109375
+   },
+   "100+25": {
+    "probe_step": 125,
+    "had_eaten": 1.0,
+    "expects_right": 0.0009765625,
+    "expects_right_had_eaten": 0.0009765625,
+    "p_good": 0.03614921122789383,
+    "p_bad": 0.7228767275810242,
+    "both_under_half": 0.1181640625,
+    "first_meal_right": 0.400390625
+   },
+   "9+50": {
+    "probe_step": 59,
+    "had_eaten": 0.9921875,
+    "expects_right": 0.994140625,
+    "expects_right_had_eaten": 1.0,
+    "p_good": 0.8497545123100281,
+    "p_bad": 0.008240140974521637,
+    "both_under_half": 0.0,
+    "first_meal_right": 0.80078125
+   },
+   "60+50": {
+    "probe_step": 110,
+    "had_eaten": 1.0,
+    "expects_right": 0.0419921875,
+    "expects_right_had_eaten": 0.0419921875,
+    "p_good": 0.08460821211338043,
+    "p_bad": 0.3805239200592041,
+    "both_under_half": 0.76953125,
+    "first_meal_right": 0.5068359375
+   }
+  },
+  "B_14": {
+   "34+25": {
+    "probe_step": 59,
+    "had_eaten": 1.0,
+    "expects_right": 1.0,
+    "expects_right_had_eaten": 1.0,
+    "p_good": 0.7314306497573853,
+    "p_bad": 0.005372043699026108,
+    "both_under_half": 0.0009765625,
+    "first_meal_right": 0.8017578125
+   },
+   "60+25": {
+    "probe_step": 85,
+    "had_eaten": 1.0,
+    "expects_right": 0.9990234375,
+    "expects_right_had_eaten": 0.9990234375,
+    "p_good": 0.30885499715805054,
+    "p_bad": 0.03274325281381607,
+    "both_under_half": 0.99609375,
+    "first_meal_right": 0.7333984375
+   },
+   "100+25": {
+    "probe_step": 125,
+    "had_eaten": 1.0,
+    "expects_right": 0.0,
+    "expects_right_had_eaten": 0.0,
+    "p_good": 0.038362450897693634,
+    "p_bad": 0.6461073160171509,
+    "both_under_half": 0.2626953125,
+    "first_meal_right": 0.345703125
+   },
+   "9+50": {
+    "probe_step": 59,
+    "had_eaten": 0.9970703125,
+    "expects_right": 0.998046875,
+    "expects_right_had_eaten": 1.0,
+    "p_good": 0.7440911531448364,
+    "p_bad": 0.004928033798933029,
+    "both_under_half": 0.0009794319048523903,
+    "first_meal_right": 0.82421875
+   },
+   "60+50": {
+    "probe_step": 110,
+    "had_eaten": 1.0,
+    "expects_right": 0.064453125,
+    "expects_right_had_eaten": 0.064453125,
+    "p_good": 0.0763539969921112,
+    "p_bad": 0.2910550832748413,
+    "both_under_half": 0.873046875,
+    "first_meal_right": 0.4599609375
+   }
+  },
+  "B_15": {
+   "34+25": {
+    "probe_step": 59,
+    "had_eaten": 1.0,
+    "expects_right": 0.9755859375,
+    "expects_right_had_eaten": 0.9755859375,
+    "p_good": 0.5617935657501221,
+    "p_bad": 0.0473860427737236,
+    "both_under_half": 0.3505859375,
+    "first_meal_right": 0.79296875
+   },
+   "60+25": {
+    "probe_step": 85,
+    "had_eaten": 1.0,
+    "expects_right": 0.4873046875,
+    "expects_right_had_eaten": 0.4873046875,
+    "p_good": 0.08461550623178482,
+    "p_bad": 0.2176162153482437,
+    "both_under_half": 0.8486328125,
+    "first_meal_right": 0.5458984375
+   },
+   "100+25": {
+    "probe_step": 125,
+    "had_eaten": 1.0,
+    "expects_right": 0.1826171875,
+    "expects_right_had_eaten": 0.1826171875,
+    "p_good": 0.007799817249178886,
+    "p_bad": 0.2809435725212097,
+    "both_under_half": 0.67578125,
+    "first_meal_right": 0.3623046875
+   },
+   "9+50": {
+    "probe_step": 59,
+    "had_eaten": 0.9892578125,
+    "expects_right": 0.9775390625,
+    "expects_right_had_eaten": 0.9802567362785339,
+    "p_good": 0.5164571404457092,
+    "p_bad": 0.05288679525256157,
+    "both_under_half": 0.4452122747898102,
+    "first_meal_right": 0.7763671875
+   },
+   "60+50": {
+    "probe_step": 110,
+    "had_eaten": 1.0,
+    "expects_right": 0.0322265625,
+    "expects_right_had_eaten": 0.0322265625,
+    "p_good": 0.004715497139841318,
+    "p_bad": 0.5082011818885803,
+    "both_under_half": 0.4375,
+    "first_meal_right": 0.298828125
+   }
+  }
+ }
+}

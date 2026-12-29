@@ -4,7 +4,7 @@ Written after stage 1b was scored. It trains nothing and changes no criterion. S
 different times of life, and what the core expects of BOTH berries is kept. In training the rule swaps once, at some step from 60 to 139. A core that
 has learned this should expect the same berry when the stretch ends before step 60, and the other one when it ends late, whatever its length.
 
-    python tools/memory_check.py [CARD]     # part of the graphics card's name, default 4060
+    python tools/memory_check.py [CARD]     # part of the graphics card's name, default 3060
 
 Writes results/mind_stage1b/memory_check.json. It stops unless the card first reproduces figures saved for one core.
 """
@@ -15,7 +15,7 @@ import subprocess
 import sys
 from dataclasses import replace
 
-CARD = sys.argv[1] if len(sys.argv) > 1 else "4060"
+CARD = sys.argv[1] if len(sys.argv) > 1 else "3060"
 cards = subprocess.run(["nvidia-smi", "--query-gpu=name,uuid,memory.used,memory.total,utilization.gpu", "--format=csv,noheader,nounits"], capture_output=True, text=True, check=True).stdout.strip().splitlines()
 print("cards (name, id, MiB used, MiB total, % busy):", *cards, sep="\n  ", flush=True)
 chosen = [[x.strip() for x in c.split(",")] for c in cards if CARD in c]

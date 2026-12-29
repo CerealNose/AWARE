@@ -91,6 +91,8 @@ The two versions reverse differently. Late in life, A expects the other berry to
 
 Longer empty stretches without any chance of a swap cannot be tested in this valley, because they run past step 60. Stage 1 cores were not rechecked.
 
+**Repeated on a second card.** The same ten cores were checked again on an RTX 4060 (`tools/memory_check_new_lives.py`). A seed gives different lives on that card than on the RTX 3060 (`tools/card_compare.py`, output in `results/mind_stage1b/card_compare.txt`), so this is a repeat on new lives, not a re-measure. `tools/memory_check.py` stops on the RTX 4060 because it cannot reproduce the saved figures; the repeat ran without that requirement. Each of the ten shares in the table above came within 1 point.
+
 ## Which core the laboratory shows
 
 The fixed rule selects version B, seed 11 (the first seed, not the best). The Stage 1b screenshots use it. The program still opens the Stage 1 core unless given `--core results/mind_stage1b/core.pt`.
@@ -111,6 +113,7 @@ The fixed rule selects version B, seed 11 (the first seed, not the best). The St
 python -m aware_mind.stage1b       # ten runs, then the control if a version passes
 python tools/verify_stage1b.py
 python tools/memory_check.py 3060   # the follow-up on H7; the argument is part of the card's name
+python tools/memory_check_new_lives.py   # the repeat on an RTX 4060, with that card's own lives
 ```
 
 The weighting is `meal_weights` in `aware_mind/learn.py`: within each batch, harmful and good meals get equal total weight and together keep the weight they had before. If a batch holds no meal of one kind, the original weights are used. It is off by default, and a test checks that the default weights are unchanged. File hashes of the code that ran are in the first line of `results/mind_stage1b/log.txt`. Raw runs are in `results/mind_stage1b/runs.tgz`.

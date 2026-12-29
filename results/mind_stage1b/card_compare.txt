@@ -1,0 +1,8 @@
+cards: ['NVIDIA GeForce RTX 3060', 'NVIDIA GeForce RTX 4060']
+same seed gives the same world on both cards: False
+NVIDIA GeForce RTX 3060 gives identical results when repeated: True
+NVIDIA GeForce RTX 4060 gives identical results when repeated: True
+network output, largest difference between cards: 1.23e-03; values that differ at all: 82.8%
+same seed draws the same moves from the same odds: False
+repeated arithmetic on NVIDIA GeForce RTX 4060: 0 wrong results in 1500 runs
+finished
