@@ -143,6 +143,12 @@ Outcome only,4,150,25.7,70
 Outcome only,4,200,32.1,76
 Outcome only,4,250,35.1,80
 Outcome only,4,300,35.3,80
+Outcome only,5,50,11.3,50
+Outcome only,5,100,17.3,51
+Outcome only,5,150,20.0,55
+Outcome only,5,200,25.8,67
+Outcome only,5,250,29.0,72
+Outcome only,5,300,30.9,75
 No memory,1,50,10.6,50
 No memory,1,100,16.5,51
 No memory,1,150,18.5,52
@@ -191,9 +197,3 @@ NoP large batch,3,150,39.0,85
 NoP large batch,4,50,15.2,51
 NoP large batch,4,100,36.0,80
 NoP large batch,4,150,39.3,87
-Outcome only,5,50,11.3,50
-Outcome only,5,100,17.3,51
-Outcome only,5,150,20.0,55
-Outcome only,5,200,25.8,67
-Outcome only,5,250,29.0,72
-Outcome only,5,300,30.9,75
