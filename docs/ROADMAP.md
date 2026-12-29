@@ -20,14 +20,21 @@ All six checks passed. First-meal accuracy was 85.2% with the correct place reco
 
 [Results and verification](https://cerealnose.github.io/AWARE/#stage3a) · [Protocol](https://github.com/CerealNose/AWARE/blob/b20d4da5c7227fc7dd831307facb1034d2631399/docs/mind/STAGE3.md) · [Data](mind-progress/data/stage3a-final.csv)
 
-## Semantic memory and forgetting
-
-Stage 3a showed that a record of past meals can guide the first choice on a return visit to a named place. Two questions remain open in Stage 3.
-
-- **Semantic memory.** Can the agent learn a general rule from experiences across places? One proposed test is to give it a new location with no meal history and measure whether a pattern learned elsewhere helps it choose.
-- **Forgetting after new learning (H8).** Can the agent learn a second skill and still perform the first? A proposed test would score the original skill before and after training on mirrored movements, then compare ways of preserving it under equal training budgets.
-
 [Stage 3a results](https://github.com/CerealNose/AWARE/blob/9163a52b4a7e581a5f37007ca8bfede3fe4fe656/docs/mind/RESULTS_3.md) · [Scored runs](https://github.com/CerealNose/AWARE/tree/9163a52b4a7e581a5f37007ca8bfede3fe4fe656/results/mind_stage3) · [Verification record](https://github.com/CerealNose/AWARE/blob/9163a52b4a7e581a5f37007ca8bfede3fe4fe656/results/mind_stage3/verify.json) · [Research roadmap](https://github.com/CerealNose/AWARE/blob/artificial-mind/docs/mind/ROADMAP.md)
+
+## Stage 3b · Completed
+
+All six checks passed on the single scored round. At unfamiliar places, the agent chose the rewarding berry on 85.4% of first meals (95% interval 80.7–90.1%). With no facts it scored 50.1%. Shuffling facts between traits brought it to 49.1%.
+
+After the regional rule reversed, the old evidence initially hurt performance. With the weight of older meals halved every two visits, accuracy rose from 14.6% to 84.8% by visit 16. Giving all meals equal weight yielded 49.6% at that point, a gap of 35.2 percentage points.
+
+[Results and verification](https://cerealnose.github.io/AWARE/#stage3b) · [Protocol](https://github.com/CerealNose/AWARE/blob/dbb18d3257d24a526c456fe3f03c193221b8c327/docs/mind/STAGE3B.md) · [Data](mind-progress/data/stage3b-final.csv)
+
+## Proposed follow-ups
+
+Adaptive forgetting is a proposed follow-up. Can the reader learn when to discount old evidence? Compare a learned rate with fixed decay and no decay in stable regions and in regions that change at different speeds.
+
+Retaining skills after new training (H8) is still unresolved. Stage 3b kept the network weights frozen. A separate test would measure the original skill before and after learning mirrored movements, with equal training budgets for each method.
 
 ## Other proposed memory tests
 

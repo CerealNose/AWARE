@@ -35,6 +35,72 @@ AWARE tests that question with controlled interventions in language models. A se
 
 **Help test the findings.** [Report a replication or propose a stronger control](https://github.com/CerealNose/AWARE/issues/new). Include the experiment, commit, seed and observed result. Failed replications are especially useful.
 
+## Stage 3b · Can experience guide a first visit?
+
+**Final results · 29 December 2026 · 6/6 checks passed**
+
+All six checks passed on the single scored round. At unfamiliar places, the agent chose the rewarding berry on 85.4% of first meals (95% interval 80.7–90.1%). With no facts it scored 50.1%. Shuffling facts between traits brought it to 49.1%.
+
+[Published protocol](https://github.com/CerealNose/AWARE/blob/dbb18d3257d24a526c456fe3f03c193221b8c327/docs/mind/STAGE3B.md) · [Download scored data (CSV)](docs/mind-progress/data/stage3b-final.csv) · [Website](https://cerealnose.github.io/AWARE/#stage3b) · [Verification](#why-one-energy-measurement-differed)
+
+Stage 3a recalled meals from the same place. Stage 3b tested transfer to a place the agent had never visited. The program counted meal outcomes by region and trait. A trained reader used those counts to set the starting state of a frozen Stage 1b Balanced network. Each of five seeds covered 64 regions with 16 visited and 16 new places per region.
+
+### First meal accuracy across five seeds
+
+| Seed | Correct facts | No facts | Shuffled traits | After 16 visits |
+| --- | ---: | ---: | ---: | ---: |
+| 11 | 86.0% | 51.9% | 50.6% | 85.0% |
+| 12 | 87.1% | 50.1% | 51.7% | 81.5% |
+| 13 | 81.4% | 49.7% | 47.7% | 81.3% |
+| 14 | 81.8% | 50.7% | 47.1% | 83.5% |
+| 15 | 90.5% | 48.1% | 48.6% | 92.7% |
+| Mean | 85.4% | 50.1% | 49.1% | 84.8% |
+
+[![Correct facts 85.4%, empty 50.1%, shuffled 49.1%, counting rule 100%.](docs/mind-progress/figures/stage3b-transfer.png)](docs/mind-progress/figures/stage3b-transfer.png)
+
+### Recovery after a rule reversal
+
+After the regional rule reversed, the old evidence initially hurt performance. With the weight of older meals halved every two visits, accuracy rose from 14.6% to 84.8% by visit 16. Giving all meals equal weight yielded 49.6% at that point, a gap of 35.2 percentage points.
+
+| Visits after reversal | Two-visit half-life | No decay | Counting rule with decay |
+| --- | ---: | ---: | ---: |
+| 0 | 14.6% | Unmeasured | 0.0% |
+| 4 | 51.2% | 45.8% | 64.7% |
+| 8 | 66.0% | 48.8% | 97.2% |
+| 16 | 84.8% | 49.6% | 100.0% |
+
+[![Accuracy with fixed decay rose to 84.8% at visit 16, compared with 49.6% without decay.](docs/mind-progress/figures/stage3b-recovery.png)](docs/mind-progress/figures/stage3b-recovery.png)
+
+Two practice attempts missed the recovery target. The team then set the two-visit half-life by hand and published the rules before formal scoring. The no-decay comparison starts at visit four. The counting rule uses the same weighted evidence as the reader.
+
+### Inside the Stage 3b memory screen
+
+[![Stage 3b memory screen showing trait counts, their evidence, the reader state and test results.](docs/screenshots/16-claims.png)](docs/screenshots/16-claims.png)
+
+Seed 11, region 0, new place 0, before reversal. The left panels show the trait counts and meals behind them. The centre shows the starting state. The choice percentages on the right come from 200 demonstration layouts excluded from scoring. This study screen is separate from the live laboratory agent.
+
+### Checks and verification
+
+T1–T3 passed the 80% target for correct facts and the 45–55% range for each control. T4 passed with a modest energy gain of 0.29 over the first 50 steps (95% interval +0.19 to +0.39). T5 allowed a five-point drop after 16 visits. The five-seed mean fell just 0.6 points, although seed 12 fell 5.6. T6 reproduced the saved results exactly after restart. Intervals use the five seed scores.
+
+### Why one energy measurement differed
+
+A separate script by the same author rechecked 330 figures on the same RTX 3060. It agreed on 329. For seed 12, eight visits after reversal, mean lifetime energy was 43.77 in the scored run and 43.63 in the recheck. The absolute difference was 0.137 before rounding to two decimals. The published data retain the original measurement.
+
+The programs rounded the counts differently, shifting the starting state by up to 0.0000031. One action diverged at step 86. Because the 1,024 places shared a random stream for berry regrowth, trajectories eventually differed in 994 places. With identical starting states, both simulation loops agreed exactly.
+
+No pass rule used that energy value. The recheck reproduced all five decisions it tested (T1–T5). The separate restart test covered T6. Independent replication remains open.
+
+### Why this matters for Stage 3b
+
+The difference between correct and shuffled facts shows that matching evidence to the right traits helped the agent choose before tasting a berry at a new place. A simple counting rule scored 100% on the same task. The program supplied the region and traits and did the counting, so the experiment leaves open whether an agent could discover those concepts itself.
+
+### What comes after Stage 3b?
+
+Adaptive forgetting is a proposed follow-up. Can the reader learn when to discount old evidence? Compare a learned rate with fixed decay and no decay in stable regions and in regions that change at different speeds.
+
+Retaining skills after new training (H8) is still unresolved. Stage 3b kept the network weights frozen. A separate test would measure the original skill before and after learning mirrored movements, with equal training budgets for each method.
+
 <!--stage3a-->
 
 ## Stage 3a · Can the agent remember a place?
@@ -116,12 +182,9 @@ On returning to a familiar place, AWARE could use a past experience to choose it
 
 **These results provide strong evidence of functional, persistent episodic memory in this environment.** The external store had no capacity limit, and the task supplied a place identifier. Whether the agent can generalise to other memory tasks remains open.
 
-### What comes after Stage 3a?
+### From recall to transfer
 
-Stage 3a showed that a record of past meals can guide the first choice on a return visit to a named place. Two questions remain open in Stage 3.
-
-- **Semantic memory.** Can the agent learn a general rule from experiences across places? One proposed test is to give it a new location with no meal history and measure whether a pattern learned elsewhere helps it choose.
-- **Forgetting after new learning (H8).** Can the agent learn a second skill and still perform the first? A proposed test would score the original skill before and after training on mirrored movements, then compare ways of preserving it under equal training budgets.
+[Stage 3b](#stage-3b--can-experience-guide-a-first-visit) tested first choices at unfamiliar places using evidence from other locations.
 
 ## AWARE-Mind: experimental cognitive agent
 
