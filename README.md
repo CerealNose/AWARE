@@ -39,7 +39,7 @@ AWARE tests that question with controlled interventions in language models. A se
 
 ## Stage 3a · Can the agent remember a place?
 
-![4/5 seeds evaluated · 1325/1500 updates · Seed 15 · 125/300 updates · Training ETA ~16:26 UTC](docs/mind-progress/figures/stage3a-progress.svg?v=16a3d99d38)
+![4/5 seeds evaluated · 1350/1500 updates · Seed 15 · 150/300 updates · Training ETA ~16:26 UTC](docs/mind-progress/figures/stage3a-progress.svg?v=d39829102f)
 
 Provisional · 29 Dec 2026, 16:20 UTC · 1,024 places per evaluation. Early energy covers the first 50 steps.
 
