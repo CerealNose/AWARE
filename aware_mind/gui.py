@@ -284,8 +284,9 @@ class Window(W.QMainWindow):
         s.m_meals = table(["Visit", "Step", "Berry", "Energy", "Shown to the reader"], 4)
         p = chart("", ""); p.hideAxis("left"); p.hideAxis("bottom"); s.m_state = pg.ImageItem(axisOrder="row-major"); s.m_state.setColorMap(pg.ColorMap([0, .5, 1], ["#58a9d6", "#141b22", "#e3aa45"])); p.addItem(s.m_state); p.setAspectLocked(True)
         s.m_does, s.m_rules = label("", "", True), table(["Pass rule", "Found", "Result"], 0)
+        s.m_rules.horizontalHeader().setSectionResizeMode(1, W.QHeaderView.Fixed); s.m_rules.setColumnWidth(1, 200)
         g.addLayout(row, 0, 0, 1, 3)
-        g.addWidget(pane("Stored meals of this place", s.m_meals, note="Written by the program at each meal. It never records which berry is good."), 1, 0, 2, 1)
+        g.addWidget(pane("Stored meals of this place", s.m_meals, note="Newest first. Written by the program at each meal. It never records which berry is good."), 1, 0, 2, 1)
         g.addWidget(pane("Starting state the reader drew from them", p, note="192 values. Amber is positive, blue negative. With no meals it is exactly blank."), 1, 1)
         g.addWidget(pane("What the frozen network does from it", s.m_does, note="Measured when you press Show, on 200 layouts that were not used for scoring."), 1, 2)
         summary = s.memory / "summary.json"
@@ -305,8 +306,8 @@ class Window(W.QMainWindow):
         core, reader, store = s.loaded[seed]
         rows = store.rows
         at = (rows["place"] == place).nonzero()[:, 0].tolist()
-        at.sort(key=lambda i: (int(rows["life"][i]), int(rows["step"][i])))
-        fill(s.m_meals, [(int(rows["life"][i]), int(rows["step"][i]), "A" if int(rows["berry"][i]) == 2 else "B", f"{float(rows['outcome'][i]):+.1f}", "yes" if k >= len(at) - reader.k else "") for k, i in enumerate(at)],
+        at.sort(key=lambda i: (int(rows["life"][i]), int(rows["step"][i])), reverse=True)
+        fill(s.m_meals, [(int(rows["life"][i]), int(rows["step"][i]), "A" if int(rows["berry"][i]) == 2 else "B", f"{float(rows['outcome'][i]):+.1f}", "yes" if k < reader.k else "") for k, i in enumerate(at)],
              {(k, 3): OK if float(rows["outcome"][i]) > 0 else BAD for k, i in enumerate(at)})
         meals = store.recent(torch.tensor([place]), reader.k)
         with torch.no_grad(): h = reader(meals)
