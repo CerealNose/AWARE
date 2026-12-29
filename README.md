@@ -35,6 +35,50 @@ AWARE tests that question with controlled interventions in language models. A se
 
 **Help test the findings.** [Report a replication or propose a stronger control](https://github.com/CerealNose/AWARE/issues/new). Include the experiment, commit, seed and observed result. Failed replications are especially useful.
 
+<!--stage3c-->
+
+## Stage 3c · Can the agent learn mirrored movement without losing its original skill?
+
+![Awaiting formal scoring · 0.0% · 0/5 seeds complete · 7/7 practice runs complete](docs/mind-progress/figures/stage3c-progress.svg?v=641148cda3)
+
+The progress bar tracks formal training updates across five Balanced networks, seeds 11–15. Practice runs are excluded. Completed runs appear after evaluation.
+
+### Practice results · One Standard network, seed 11
+
+Rehearsal at strength 0.3 was the only practice setting above 80% in both worlds. It retained 84.2% of the original energy and reached 95.5% on mirrored movement. Without protection, the agent reached 96.2% in the mirrored world but retained only 0.1% in the original.
+
+Both columns use the same starting point, 43.71 energy in the original world. A value above 100% means the final score exceeded that starting point.
+
+| Practice setting | Original retained | Mirrored performance | Both ≥80% |
+| --- | ---: | ---: | ---: |
+| Unprotected | 0.1% | 96.2% | No |
+| Rehearsal 0.3 | 84.2% | 95.5% | Yes |
+| Rehearsal 1 | 84.7% | 1.8% | No |
+| Rehearsal 3 | 95.3% | 0.8% | No |
+| Penalty 40 | 94.8% | 0.2% | No |
+| Penalty 400 | 8.0% | 0.2% | No |
+| Penalty 4000 | 100.1% | 0.1% | No |
+
+![Seven practice settings compared against the 80% reference in both worlds.](docs/mind-progress/figures/stage3c-compare.svg?v=dfa72c516e)
+
+### How rehearsal changed learning
+
+Rehearsal uses stored examples of earlier behaviour while learning the new controls. The weight penalty discourages changes to important weights. Stronger protection often preserved the original skill while leaving little progress on the mirrored task.
+
+![Original energy dipped then recovered as mirrored energy increased during rehearsal at strength 0.3.](docs/mind-progress/figures/stage3c-curve.svg?v=02cb877512)
+
+The graph samples 256 evaluation lives every 20 updates. The table uses a separate final evaluation over 1,024 lives, so the endpoints can differ.
+
+### Why this matters for Stage 3c
+
+Stage 3b discounted outdated observations. Stage 3c asks whether the network can keep a useful skill while its weights change. The practice selection rule maximised the weaker of the two scores. It selected rehearsal 0.3 and penalty 400. The latter narrowly beat penalty 40 on mirrored energy (0.183% versus 0.178%) despite much worse retention.
+
+Formal success requires rehearsal to average at least 80% in each world. The 95% interval for its paired retention gain over unprotected training must also lie above zero. Penalty runs are comparisons. Practice alone cannot establish a pass.
+
+[View the live website](https://cerealnose.github.io/AWARE/#stage3c) · Reload GitHub for the latest checkpoint.
+
+<!--/stage3c-->
+
 ## Stage 3b · Can experience guide a first visit?
 
 **Final results · 29 December 2026 · 6/6 checks passed**
