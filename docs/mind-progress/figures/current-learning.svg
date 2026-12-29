@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="915" viewBox="0 0 1120 915" font-family="Arial, sans-serif"><rect width="1120" height="915" fill="#091828" rx="18"/>
 <text x="32" y="45" font-size="28" fill="#f3f8ff" text-anchor="start" font-weight="700">Learning during training</text>
-<text x="1088" y="43" font-size="20" fill="#6bf4c8" text-anchor="end" font-weight="400">206 checkpoints</text>
+<text x="1088" y="43" font-size="20" fill="#6bf4c8" text-anchor="end" font-weight="400">207 checkpoints</text>
 <text x="32" y="80" font-size="19" fill="#b7cbe0" text-anchor="start" font-weight="400">Good choices (%) by update   /   Thin lines show individual seeds. The bold line shows their mean.</text>
 <rect x="32" y="107" width="514" height="187" rx="10" fill="#10263b"/>
 <text x="50" y="136" font-size="20" fill="#f3f8ff" text-anchor="start" font-weight="700">Standard</text>
@@ -178,16 +178,16 @@
 <text x="344.0" y="878" font-size="15" fill="#b7cbe0" text-anchor="middle" font-weight="400">200</text>
 <text x="426.0" y="878" font-size="15" fill="#b7cbe0" text-anchor="middle" font-weight="400">250</text>
 <text x="508.0" y="878" font-size="15" fill="#b7cbe0" text-anchor="middle" font-weight="400">300</text>
-<text x="522" y="733" font-size="17" fill="#6bf4c8" text-anchor="end" font-weight="400">51.8% at 150</text>
+<text x="522" y="733" font-size="17" fill="#6bf4c8" text-anchor="end" font-weight="400">52.4% at 150</text>
 <polyline points="98.0,803.00 180.0,803.00 262.0,801.00" fill="none" stroke="#a5bfff" stroke-width="1.5" stroke-linejoin="round"/>
 <polyline points="98.0,803.00 180.0,802.00 262.0,800.00" fill="none" stroke="#a5bfff" stroke-width="1.5" stroke-linejoin="round"/>
 <polyline points="98.0,803.00 180.0,802.00 262.0,802.00" fill="none" stroke="#a5bfff" stroke-width="1.5" stroke-linejoin="round"/>
 <polyline points="98.0,803.00 180.0,803.00 262.0,802.00" fill="none" stroke="#a5bfff" stroke-width="1.5" stroke-linejoin="round"/>
-<polyline points="98.0,803.00 180.0,802.00" fill="none" stroke="#a5bfff" stroke-width="1.5" stroke-linejoin="round"/>
-<polyline points="98.0,803.00 180.0,802.40 262.0,801.25" fill="none" stroke="#6bf4c8" stroke-width="3.5" stroke-linejoin="round"/>
+<polyline points="98.0,803.00 180.0,802.00 262.0,798.00" fill="none" stroke="#a5bfff" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="98.0,803.00 180.0,802.40 262.0,800.60" fill="none" stroke="#6bf4c8" stroke-width="3.5" stroke-linejoin="round"/>
 <circle cx="98.0" cy="803.00" r="4" fill="#6bf4c8"/>
 <circle cx="180.0" cy="802.40" r="4" fill="#6bf4c8"/>
-<circle cx="262.0" cy="801.25" r="4" fill="#6bf4c8"/>
+<circle cx="262.0" cy="800.60" r="4" fill="#6bf4c8"/>
 <rect x="575" y="704" width="514" height="187" rx="10" fill="#10263b"/>
 <text x="593" y="733" font-size="20" fill="#f3f8ff" text-anchor="start" font-weight="700">NoP large batch</text>
 <text x="626" y="858" font-size="15" fill="#b7cbe0" text-anchor="end" font-weight="400">0</text>
