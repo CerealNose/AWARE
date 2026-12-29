@@ -39,9 +39,9 @@ AWARE tests that question with controlled interventions in language models. A se
 
 ## Stage 3a · Can the agent remember a place?
 
-![3/5 seeds evaluated · 1150/1500 updates · Seed 14 · 250/300 updates · Training ETA ~16:26 UTC](docs/mind-progress/figures/stage3a-progress.svg?v=2a673b19f4)
+![3/5 seeds evaluated · 1175/1500 updates · Seed 14 · 275/300 updates · Training ETA ~16:26 UTC](docs/mind-progress/figures/stage3a-progress.svg?v=b18b10910c)
 
-Provisional · 29 Dec 2026, 16:13 UTC · 1,024 places per evaluation. Early energy covers the first 50 steps.
+Provisional · 29 Dec 2026, 16:14 UTC · 1,024 places per evaluation. Early energy covers the first 50 steps.
 
 On a return visit, can the agent choose a good berry before tasting anything new? A small reader uses up to eight past meals from that place to initialise the frozen Stage 1b Balanced model. The store records experience without a label for the correct berry.
 
