@@ -1,10 +1,10 @@
-![AWARE — Open research into introspection, memory and adaptation](docs/assets/aware.svg)
+![AWARE â€” Open research into introspection, memory and adaptation](docs/assets/aware.svg)
 
 # Can a model tell when its own processing changes?
 
 [![tests](https://github.com/CerealNose/AWARE/actions/workflows/tests.yml/badge.svg)](https://github.com/CerealNose/AWARE/actions/workflows/tests.yml)
 
-[Interactive charts](https://cerealnose.github.io/AWARE/) · [Reproduce the experiments](docs/REPRODUCE.md) · [Roadmap](docs/ROADMAP.md) · [Contribute](CONTRIBUTING.md)
+[Screenshots](#inside-aware-mind) · [Language benchmark](#language-interface-benchmark) · [Interactive charts](https://cerealnose.github.io/AWARE/) Â· [Reproduce the experiments](docs/REPRODUCE.md) Â· [Roadmap](docs/ROADMAP.md) Â· [Contribute](CONTRIBUTING.md)
 
 In a five-sentence task, a language model located a signal removal **68.5%** of the time. An outside observer reading its output scored **71.2%**. What information, if any, was available only to the model?
 
@@ -18,7 +18,7 @@ AWARE-Mind studies learning and memory in a small agent. The language interface 
 
 **Stage 1 is complete. No configuration qualified under the fixed rule.** All four principal configurations learned to collect energy and adapted when the rewarding berry changed. None met the fixed requirement of **80% meal-outcome prediction**. W0.1 came closest at **75.3%**. NoP made the most good choices after a change (**93.9%**) and predicted **73.7%** of meal outcomes correctly.
 
-[Final research report](docs/mind-progress/stage1-final.md) · [All 52 runs](docs/mind-progress/current.md) · [Next steps](docs/ROADMAP.md)
+[Final research report](docs/mind-progress/stage1-final.md) Â· [All 52 runs](docs/mind-progress/current.md) Â· [Next steps](docs/ROADMAP.md)
 
 <!--stage1-->
 
@@ -33,7 +33,7 @@ AWARE-Mind studies learning and memory in a small agent. The language interface 
 
 Main runs use five seeds. Longer runs use three. Means use unrounded scores. The per-seed table below shows whole percentages.
 
-40/40 main evaluations · 12/12 longer evaluations · 210 main and 144 longer-run training checkpoints
+40/40 main evaluations Â· 12/12 longer evaluations Â· 210 main and 144 longer-run training checkpoints
 
 ![Mean adaptation and outcome prediction percentages by configuration, with completed seed counts](docs/mind-progress/figures/current-main.svg)
 
@@ -56,7 +56,7 @@ Each bar averages five main runs. [Explore individual seeds](https://cerealnose.
 | Standard large batch | 51% | 52% | 51% | 50% | 54% |
 | NoP large batch | 92% | 90% | 89% | 89% | 88% |
 
-Each column shows one seed for the main runs. A dash marks an unavailable result. The scores alone cannot isolate the effect of memory. [Longer runs and full metrics](docs/mind-progress/current.md) · [Original interim report](docs/mind-progress/2026-12-28.md)
+Each column shows one seed for the main runs. A dash marks an unavailable result. The scores alone cannot isolate the effect of memory. [Longer runs and full metrics](docs/mind-progress/current.md) Â· [Original interim report](docs/mind-progress/2026-12-28.md)
 
 ### Training curves
 
@@ -69,6 +69,36 @@ Large-batch runs end at update 150. Other main runs continue to 300. [Download t
 ![Seed 2 training checkpoints from updates 50 to 300](docs/assets/learning.gif)
 
 At update 300, NoP made 91% good choices and the no-memory variant made 57%. This animation uses [recorded training percentages](docs/mind-progress/data/training-seed-2.csv) from one seed. The table above measures adaptation after a change in a separate evaluation. The public code covers the language-model experiments. The agent implementation is not included.
+
+### Inside AWARE-Mind
+
+These seven captures show the running application on 29 December 2026 with Standard seed 1, the unvalidated fallback core. Select any image to see the original resolution.
+
+| Dashboard | Communication |
+|---|---|
+| [![Dashboard. Energy, recent meals and the state of the running agent.](docs/screenshots/01-dashboard.png)](docs/screenshots/01-dashboard.png) | [![Communication. The chat panel distinguishes recorded facts from wording supplied by the language model.](docs/screenshots/02-communication.png)](docs/screenshots/02-communication.png) |
+| **Neural activity** | **Virtual environment** |
+| [![Neural activity. Perception and recurrent activations alongside the training curves.](docs/screenshots/03-neural-activity.png)](docs/screenshots/03-neural-activity.png) | [![Virtual environment. The valley, the agent’s field of view and its predictions for each berry.](docs/screenshots/04-virtual-environment.png)](docs/screenshots/04-virtual-environment.png) |
+| **Language settings** | **System controls** |
+| [![Language settings. The local language model connection and the controls for external replies.](docs/screenshots/13-language-settings.png)](docs/screenshots/13-language-settings.png) | [![System controls. Playback, checkpoints, reset options and simulation limits.](docs/screenshots/14-system-controls.png)](docs/screenshots/14-system-controls.png) |
+
+**Experiment results**
+
+[![Experiment results. Stage 1 criteria, pass and fail decisions, and learning curves.](docs/screenshots/11-experiment-results.png)](docs/screenshots/11-experiment-results.png)
+
+### Language interface benchmark
+
+Each interface received the same 36 questions. Accuracy measures whether the interface identified the intended topic. It does not measure the factual accuracy of the reply.
+
+| Interface | Correct | Accuracy | Rejected | Failed | Median time |
+|---|---:|---:|---:|---:|---:|
+| Keywords | 21/36 | 58.3% | 0 | 0 | 0.00 s |
+| Qwen3-VL 2B Thinking | 21/36 | 58.3% | 20 | 16 | 33.11 s |
+| LLaVA 7B | 13/36 | 36.1% | 2 | 0 | 20.33 s |
+
+Qwen3-VL used keyword fallback for topic selection on all 36 questions. Its 21 correct matches therefore reflect the keyword baseline. LLaVA selected 13 topics correctly, eight fewer than keywords. Rejected wording and recorded failures are separate diagnostics. Median time covers the full interface response.
+
+[Download benchmark data](docs/mind-progress/data/language-benchmark.csv) · [View the gallery on the website](https://cerealnose.github.io/AWARE/#gallery)
 
 ### What happens next
 

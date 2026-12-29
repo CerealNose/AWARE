@@ -1,0 +1,4 @@
+Interface,Correct,Accuracy,Rejected,Failed,Median time
+Keywords,21/36,58.3%,0,0,0.00 s
+Qwen3-VL 2B Thinking,21/36,58.3%,20,16,33.11 s
+LLaVA 7B,13/36,36.1%,2,0,20.33 s

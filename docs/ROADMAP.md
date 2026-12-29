@@ -10,7 +10,7 @@ Progress reflects public evidence. Future tests are proposals until their protoc
 
 ## AWARE-Mind follow-up
 
-1. Finish the language-interface comparison and inspect rejected replies and failures before choosing an interface. Keep the Standard seed 1 fallback labelled unvalidated.
+1. Investigate why Qwen fell back to keywords and where LLaVA misclassified questions. Repeat the benchmark on fresh prompts before selecting an interface. Keep the Standard seed 1 fallback labelled unvalidated.
 2. Break down prediction errors by berry, time since the switch and evidence available before each meal. Compare against simple memory-based predictors on fresh worlds.
 3. Test how well a core retains its first skill after learning another. Compare a memory-preservation method with the unchanged baseline under equal training budgets.
 4. Freeze the next protocol before collecting new test results. Keep the Stage 1 thresholds and results intact. Direct tests of self-modelling remain a separate research question.
