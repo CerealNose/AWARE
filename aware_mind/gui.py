@@ -246,7 +246,9 @@ class Window(W.QMainWindow):
         t = table(["", "Claim", "Needed", *names], 2); t.horizontalHeader().setSectionResizeMode(1, W.QHeaderView.Stretch)
         for k in range(4): t.horizontalHeader().setSectionResizeMode(3 + k, W.QHeaderView.Stretch)
         fill(t, [(*k, *(f"{v[n]['result']}\n{v[n]['found'].replace('; ', chr(10))}" for n in names)) for k, v in by.items()], {(i, 3 + j): OK if v[n]["result"] == "pass" else BAD for i, v in enumerate(by.values()) for j, n in enumerate(names)}); t.verticalHeader().setSectionResizeMode(W.QHeaderView.ResizeToContents)
-        g.addWidget(pane("Stage 1: what each configuration can do", t, note=D["note"] + f" Configuration living in this laboratory: {D['individual']['variant']}, seed {D['individual']['seed']}{'' if D['chosen'] else ' (none was validated)'}."), 0, 0, 1, 2)
+        core = s.mind.training  # the table is stage 1's; a later core must not be labelled with a stage 1 name
+        living = f" The core living in this laboratory is from stage 1b, version {core['version']}, seed {core['seed']}; the results on this screen are stage 1's." if "version" in core else f" Configuration living in this laboratory: {D['individual']['variant']}, seed {D['individual']['seed']}{'' if D['chosen'] else ' (none was validated)'}."
+        g.addWidget(pane("Stage 1: what each configuration can do", t, note=D["note"] + living), 0, 0, 1, 2)
         p = chart("energy per life", "million training steps", True); top = 0
         for k in (*names, "no memory"): c = D["curves"][k]; top = c["steps"][-1]; p.plot(c["steps"], c["mean"], pen=pg.mkPen(look[k][0], width=2, style=look[k][1]), name=k)
         p.plot([0, top], [D["baselines"]["rules"]] * 2, pen=pg.mkPen(DIM, width=1.5, style=Qt.DashLine), name="hand-written"); p.getPlotItem().legend.setOffset((-10, -10))

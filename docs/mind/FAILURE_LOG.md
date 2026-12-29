@@ -25,3 +25,11 @@
 **12. Vetoing harmful moves made things worse.** Each core was barred from moves that it predicted would harm it. Energy fell in every configuration, most of all in standard (32.5 to 18.7). Its predictions are not reliable for moves it would not have made.
 
 **13. Entry 8 was wrong: 80% can be reached.** The 76.2% reference guesses at random at the first meal of a life and uses only the last meal. It is not a limit. The same rule expecting harm at a first meal scores 80.7%. An observer who knows every rule, including when the change can happen, scores 87.3%, or 92.3% if it leans towards expecting harm (`tools/prediction_ceiling.py`). Harmful meals are about 10% of meals but half of the measure, so leaning towards harm raises the score. The cores missed a mark that was open to them. The stage 1 fail is unchanged.
+
+**14. Stage 1 references were not on the same lives.** The results page said the four reference predictors were scored on the same lives as the cores. They were scored on other lives of the same kind (seeds 750,001 to 750,005), made on a processor. The wording is corrected. Stage 1b scores its references on the identical lives.
+
+**15. Stage 1b version A missed the mark again.** Longer training alone gave 78.8%, below 80%.
+
+**16. Version B passed without ranking meals any better.** AUC did not change and probability errors grew. The pass comes from calling harm more often. It is a pass under the fixed rule and not evidence that B knows more.
+
+**17. Memory across empty steps collapsed with longer training.** After 50 empty steps the cores expected the good berry to feed them 1% (A) and 3% (B) of the time. The cause has not been investigated.

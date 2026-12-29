@@ -1,5 +1,7 @@
 # Stage 1 results
 
+A follow-up with longer training and balanced meals is reported in [Stage 1b](RESULTS_1B.md).
+
 **No configuration was validated under the rule fixed in advance.** All four learned to forage and to adapt within a life, in familiar and unfamiliar worlds. All four missed the 80% criterion for foreseeing meal outcomes. The criterion is not changed. An earlier version of this page said it was set too high. That was wrong ([correction](FAILURE_LOG.md)).
 
 52 runs, five seeds per configuration (three for long runs), 1,024 new lives per test. Raw runs are in `results/mind_stage1/runs.tgz`. `tools/verify_stage1.py` recomputes the 15 planned comparisons without the original analysis code; all agree.
@@ -31,7 +33,7 @@ Mean and 95% interval over five seeds. A hand-written agent earns 25.9 units, a 
 | Meal outcome foreseen, shared lives | 74.6% | 75.3% | 73.1% | 73.7% | 54.9% |
 | Outcome calibration (Brier, lower is better) | 0.092 | 0.096 | 0.085 | 0.062 | 0.184 |
 
-References on the same lives, added after scoring: remembering the last meal and guessing at the first scores 76.2%; the same rule expecting harm at the first meal scores 80.7%; an observer who knows every rule of the valley scores 87.3%, or 92.3% if it leans towards expecting harm (`tools/prediction_ceiling.py`). So 80% can be reached.
+References added after scoring, on other lives of the same kind rather than the identical ones: remembering the last meal and guessing at the first scores 76.2%; the same rule expecting harm at the first meal scores 80.7%; an observer who knows every rule of the valley scores 87.3%, or 92.3% if it leans towards expecting harm (`tools/prediction_ceiling.py`). So 80% can be reached.
 
 ## What W and NoP mean
 

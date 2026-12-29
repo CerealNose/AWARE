@@ -1,0 +1,222 @@
+09:34:01 stage 1b on NVIDIA GeForce RTX 3060, torch 2.14.1+cu126; files [('configs/mind_stage1b.json', 'ee6021c3ccd0'), ('configs/mind_stage1.json', '4dc79b2acc4c'), ('aware_mind/world.py', '93ed7a5b1f2d'), ('aware_mind/core.py', '8281ce8f59e7'), ('aware_mind/learn.py', '828ea728d76d'), ('aware_mind/evaluate.py', '128195b2c77d'), ('aware_mind/baselines.py', '84f6cf276701'), ('aware_mind/stage1.py', 'f1c1477f5d08'), ('aware_mind/stage1b.py', '477ea1edc44f')]
+09:35:11 A, seed 11: update 50, energy 14.5, good choices 51%
+09:36:20 A, seed 11: update 100, energy 18.8, good choices 51%
+09:37:28 A, seed 11: update 150, energy 23.2, good choices 58%
+09:38:35 A, seed 11: update 200, energy 32.6, good choices 73%
+09:39:44 A, seed 11: update 250, energy 36.5, good choices 81%
+09:40:52 A, seed 11: update 300, energy 38.9, good choices 85%
+09:42:00 A, seed 11: update 350, energy 40.7, good choices 87%
+09:43:08 A, seed 11: update 400, energy 41.1, good choices 88%
+09:44:18 A, seed 11: update 450, energy 41.6, good choices 89%
+09:45:26 A, seed 11: update 500, energy 43.2, good choices 90%
+09:46:33 A, seed 11: update 550, energy 43.1, good choices 90%
+09:47:40 A, seed 11: update 600, energy 43.7, good choices 90%
+09:49:33 A, seed 11 done in 15.5 min: energy 43.9, outcome foreseen 79.0%, ranking 0.953
+09:50:40 B, seed 11: update 50, energy 14.1, good choices 50%
+09:51:48 B, seed 11: update 100, energy 18.5, good choices 51%
+09:52:55 B, seed 11: update 150, energy 24.7, good choices 59%
+09:54:03 B, seed 11: update 200, energy 28.4, good choices 65%
+09:55:11 B, seed 11: update 250, energy 31.6, good choices 69%
+09:56:20 B, seed 11: update 300, energy 34.8, good choices 76%
+09:57:28 B, seed 11: update 350, energy 36.9, good choices 80%
+09:58:36 B, seed 11: update 400, energy 39.0, good choices 83%
+09:59:44 B, seed 11: update 450, energy 40.8, good choices 85%
+10:00:52 B, seed 11: update 500, energy 41.1, good choices 85%
+10:02:00 B, seed 11: update 550, energy 41.3, good choices 85%
+10:03:07 B, seed 11: update 600, energy 41.7, good choices 87%
+10:05:00 B, seed 11 done in 15.5 min: energy 42.0, outcome foreseen 85.0%, ranking 0.931
+10:06:07 A, seed 12: update 50, energy 12.9, good choices 50%
+10:07:14 A, seed 12: update 100, energy 19.0, good choices 51%
+10:08:21 A, seed 12: update 150, energy 23.3, good choices 56%
+10:09:28 A, seed 12: update 200, energy 27.9, good choices 64%
+10:10:34 A, seed 12: update 250, energy 32.6, good choices 74%
+10:11:41 A, seed 12: update 300, energy 36.6, good choices 82%
+10:12:48 A, seed 12: update 350, energy 40.2, good choices 85%
+10:13:55 A, seed 12: update 400, energy 40.3, good choices 86%
+10:15:01 A, seed 12: update 450, energy 41.8, good choices 88%
+10:16:08 A, seed 12: update 500, energy 41.3, good choices 88%
+10:17:16 A, seed 12: update 550, energy 42.4, good choices 89%
+10:18:23 A, seed 12: update 600, energy 44.0, good choices 90%
+10:20:16 A, seed 12 done in 15.3 min: energy 43.4, outcome foreseen 79.4%, ranking 0.932
+10:21:23 B, seed 12: update 50, energy 14.9, good choices 50%
+10:22:31 B, seed 12: update 100, energy 19.0, good choices 51%
+10:23:38 B, seed 12: update 150, energy 26.2, good choices 64%
+10:24:46 B, seed 12: update 200, energy 33.8, good choices 76%
+10:25:54 B, seed 12: update 250, energy 37.3, good choices 82%
+10:27:02 B, seed 12: update 300, energy 39.1, good choices 84%
+10:28:10 B, seed 12: update 350, energy 40.4, good choices 86%
+10:29:17 B, seed 12: update 400, energy 41.6, good choices 87%
+10:30:25 B, seed 12: update 450, energy 41.7, good choices 86%
+10:31:33 B, seed 12: update 500, energy 41.8, good choices 87%
+10:32:40 B, seed 12: update 550, energy 42.2, good choices 87%
+10:33:47 B, seed 12: update 600, energy 42.7, good choices 87%
+10:35:39 B, seed 12 done in 15.4 min: energy 42.4, outcome foreseen 85.4%, ranking 0.920
+10:36:48 A, seed 13: update 50, energy 13.5, good choices 50%
+10:37:58 A, seed 13: update 100, energy 18.7, good choices 52%
+10:39:06 A, seed 13: update 150, energy 29.9, good choices 70%
+10:40:14 A, seed 13: update 200, energy 34.6, good choices 77%
+10:41:20 A, seed 13: update 250, energy 36.8, good choices 80%
+10:42:27 A, seed 13: update 300, energy 38.8, good choices 83%
+10:43:35 A, seed 13: update 350, energy 39.8, good choices 85%
+10:44:43 A, seed 13: update 400, energy 40.6, good choices 85%
+10:45:51 A, seed 13: update 450, energy 40.7, good choices 86%
+10:46:58 A, seed 13: update 500, energy 40.9, good choices 86%
+10:48:06 A, seed 13: update 550, energy 41.8, good choices 86%
+10:49:13 A, seed 13: update 600, energy 42.2, good choices 86%
+10:50:59 A, seed 13 done in 15.3 min: energy 41.9, outcome foreseen 79.5%, ranking 0.925
+10:52:01 B, seed 13: update 50, energy 13.8, good choices 50%
+10:53:03 B, seed 13: update 100, energy 18.6, good choices 51%
+10:54:09 B, seed 13: update 150, energy 24.9, good choices 60%
+10:55:21 B, seed 13: update 200, energy 33.6, good choices 76%
+10:56:26 B, seed 13: update 250, energy 37.4, good choices 81%
+10:57:30 B, seed 13: update 300, energy 38.9, good choices 84%
+10:58:35 B, seed 13: update 350, energy 40.1, good choices 85%
+10:59:41 B, seed 13: update 400, energy 40.9, good choices 86%
+11:00:46 B, seed 13: update 450, energy 41.0, good choices 86%
+11:01:53 B, seed 13: update 500, energy 41.3, good choices 86%
+11:02:58 B, seed 13: update 550, energy 41.4, good choices 86%
+11:04:03 B, seed 13: update 600, energy 43.0, good choices 87%
+11:05:54 B, seed 13 done in 14.9 min: energy 41.8, outcome foreseen 83.6%, ranking 0.914
+11:07:00 A, seed 14: update 50, energy 13.7, good choices 50%
+11:08:04 A, seed 14: update 100, energy 17.7, good choices 50%
+11:09:08 A, seed 14: update 150, energy 22.9, good choices 58%
+11:10:11 A, seed 14: update 200, energy 32.1, good choices 76%
+11:11:14 A, seed 14: update 250, energy 35.3, good choices 79%
+11:12:16 A, seed 14: update 300, energy 37.9, good choices 82%
+11:13:19 A, seed 14: update 350, energy 38.3, good choices 84%
+11:14:23 A, seed 14: update 400, energy 39.6, good choices 85%
+11:15:26 A, seed 14: update 450, energy 40.1, good choices 85%
+11:16:29 A, seed 14: update 500, energy 41.1, good choices 86%
+11:17:31 A, seed 14: update 550, energy 40.4, good choices 86%
+11:18:35 A, seed 14: update 600, energy 41.9, good choices 86%
+11:20:21 A, seed 14 done in 14.5 min: energy 41.9, outcome foreseen 76.9%, ranking 0.915
+11:21:24 B, seed 14: update 50, energy 13.8, good choices 51%
+11:22:27 B, seed 14: update 100, energy 18.3, good choices 51%
+11:23:31 B, seed 14: update 150, energy 26.0, good choices 64%
+11:24:35 B, seed 14: update 200, energy 33.0, good choices 76%
+11:25:38 B, seed 14: update 250, energy 36.5, good choices 81%
+11:26:41 B, seed 14: update 300, energy 38.3, good choices 83%
+11:27:45 B, seed 14: update 350, energy 39.8, good choices 85%
+11:28:48 B, seed 14: update 400, energy 40.6, good choices 86%
+11:29:52 B, seed 14: update 450, energy 40.4, good choices 86%
+11:30:55 B, seed 14: update 500, energy 41.9, good choices 87%
+11:32:00 B, seed 14: update 550, energy 41.7, good choices 86%
+11:33:04 B, seed 14: update 600, energy 41.4, good choices 86%
+11:34:50 B, seed 14 done in 14.5 min: energy 41.9, outcome foreseen 85.1%, ranking 0.924
+11:35:53 A, seed 15: update 50, energy 14.5, good choices 50%
+11:36:55 A, seed 15: update 100, energy 18.3, good choices 51%
+11:37:58 A, seed 15: update 150, energy 22.0, good choices 55%
+11:39:00 A, seed 15: update 200, energy 28.6, good choices 66%
+11:40:03 A, seed 15: update 250, energy 33.9, good choices 76%
+11:41:06 A, seed 15: update 300, energy 36.8, good choices 79%
+11:42:10 A, seed 15: update 350, energy 39.4, good choices 83%
+11:43:12 A, seed 15: update 400, energy 41.6, good choices 86%
+11:44:15 A, seed 15: update 450, energy 42.2, good choices 87%
+11:45:18 A, seed 15: update 500, energy 43.8, good choices 89%
+11:46:21 A, seed 15: update 550, energy 44.3, good choices 91%
+11:47:23 A, seed 15: update 600, energy 45.1, good choices 91%
+11:49:09 A, seed 15 done in 14.3 min: energy 45.1, outcome foreseen 79.3%, ranking 0.934
+11:50:13 B, seed 15: update 50, energy 14.1, good choices 50%
+11:51:17 B, seed 15: update 100, energy 18.8, good choices 51%
+11:52:21 B, seed 15: update 150, energy 24.0, good choices 57%
+11:53:24 B, seed 15: update 200, energy 27.5, good choices 62%
+11:54:32 B, seed 15: update 250, energy 33.2, good choices 71%
+11:55:41 B, seed 15: update 300, energy 37.6, good choices 79%
+11:56:51 B, seed 15: update 350, energy 40.0, good choices 84%
+11:58:01 B, seed 15: update 400, energy 41.0, good choices 86%
+11:59:11 B, seed 15: update 450, energy 43.0, good choices 88%
+12:00:16 B, seed 15: update 500, energy 44.3, good choices 90%
+12:01:20 B, seed 15: update 550, energy 45.2, good choices 91%
+12:02:27 B, seed 15: update 600, energy 45.6, good choices 92%
+12:04:23 B, seed 15 done in 15.2 min: energy 45.7, outcome foreseen 87.6%, ranking 0.947
+12:05:36 versions passing the prediction criterion: ['B']
+12:06:55 no memory, seed 11: update 50, energy 14.1, good choices 52%
+12:08:13 no memory, seed 11: update 100, energy 17.7, good choices 51%
+12:09:33 no memory, seed 11: update 150, energy 21.3, good choices 54%
+12:10:51 no memory, seed 11: update 200, energy 23.6, good choices 57%
+12:12:10 no memory, seed 11: update 250, energy 24.0, good choices 58%
+12:13:29 no memory, seed 11: update 300, energy 25.7, good choices 60%
+12:14:48 no memory, seed 11: update 350, energy 25.7, good choices 60%
+12:16:07 no memory, seed 11: update 400, energy 26.7, good choices 61%
+12:17:25 no memory, seed 11: update 450, energy 27.2, good choices 62%
+12:18:43 no memory, seed 11: update 500, energy 27.0, good choices 62%
+12:20:01 no memory, seed 11: update 550, energy 27.7, good choices 63%
+12:21:20 no memory, seed 11: update 600, energy 27.7, good choices 63%
+12:23:35 no memory, seed 11 done in 18.0 min: energy 27.6, outcome foreseen 55.9%, ranking 0.615
+12:24:55 no memory, seed 12: update 50, energy 13.5, good choices 50%
+12:26:14 no memory, seed 12: update 100, energy 19.3, good choices 53%
+12:27:34 no memory, seed 12: update 150, energy 22.7, good choices 57%
+12:28:54 no memory, seed 12: update 200, energy 25.2, good choices 60%
+12:30:14 no memory, seed 12: update 250, energy 25.4, good choices 61%
+12:31:35 no memory, seed 12: update 300, energy 26.9, good choices 62%
+12:32:55 no memory, seed 12: update 350, energy 27.4, good choices 62%
+12:34:15 no memory, seed 12: update 400, energy 28.0, good choices 63%
+12:35:36 no memory, seed 12: update 450, energy 28.0, good choices 64%
+12:36:57 no memory, seed 12: update 500, energy 28.7, good choices 64%
+12:38:18 no memory, seed 12: update 550, energy 28.2, good choices 64%
+12:39:39 no memory, seed 12: update 600, energy 28.5, good choices 65%
+12:41:55 no memory, seed 12 done in 18.3 min: energy 28.0, outcome foreseen 55.5%, ranking 0.609
+12:43:15 no memory, seed 13: update 50, energy 12.0, good choices 50%
+12:44:36 no memory, seed 13: update 100, energy 17.8, good choices 51%
+12:45:57 no memory, seed 13: update 150, energy 20.7, good choices 54%
+12:47:16 no memory, seed 13: update 200, energy 24.2, good choices 59%
+12:48:36 no memory, seed 13: update 250, energy 24.6, good choices 61%
+12:49:55 no memory, seed 13: update 300, energy 25.3, good choices 62%
+12:51:14 no memory, seed 13: update 350, energy 27.8, good choices 63%
+12:52:34 no memory, seed 13: update 400, energy 28.1, good choices 64%
+12:53:54 no memory, seed 13: update 450, energy 28.3, good choices 65%
+12:55:13 no memory, seed 13: update 500, energy 28.7, good choices 65%
+12:56:32 no memory, seed 13: update 550, energy 28.5, good choices 65%
+12:57:52 no memory, seed 13: update 600, energy 28.3, good choices 65%
+13:00:06 no memory, seed 13 done in 18.2 min: energy 28.5, outcome foreseen 56.5%, ranking 0.629
+13:01:26 no memory, seed 14: update 50, energy 12.2, good choices 51%
+13:02:46 no memory, seed 14: update 100, energy 17.7, good choices 51%
+13:04:06 no memory, seed 14: update 150, energy 20.5, good choices 53%
+13:05:26 no memory, seed 14: update 200, energy 24.3, good choices 57%
+13:06:47 no memory, seed 14: update 250, energy 25.2, good choices 59%
+13:08:09 no memory, seed 14: update 300, energy 25.3, good choices 59%
+13:09:31 no memory, seed 14: update 350, energy 25.8, good choices 60%
+13:10:52 no memory, seed 14: update 400, energy 27.1, good choices 62%
+13:12:07 no memory, seed 14: update 450, energy 26.9, good choices 63%
+13:13:22 no memory, seed 14: update 500, energy 28.2, good choices 64%
+13:14:37 no memory, seed 14: update 550, energy 27.8, good choices 64%
+13:15:51 no memory, seed 14: update 600, energy 28.4, good choices 65%
+13:18:06 no memory, seed 14 done in 18.0 min: energy 28.6, outcome foreseen 54.6%, ranking 0.612
+13:19:25 no memory, seed 15: update 50, energy 14.2, good choices 51%
+13:20:43 no memory, seed 15: update 100, energy 17.6, good choices 51%
+13:22:01 no memory, seed 15: update 150, energy 19.7, good choices 52%
+13:23:18 no memory, seed 15: update 200, energy 22.0, good choices 55%
+13:24:37 no memory, seed 15: update 250, energy 24.2, good choices 58%
+13:25:55 no memory, seed 15: update 300, energy 25.1, good choices 59%
+13:27:13 no memory, seed 15: update 350, energy 26.0, good choices 61%
+13:28:31 no memory, seed 15: update 400, energy 27.4, good choices 62%
+13:29:49 no memory, seed 15: update 450, energy 27.2, good choices 62%
+13:31:07 no memory, seed 15: update 500, energy 26.8, good choices 62%
+13:32:25 no memory, seed 15: update 550, energy 27.6, good choices 63%
+13:33:44 no memory, seed 15: update 600, energy 27.7, good choices 64%
+13:35:57 no memory, seed 15 done in 17.9 min: energy 27.9, outcome foreseen 54.0%, ranking 0.594
+13:35:57 A: H1 PASS 172%
+13:35:57 A: H2a FAIL view +20, new +27, outcome 78.8% [77.4%, 80.2%]
+13:35:57 A: H3 PASS +0.28 [0.24, 0.32]
+13:35:57 A: H5a PASS larger 127% +0.31; rocky 194% +0.28; two changes 175% +0.27; four changes 177% +0.27
+13:35:57 A: H5b PASS scarce 336% +0.37; drifting 146% +0.28; unreliable 187% +0.21
+13:35:57 A: H7 FAIL 1% [-0%, 3%]
+13:35:57 A: H8 FAIL 34% [17%, 50%]
+13:35:57 A: leak PASS 50.2% with the sense of taste off
+13:35:57 B: H1 PASS 170%
+13:35:57 B: H2a PASS view +20, new +28, outcome 85.3% [83.5%, 87.1%]
+13:35:57 B: H3 PASS +0.27 [0.23, 0.31]
+13:35:57 B: H5a PASS larger 128% +0.30; rocky 192% +0.27; two changes 172% +0.26; four changes 176% +0.25
+13:35:57 B: H5b PASS scarce 335% +0.37; drifting 144% +0.27; unreliable 186% +0.19
+13:35:57 B: H7 FAIL 3% [-1%, 7%]
+13:35:57 B: H8 FAIL 26% [8%, 45%]
+13:35:57 B: leak PASS 50.0% with the sense of taste off
+13:35:57 A: outcome 0.788 [0.774, 0.802], outcome_settled 0.948 [0.938, 0.959], auc 0.932 [0.914, 0.949], fed_right 0.955 [0.940, 0.970], harmed_right 0.621 [0.590, 0.653], brier 0.059 [0.050, 0.069], view 0.926 [0.921, 0.932], energy 43.260 [41.586, 44.933], adapted 0.920 [0.892, 0.949]
+13:35:57 B: outcome 0.853 [0.835, 0.871], outcome_settled 0.950 [0.937, 0.964], auc 0.927 [0.912, 0.943], fed_right 0.850 [0.830, 0.871], harmed_right 0.856 [0.801, 0.912], brier 0.115 [0.107, 0.123], view 0.922 [0.917, 0.927], energy 42.777 [40.722, 44.832], adapted 0.908 [0.877, 0.939]
+13:35:57 B minus A, ranking (AUC): -0.004 [-0.023, 0.014], Holm p 0.686, adjusted interval [-0.030, 0.022]
+13:35:57 B minus A, Brier score: +0.056 [0.044, 0.068], Holm p 0.001, adjusted interval [0.037, 0.074]
+13:35:57 B minus A, energy: -0.483 [-1.730, 0.764], Holm p 0.686, adjusted interval [-2.262, 1.296]
+13:35:57 B minus A, adaptation: -0.012 [-0.034, 0.010], Holm p 0.615, adjusted interval [-0.044, 0.020]
+13:35:57 references on the same lives: last_meal 0.805, ideal 0.871, ideal_leaning 0.923, ideal_auc 0.979, harmed_share 0.102
+13:35:57 chosen by the fixed rule: B
+13:35:57 stage 1b finished

@@ -1,6 +1,6 @@
 # AWARE
 
-> **Development branch `artificial-mind`.** Two separate lines of work live here. The published research on self-monitoring in language models (release v0.1.0) is unchanged and starts at [Language model research](#language-model-research). This first part describes **AWARE-Mind**, a new experiment whose first stage has finished.
+> **Development branch `artificial-mind`.** Two separate lines of work live here. The published research on self-monitoring in language models (release v0.1.0) is unchanged and starts at [Language model research](#language-model-research). This first part describes **AWARE-Mind**, a new experiment whose first stage, and a follow-up to it, have finished.
 
 ## AWARE-Mind
 
@@ -11,6 +11,10 @@ A small agent that learns by experience in a simulated valley. It has no languag
 ![Asking it questions](docs/screenshots/02-communication.png)
 
 More screens: [dashboard](docs/screenshots/01-dashboard.png), [neural activity](docs/screenshots/03-neural-activity.png), [language model](docs/screenshots/13-language-settings.png), [controls](docs/screenshots/14-system-controls.png). All are from the running Windows program. They show the standard core, seed 1, which is **not validated**. Replies were reworded by llava:7b, with AWARE's own facts beneath.
+
+### Stage 1b in brief
+
+A follow-up gave harmful and good meals equal weight in training. **That version is validated under its fixed rule:** it foresaw meal outcomes 85.3% of the time [83.5, 87.1], needing 80%. The same length of training without the change reached 78.8%. It does not tell good berries from bad any better: it says "harm" more often, and its probabilities are less accurate. Both versions fail the two reported tests of memory across empty steps and of keeping a skill after other training. [Full results](docs/mind/RESULTS_1B.md).
 
 ### Stage 1 in brief
 
@@ -32,7 +36,7 @@ Training the network to predict slowed learning to act. With twice the training 
 | Capability | Status |
 |---|---|
 | Perceiving, acting, foraging | Measured: criterion met |
-| Predicting the next view and the outcome of a meal | Measured: **criterion missed** on meal outcomes (73% to 75%, needed 80%) |
+| Predicting the next view and the outcome of a meal | Measured: criterion missed in stage 1 (73% to 75%, needed 80%); met in stage 1b by the balanced-meals version (85%), by calling harm more often |
 | Adapting within a life to a hidden change | Measured: criterion met, also in seven unseen versions of the valley |
 | Identity, journal, exact restart | Implemented, covered by automated tests |
 | Language interface | Implemented, covered by automated tests; recognises 58% of test messages with keywords, no better with the two local models tried |
@@ -45,6 +49,7 @@ Criteria were fixed before the runs: [hypotheses](docs/mind/HYPOTHESES.md). See 
 ```
 pip install -e .[lab]
 python -m aware_mind.stage1        # train and test every configuration, resumes if stopped
+python -m aware_mind.stage1b       # the follow-up: ten runs, then the control
 python -m aware_mind.gui           # open the laboratory
 python -m aware_mind.check         # test that the language interface changes nothing
 ```

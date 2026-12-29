@@ -10,5 +10,6 @@
 | 28 Dec 2026 | Choose the individual by a fixed rule that weighs prediction, not by highest energy | The aim is a general learner. Eating blindly already earns about 18 units |
 | 28 Dec 2026 | Ship seven screens, not fourteen | The other seven would show functions that do not exist |
 | 28 Dec 2026 | Read API keys from environment variables | Nothing to store, so nothing to leak |
+| 29 Dec 2026 | Make one more, final attempt at H2a on this valley (stage 1b), with its rules published first | The mark can be reached, and harmful meals were rare in training |
 
 Decisions already recorded here also serve as the development log. `EXPERIMENTS.md` and `BENCHMARKS.md` from the specification are covered by `HYPOTHESES.md` and `RESULTS.md`, to avoid saying things twice.
