@@ -106,6 +106,17 @@ class Valley:
             else: setattr(s, k, v.to(s.dev) if torch.is_tensor(v) else v)
 
 
+class Places(Valley):
+    """Valleys that are places (stage 3). A place keeps which berry is good from one visit to the next, including a change made
+    during a visit. The layout is drawn afresh at each visit."""
+    born = None  # which berry is good when the next visit starts; drawn at random when not set
+
+    def reset(s):
+        obs = super().reset()
+        if s.born is not None: s.good = s.born.clone()
+        return obs
+
+
 def encode(view, action, last, taste):
     v = torch.stack([view == k for k in (1, 2, 3)], -1).flatten(1).float()
     return torch.cat([v, torch.nn.functional.one_hot(action, len(ACTIONS)).float(), (last * (taste == 2))[:, None], (last * (taste == 3))[:, None], last[:, None]], 1)

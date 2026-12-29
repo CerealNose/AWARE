@@ -24,9 +24,10 @@ HYPER = dict(worlds=256, updates=300, epochs=4, parts=4, lr=7e-4, gamma=.95, lam
 
 
 @torch.no_grad()
-def live(core, world, greedy=False, rng=None):
-    """One whole life in every world. Returns everything needed for learning and measuring."""
-    obs, h, out = world.reset(), core.start(world.n, world.dev), []
+def live(core, world, greedy=False, rng=None, h=None):
+    """One whole life in every world. Returns everything needed for learning and measuring. `h` is a starting state other than the
+    usual blank one (stage 3 makes one from remembered meals)."""
+    obs, h, out = world.reset(), core.start(world.n, world.dev) if h is None else h, []
     v = world.view()
     done = False
     while not done:
@@ -51,8 +52,8 @@ def meal_weights(r, hp):
     return w
 
 
-def losses(core, B, weights, hp):
-    y, _ = core(B["obs"], core.start(len(B["obs"]), B["obs"].device))
+def losses(core, B, weights, hp, h=None):
+    y, _ = core(B["obs"], core.start(len(B["obs"]), B["obs"].device) if h is None else h)
     lp = core.act(y).log_softmax(-1)
     ratio = (lp.gather(-1, B["a"][..., None])[..., 0] - B["lp"]).exp()
     act = -torch.minimum(ratio * B["adv"], ratio.clamp(1 - hp["clip"], 1 + hp["clip"]) * B["adv"]).mean()

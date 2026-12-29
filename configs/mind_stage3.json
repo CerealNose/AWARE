@@ -1,0 +1,19 @@
+{
+  "stage": "3a",
+  "seeds": [11, 12, 13, 14, 15],
+  "network": "results/mind_stage1b/B_{seed}.pt",
+  "test_seed": 950000,
+  "places": 1024,
+  "meals_shown": 8,
+  "updates": 300,
+  "worlds": 256,
+  "early_steps": 50,
+  "other_places": 100,
+  "criteria": {
+    "first_meal_right": 0.8,
+    "first_meal_right_lower_limit": 0.5,
+    "control_low": 0.45,
+    "control_high": 0.55,
+    "identical_within": 1e-6
+  }
+}
