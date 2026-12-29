@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="915" viewBox="0 0 1120 915" font-family="Arial, sans-serif"><rect width="1120" height="915" fill="#091828" rx="18"/>
 <text x="32" y="45" font-size="28" fill="#f3f8ff" text-anchor="start" font-weight="700">Learning during training</text>
-<text x="1088" y="43" font-size="20" fill="#6bf4c8" text-anchor="end" font-weight="400">196 checkpoints</text>
+<text x="1088" y="43" font-size="20" fill="#6bf4c8" text-anchor="end" font-weight="400">197 checkpoints</text>
 <text x="32" y="80" font-size="19" fill="#b7cbe0" text-anchor="start" font-weight="400">Good choices (%) by update   /   Thin lines show individual seeds. The bold line shows their mean.</text>
 <rect x="32" y="107" width="514" height="187" rx="10" fill="#10263b"/>
 <text x="50" y="136" font-size="20" fill="#f3f8ff" text-anchor="start" font-weight="700">Standard</text>
@@ -129,13 +129,13 @@
 <polyline points="98.0,605.00 180.0,603.00 262.0,593.00 344.0,583.00 426.0,579.00 508.0,577.00" fill="none" stroke="#a5bfff" stroke-width="1.5" stroke-linejoin="round"/>
 <polyline points="98.0,604.00 180.0,604.00 262.0,595.00 344.0,586.00 426.0,580.00 508.0,576.00" fill="none" stroke="#a5bfff" stroke-width="1.5" stroke-linejoin="round"/>
 <polyline points="98.0,604.00 180.0,598.00 262.0,584.00 344.0,578.00 426.0,574.00 508.0,574.00" fill="none" stroke="#a5bfff" stroke-width="1.5" stroke-linejoin="round"/>
-<polyline points="98.0,604.00 180.0,603.00 262.0,599.00 344.0,587.00" fill="none" stroke="#a5bfff" stroke-width="1.5" stroke-linejoin="round"/>
-<polyline points="98.0,604.20 180.0,602.40 262.0,591.80 344.0,582.60 426.0,577.00 508.0,575.50" fill="none" stroke="#6bf4c8" stroke-width="3.5" stroke-linejoin="round"/>
+<polyline points="98.0,604.00 180.0,603.00 262.0,599.00 344.0,587.00 426.0,582.00" fill="none" stroke="#a5bfff" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="98.0,604.20 180.0,602.40 262.0,591.80 344.0,582.60 426.0,578.00 508.0,575.50" fill="none" stroke="#6bf4c8" stroke-width="3.5" stroke-linejoin="round"/>
 <circle cx="98.0" cy="604.20" r="4" fill="#6bf4c8"/>
 <circle cx="180.0" cy="602.40" r="4" fill="#6bf4c8"/>
 <circle cx="262.0" cy="591.80" r="4" fill="#6bf4c8"/>
 <circle cx="344.0" cy="582.60" r="4" fill="#6bf4c8"/>
-<circle cx="426.0" cy="577.00" r="4" fill="#6bf4c8"/>
+<circle cx="426.0" cy="578.00" r="4" fill="#6bf4c8"/>
 <circle cx="508.0" cy="575.50" r="4" fill="#6bf4c8"/>
 <rect x="575" y="505" width="514" height="187" rx="10" fill="#10263b"/>
 <text x="593" y="534" font-size="20" fill="#f3f8ff" text-anchor="start" font-weight="700">No memory</text>
