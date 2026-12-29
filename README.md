@@ -18,11 +18,11 @@ A separate research track investigates learning, memory, adaptation and, ultimat
 
 [**Current Stage 1 results**](docs/mind-progress/current.md) · <!--stage1-->
 
-![36/52 experiments complete (69.2%). About 3h 20m left. Estimated finish   29 Dec  03:25 UTC. Training · Main run · Outcome only · seed 5 · update 150/300 · energy 20.0 · good choices 55%](docs/mind-progress/figures/current-progress.svg)
+![36/52 experiments complete (69.2%). About 3h 19m left. Estimated finish   29 Dec  03:25 UTC. Training · Main run · Outcome only · seed 5 · update 200/300 · energy 25.8 · good choices 67%](docs/mind-progress/figures/current-progress.svg)
 
 Time remaining is estimated at the last reported update, assuming uninterrupted training on one worker. It includes evaluation time. Until longer timings are available, 600-update training is estimated at twice the corresponding 300-update duration.
 
-36/40 main evaluations · 0/12 longer evaluations · 195 training checkpoints
+36/40 main evaluations · 0/12 longer evaluations · 196 training checkpoints
 
 ![Mean adaptation and outcome prediction percentages by configuration, with completed seed counts](docs/mind-progress/figures/current-main.svg)
 
