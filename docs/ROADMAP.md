@@ -8,17 +8,17 @@ Progress reflects public evidence. Future tests are proposals until their protoc
 - [x] [Experiment 002](REPORT_002.md) compared a trained adapter with an untouched twin and outside baselines. Two of six criteria passed.
 - [x] [Stage 1 final results](mind-progress/stage1-final.md) cover all 52 runs. No candidate met the prediction threshold.
 
-## Stage 1b · Final prediction attempt on this valley
+## Stage 1b · Balanced passed all required checks
 
-**Stage 1b · 5 of 10 candidate runs complete · 29 December 2026.** On the two matched seeds (11 and 12), balanced training (B) raised mean meal prediction accuracy from 79.2% to 85.2%. Ranking accuracy (AUC) fell from 0.942 to 0.926. B may be more cautious about predicting a good meal. These two pairs cannot establish better discrimination.
+The fixed selection rule chose Balanced (B), seed 11. B reached 85.3% balanced meal prediction accuracy (95% interval 83.5–87.1%). Standard (A) reached 78.8% (77.4–80.2%) and missed the 80% threshold. The last-meal rule scored 80.5% on the same lives.
 
-[Read the fixed protocol](https://github.com/CerealNose/AWARE/blob/ecc383656229a782cbe7781ad64516ae2c2dc0a3/docs/mind/STAGE1B.md) · [View the configuration](https://github.com/CerealNose/AWARE/blob/ecc383656229a782cbe7781ad64516ae2c2dc0a3/configs/mind_stage1b.json) · [Stage 1b on the website](https://cerealnose.github.io/AWARE/#stage1b)
+[Final report](mind-progress/stage1b-final.md) · [Read the fixed protocol](https://github.com/CerealNose/AWARE/blob/ecc383656229a782cbe7781ad64516ae2c2dc0a3/docs/mind/STAGE1B.md) · [View the configuration](https://github.com/CerealNose/AWARE/blob/ecc383656229a782cbe7781ad64516ae2c2dc0a3/configs/mind_stage1b.json) · [Stage 1b on the website](https://cerealnose.github.io/AWARE/#stage1b)
 
-Run Standard (A) and Standard with balanced meal weights (B) for 600 updates each on seeds 11–15. Test on 1,024 fresh lives per test. If either version passes the prediction gate, run five no-memory controls to check full validation. Otherwise stop after ten runs. No further tuning on this valley.
+## Stage 3 · Proposed memory tests
 
-Compare ranking (AUC), probability error (Brier score), energy and adaptation to distinguish better predictions from a greater tendency to predict harm. The 80.7% simple rule is a reference. Neither beating it nor improving AUC is an additional pass condition. Independently verify the results before publication.
+Stage 3 will need to distinguish forgetting from anticipating a rule change. A follow-up probe varied when berries disappeared. Among B agents that had eaten, 99.6% identified the rewarding berry after a 50-step gap starting at step 9, compared with 3.2% after the same gap starting at step 60. A repeat on fresh lives gave 99.6% and 2.8%.
 
-Complete the remaining paired runs and independently verify scoring before the final decision. Persistent memory is outside Stage 1b.
+The proposed next experiment varies the timing of rule changes independently of the gap length and tests whether earlier knowledge survives new learning. Persistent memory remains an open question. The follow-up probe did not change the Stage 1b verdict.
 
 ## Other AWARE-Mind questions
 

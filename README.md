@@ -2,9 +2,9 @@
 
 <!--badges-->
 
-[![Stage 1b · 15/15 complete · Standard / balanced · Complete · Prediction A 78.8% · B 85.3% · Adaptation A 92.0% · B 90.8%](docs/badges/overview.svg?v=5a31cdccef)](https://cerealnose.github.io/AWARE/#stage1b)
+[![Stage 1b · 15/15 complete · B · Balanced · seed 11 · Complete · Prediction A 78.8% · B 85.3% · Adaptation A 92.0% · B 90.8%](docs/badges/overview.svg?v=3175f5eaa8)](https://cerealnose.github.io/AWARE/#stage1b)
 
-29 Dec 2026, 13:35 UTC · Provisional results from 5 matched seeds per version. Training complete. Validation awaits review.
+29 Dec 2026 · Balanced (B) validated · Five matched seeds · All 15 models independently checked.
 
 <details>
 <summary>Project details and research links</summary>
@@ -14,10 +14,10 @@
 | Software | [![Python ](docs/badges/python.svg?v=ba881c0626)](https://www.python.org) [![PyTorch ](docs/badges/torch.svg?v=c550cff00d)](https://pytorch.org) [![CUDA ](docs/badges/cuda.svg?v=e9c0cf0676)](https://developer.nvidia.com/cuda-zone) [![NumPy ](docs/badges/numpy.svg?v=dc7316fbfb)](https://numpy.org) [![Ollama ](docs/badges/ollama.svg?v=24e2d509df)](https://ollama.com) [![Hugging Face ](docs/badges/hf.svg?v=eb733adcd4)](https://huggingface.co/docs/transformers) |
 | Hardware | [![NVIDIA RTX 3060](docs/badges/gpu.svg?v=741fcfc271)](https://cerealnose.github.io/AWARE/#stage1b) [![VRAM 12 GB](docs/badges/vram.svg?v=bb63b161c1)](https://cerealnose.github.io/AWARE/#stage1b) [![Platform Windows 11](docs/badges/os.svg?v=02a9b6b9a6)](https://cerealnose.github.io/AWARE/#stage1b) |
 | Repository | [![Stars 0](docs/badges/stars.svg?v=a49c35d891)](https://github.com/CerealNose/AWARE/stargazers) [![Forks 0](docs/badges/forks.svg?v=84f6fdc478)](https://github.com/CerealNose/AWARE/forks) [![Open issues 0](docs/badges/issues.svg?v=1c6639f5e0)](https://github.com/CerealNose/AWARE/issues) [![License MIT](docs/badges/license.svg?v=c53fb2a70c)](https://github.com/CerealNose/AWARE/blob/main/LICENSE) [![Website Live](docs/badges/website.svg?v=0a5149eccf)](https://cerealnose.github.io/AWARE/) [![Last commit 2026-12-29](docs/badges/last.svg?v=fdcc7cd11e)](https://github.com/CerealNose/AWARE/commits/main) |
-| Experiment | [![Stage 1 52/52 complete](docs/badges/stage1.svg?v=8a3fdf971c)](https://cerealnose.github.io/AWARE/#progress) [![Stage 1b 10/10 candidates + 5/5 controls](docs/badges/stage1b.svg?v=46d55ad3f0)](https://cerealnose.github.io/AWARE/#stage1b) [![Architecture Standard / balanced](docs/badges/model.svg?v=c021bda9bc)](https://cerealnose.github.io/AWARE/#stage1b) [![Parameters 445,741](docs/badges/parameters.svg?v=f5e5c9114f)](https://cerealnose.github.io/AWARE/#gallery) |
-| Training | [![Stage 1b Complete](docs/badges/training.svg?v=563324c586)](https://cerealnose.github.io/AWARE/#stage1b) [![Control ETA Complete](docs/badges/eta.svg?v=f9205cf373)](https://cerealnose.github.io/AWARE/#stage1b) [![1b checkpoints 180](docs/badges/checkpoints.svg?v=1606176b0e)](https://cerealnose.github.io/AWARE/#stage1b) [![1b validation Review pending](docs/badges/validation.svg?v=cbdf6d011a)](https://cerealnose.github.io/AWARE/#stage1b) |
+| Experiment | [![Stage 1 52/52 complete](docs/badges/stage1.svg?v=8a3fdf971c)](https://cerealnose.github.io/AWARE/#progress) [![Stage 1b 10/10 candidates + 5/5 controls](docs/badges/stage1b.svg?v=46d55ad3f0)](https://cerealnose.github.io/AWARE/#stage1b) [![Architecture B · Balanced · seed 11](docs/badges/model.svg?v=e8402014be)](https://cerealnose.github.io/AWARE/#stage1b) [![Parameters 445,741](docs/badges/parameters.svg?v=f5e5c9114f)](https://cerealnose.github.io/AWARE/#gallery) |
+| Training | [![Stage 1b Complete](docs/badges/training.svg?v=563324c586)](https://cerealnose.github.io/AWARE/#stage1b) [![Control ETA Complete](docs/badges/eta.svg?v=f9205cf373)](https://cerealnose.github.io/AWARE/#stage1b) [![1b checkpoints 180](docs/badges/checkpoints.svg?v=1606176b0e)](https://cerealnose.github.io/AWARE/#stage1b) [![1b validation B validated](docs/badges/validation.svg?v=3454bdf7e4)](https://cerealnose.github.io/AWARE/#stage1b) |
 | Scores | [![Prediction A 78.8% · B 85.3%](docs/badges/prediction.svg?v=00e82ad426)](https://cerealnose.github.io/AWARE/#stage1b) [![Adaptation A 92.0% · B 90.8%](docs/badges/adaptation.svg?v=73255c6fdb)](https://cerealnose.github.io/AWARE/#stage1b) [![Stage 1 NoP adaptation 93.9%](docs/badges/nop.svg?v=34b789ceef)](https://cerealnose.github.io/AWARE/#progress) |
-| Resources | [![Research report ](docs/badges/report.svg?v=987a805683)](https://github.com/CerealNose/AWARE/blob/main/docs/mind-progress/stage1-final.md) [![Download dataset ](docs/badges/dataset.svg?v=c711176ea8)](https://cerealnose.github.io/AWARE/mind-progress/data/current-evaluations.csv) [![Research website ](docs/badges/live.svg?v=aad84776a8)](https://cerealnose.github.io/AWARE/) [![Open source · MIT ](docs/badges/source.svg?v=5e0337f096)](https://github.com/CerealNose/AWARE/blob/main/LICENSE) [![Stage 1b protocol ](docs/badges/protocol.svg?v=c48f58eda9)](https://github.com/CerealNose/AWARE/blob/ecc383656229a782cbe7781ad64516ae2c2dc0a3/docs/mind/STAGE1B.md) |
+| Resources | [![Research report ](docs/badges/report.svg?v=987a805683)](https://github.com/CerealNose/AWARE/blob/main/docs/mind-progress/stage1b-final.md) [![Download dataset ](docs/badges/dataset.svg?v=c711176ea8)](https://cerealnose.github.io/AWARE/mind-progress/data/stage1b-final.csv) [![Research website ](docs/badges/live.svg?v=aad84776a8)](https://cerealnose.github.io/AWARE/) [![Open source · MIT ](docs/badges/source.svg?v=5e0337f096)](https://github.com/CerealNose/AWARE/blob/main/LICENSE) [![Stage 1b protocol ](docs/badges/protocol.svg?v=c48f58eda9)](https://github.com/CerealNose/AWARE/blob/ecc383656229a782cbe7781ad64516ae2c2dc0a3/docs/mind/STAGE1B.md) |
 
 </details>
 
@@ -37,13 +37,15 @@ AWARE tests that question with controlled interventions in language models. A se
 
 ## AWARE-Mind: experimental cognitive agent
 
-### Stage 1b · Balanced training cleared the prediction requirement
+### Stage 1b · Balanced passed all required checks
 
-**Interim results · 29 December 2026, 13:08 UTC · 13 of 15 runs complete** · [Latest status](https://cerealnose.github.io/AWARE/#badges)
+**Final results · 29 December 2026 · 15 of 15 runs complete**
 
-B averaged 85.3% balanced accuracy across five seeds, clearing the 80% threshold and both view checks. A averaged 78.8%. Full validation is pending.
+The fixed selection rule chose Balanced (B), seed 11. B reached 85.3% balanced meal prediction accuracy (95% interval 83.5–87.1%). Standard (A) reached 78.8% (77.4–80.2%) and missed the 80% threshold. The last-meal rule scored 80.5% on the same lives.
 
-#### Candidate results · Five seeds (11–15)
+Each version trained for 600 updates on each seed from 11 to 15. Each test used 1,024 fresh lives per seed. B gave harmful and beneficial meals equal total weight in the prediction lesson. Both versions used the same 0.5 cutoff.
+
+#### Standard and Balanced · Five seeds each
 
 | Metric | A · Standard | B · Balanced |
 | --- | ---: | ---: |
@@ -56,25 +58,33 @@ B averaged 85.3% balanced accuracy across five seeds, clearing the 80% threshold
 | Brier score (lower is better) | 0.059 | 0.115 |
 | Prediction requirement | Failed | Passed |
 
-At the fixed 0.5 cutoff, B recognised more harmful meals and missed more beneficial ones. Its ranking score was slightly lower and its probability estimates had more error. This pattern suggests greater caution. It gives little evidence of better ranking.
+B caught more harmful meals but misclassified more beneficial ones. The gain fits a more cautious decision rule. Ranking showed no clear improvement (B minus A, Holm-adjusted AUC interval −0.030 to +0.022). Probability estimates were less accurate for B (Brier difference +0.056, adjusted interval +0.037 to +0.074).
 
-#### Memory comparison · Three matched seeds (11–13)
-
-Only seeds 11–13 had completed all three runs at this snapshot. Both candidate averages below use just those seeds so each comparison covers the same test cases.
+#### Memory comparison · Five matched seeds
 
 | Metric | A · Standard | B · Balanced | No memory |
 | --- | ---: | ---: | ---: |
-| Balanced prediction accuracy | 79.3% | 84.6% | 56.0% |
-| Adaptation | 92.0% | 90.1% | 64.4% |
-| Energy | 43.11 | 42.08 | 28.00 |
-| Ranking (AUC) | 0.936 | 0.922 | 0.618 |
-| Harmful meals identified | 62.8% | 83.5% | 22.1% |
+| Balanced prediction accuracy | 78.8% | 85.3% | 55.3% |
+| Adaptation | 92.0% | 90.8% | 64.2% |
+| Energy | 43.26 | 42.78 | 28.10 |
+| Ranking (AUC) | 0.932 | 0.927 | 0.612 |
+| Harmful meals identified | 62.1% | 85.6% | 20.7% |
 
-Compared with B, the no-memory control scored 28.7 percentage points lower on prediction and 25.7 points lower on adaptation. It collected 33.5% less energy. The largest gap was in recognising harmful meals, where the control identified just 22.1%.
+Across all five seeds, B exceeded the no-memory control by 30.0 percentage points on prediction and 26.6 points on adaptation. The control identified only 20.7% of harmful meals. These results support a role for memory when conditions change within a life.
 
-These early results suggest memory helps the agent anticipate harm and adapt after a change. Two controls and independent review remained outstanding at this snapshot. Differences use unrounded scores.
+#### Validation and independent verification
 
-[Download all 13 evaluations (CSV)](docs/mind-progress/data/stage1b-13-evaluations.csv) · [Read the fixed protocol](https://github.com/CerealNose/AWARE/blob/ecc383656229a782cbe7781ad64516ae2c2dc0a3/docs/mind/STAGE1B.md) · [View the configuration](https://github.com/CerealNose/AWARE/blob/ecc383656229a782cbe7781ad64516ae2c2dc0a3/configs/mind_stage1b.json) · [Stage 1b on the website](https://cerealnose.github.io/AWARE/#stage1b)
+B passed learning, prediction including both view checks, adaptation, transfer to unseen worlds and the leakage check. With taste muted, good choices fell to 50.0%. The separate retention (H7) and forgetting (H8) tests failed. Neither was a required validation criterion.
+
+A separate scoring script re-evaluated all 15 saved models. No figures differed beyond tolerance. The largest absolute rate difference was 0.00000007 and energy scores matched exactly. All 27 automated tests passed. This checks the saved models without retraining them.
+
+#### Next · Stage 3 and lasting memory
+
+Stage 3 will need to distinguish forgetting from anticipating a rule change. A follow-up probe varied when berries disappeared. Among B agents that had eaten, 99.6% identified the rewarding berry after a 50-step gap starting at step 9, compared with 3.2% after the same gap starting at step 60. A repeat on fresh lives gave 99.6% and 2.8%.
+
+The proposed next experiment varies the timing of rule changes independently of the gap length and tests whether earlier knowledge survives new learning. Persistent memory remains an open question. The follow-up probe did not change the Stage 1b verdict.
+
+[Per-seed report](docs/mind-progress/stage1b-final.md) · [Download all 15 evaluations](docs/mind-progress/data/stage1b-final.csv) · [Read the fixed protocol](https://github.com/CerealNose/AWARE/blob/ecc383656229a782cbe7781ad64516ae2c2dc0a3/docs/mind/STAGE1B.md) · [View the configuration](https://github.com/CerealNose/AWARE/blob/ecc383656229a782cbe7781ad64516ae2c2dc0a3/configs/mind_stage1b.json) · [Stage 1b on the website](https://cerealnose.github.io/AWARE/#stage1b)
 
 AWARE-Mind studies learning and memory in a small agent. The language interface runs separately from the core that chooses actions.
 
@@ -168,15 +178,9 @@ Qwen3-VL used keyword fallback for topic selection on all 36 questions. Its 21 c
 
 [Download benchmark data](docs/mind-progress/data/language-benchmark.csv) · [View the gallery on the website](https://cerealnose.github.io/AWARE/#gallery)
 
-### Stage 1b · Longer training and balanced meals
-
-Run Standard (A) and Standard with balanced meal weights (B) for 600 updates each on seeds 11–15. Test on 1,024 fresh lives per test. If either version passes the prediction gate, run five no-memory controls to check full validation. Otherwise stop after ten runs. No further tuning on this valley.
-
-Compare ranking (AUC), probability error (Brier score), energy and adaptation to distinguish better predictions from a greater tendency to predict harm. The 80.7% simple rule is a reference. Neither beating it nor improving AUC is an additional pass condition. Independently verify the results before publication.
-
 ### Other research directions
 
-The interface checks use Standard seed 1 as an unvalidated fallback. Later studies could examine how well agents retain earlier skills. [Interface checks and proposed studies](docs/mind-progress/stage1-final.md#proposed-next-steps)
+The earlier interface checks used Standard seed 1 as an unvalidated fallback. Later studies could examine how well agents retain earlier skills. [Interface checks and proposed studies](docs/mind-progress/stage1-final.md#proposed-next-steps)
 
 ## Language-model experiments
 
