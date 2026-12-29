@@ -1,0 +1,5 @@
+Configuration,Main adaptation,Main prediction,Long adaptation,Long prediction
+Standard,73.8%,74.6%,90.9%,78.7%
+W0.1,87.6%,75.3%,93.3%,77.1%
+W0.03,90.4%,73.1%,95.5%,75.6%
+NoP,93.9%,73.7%,97.7%,77.2%

@@ -14,19 +14,30 @@ AWARE tests that question with controlled interventions in language models. A se
 
 ## AWARE-Mind: experimental cognitive agent
 
-A separate research track investigates learning, memory, adaptation and, ultimately, functional self-modelling in a small cognitive agent. An external language interface is planned for communication; it is not the cognitive core. The original LLM experiments below retain their original conclusions.
+AWARE-Mind studies learning and memory in a small agent. The language interface runs separately from the core that chooses actions.
 
-[**Current Stage 1 results**](docs/mind-progress/current.md) · <!--stage1-->
+**Stage 1 is complete. No configuration qualified under the fixed rule.** All four principal configurations learned to collect energy and adapted when the rewarding berry changed. None met the fixed requirement of **80% meal-outcome prediction**. W0.1 came closest at **75.3%**. NoP made the most good choices after a change (**93.9%**) and predicted **73.7%** of meal outcomes correctly.
+
+[Final research report](docs/mind-progress/stage1-final.md) · [All 52 runs](docs/mind-progress/current.md) · [Next steps](docs/ROADMAP.md)
+
+<!--stage1-->
 
 ![52/52 experiments complete (100.0%). Complete. All planned evaluations recorded.](docs/mind-progress/figures/current-progress.svg)
 
-All 52 planned Stage 1 runs have finished.
+| Configuration | Main adaptation | Main prediction | Long adaptation | Long prediction |
+|---|---:|---:|---:|---:|
+| Standard | 73.8% | 74.6% | 90.9% | 78.7% |
+| W0.1 | 87.6% | 75.3% | 93.3% | 77.1% |
+| W0.03 | 90.4% | 73.1% | 95.5% | 75.6% |
+| NoP | 93.9% | 73.7% | 97.7% | 77.2% |
 
-40/40 main evaluations · 12/12 longer evaluations · 210 training checkpoints
+Main runs use five seeds. Longer runs use three. Means use unrounded scores. The per-seed table below shows whole percentages.
+
+40/40 main evaluations · 12/12 longer evaluations · 210 main and 144 longer-run training checkpoints
 
 ![Mean adaptation and outcome prediction percentages by configuration, with completed seed counts](docs/mind-progress/figures/current-main.svg)
 
-Each bar averages the available seeds. Counts can differ while runs finish. [Explore individual seeds](https://cerealnose.github.io/AWARE/#data).
+Each bar averages five main runs. [Explore individual seeds](https://cerealnose.github.io/AWARE/#data).
 
 ![Adaptation and outcome prediction for completed 600-update runs](docs/mind-progress/figures/current-long.svg)
 
@@ -58,6 +69,10 @@ Large-batch runs end at update 150. Other main runs continue to 300. [Download t
 ![Seed 2 training checkpoints from updates 50 to 300](docs/assets/learning.gif)
 
 At update 300, NoP made 91% good choices and the no-memory variant made 57%. This animation uses [recorded training percentages](docs/mind-progress/data/training-seed-2.csv) from one seed. The table above measures adaptation after a change in a separate evaluation. The public code covers the language-model experiments. The agent implementation is not included.
+
+### What happens next
+
+The interface checks use Standard seed 1 as an unvalidated fallback. The proposed follow-up would examine prediction errors around rule changes and test how well agents retain earlier skills. [Interface checks and proposed studies](docs/mind-progress/stage1-final.md#proposed-next-steps)
 
 ## Language-model experiments
 

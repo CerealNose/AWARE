@@ -1,8 +1,10 @@
 # AWARE-Mind · Stage 1 results
 
-40/40 main evaluations · 12/12 longer evaluations · 210 training checkpoints
+40/40 main evaluations · 12/12 longer evaluations · 210 main and 144 longer-run checkpoints
 
-Only completed evaluations appear below. Results use the same-rules environment. Values are rounded as in the training console. Missing runs are omitted. The outcome prediction metric uses the shared evaluation. These observations cannot establish self-awareness.
+[Final findings and validation decision](stage1-final.md)
+
+Only completed evaluations appear below. Results use the same-rules environment. Values are rounded as in the training console. The outcome prediction metric uses the shared evaluation. These observations cannot establish self-awareness.
 
 [Interactive charts](https://cerealnose.github.io/AWARE/) · [Main CSV](data/current-evaluations.csv) · [Training CSV](data/current-training.csv) · [Long CSV](data/current-long.csv) · [Earlier log snapshot](stage1-supplement.md)
 
