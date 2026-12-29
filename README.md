@@ -1,10 +1,10 @@
-![AWARE â€” Open research into introspection, memory and adaptation](docs/assets/aware.svg)
+![AWARE — Open research into introspection, memory and adaptation](docs/assets/aware.svg)
 
 # Can a model tell when its own processing changes?
 
 [![tests](https://github.com/CerealNose/AWARE/actions/workflows/tests.yml/badge.svg)](https://github.com/CerealNose/AWARE/actions/workflows/tests.yml)
 
-[Screenshots](#inside-aware-mind) · [Language benchmark](#language-interface-benchmark) · [Interactive charts](https://cerealnose.github.io/AWARE/) Â· [Reproduce the experiments](docs/REPRODUCE.md) Â· [Roadmap](docs/ROADMAP.md) Â· [Contribute](CONTRIBUTING.md)
+[Screenshots](#inside-aware-mind) · [Language benchmark](#language-interface-benchmark) · [Interactive charts](https://cerealnose.github.io/AWARE/) · [Reproduce the experiments](docs/REPRODUCE.md) · [Roadmap](docs/ROADMAP.md) · [Contribute](CONTRIBUTING.md)
 
 In a five-sentence task, a language model located a signal removal **68.5%** of the time. An outside observer reading its output scored **71.2%**. What information, if any, was available only to the model?
 
@@ -14,11 +14,15 @@ AWARE tests that question with controlled interventions in language models. A se
 
 ## AWARE-Mind: experimental cognitive agent
 
+**Stage 1b · Protocol published, training pending.** Can equal weighting of harmful and good meals improve prediction? Longer Standard runs reached 79.4%, 77.2% and 79.6%. The target remains 80%. A [rule-informed observer](https://github.com/CerealNose/AWARE/blob/ecc383656229a782cbe7781ad64516ae2c2dc0a3/results/mind_stage1/prediction_ceiling.txt) reached 87.3% on the earlier test.
+
+[Read the fixed protocol](https://github.com/CerealNose/AWARE/blob/ecc383656229a782cbe7781ad64516ae2c2dc0a3/docs/mind/STAGE1B.md) · [View the configuration](https://github.com/CerealNose/AWARE/blob/ecc383656229a782cbe7781ad64516ae2c2dc0a3/configs/mind_stage1b.json) · [Stage 1b on the website](https://cerealnose.github.io/AWARE/#stage1b)
+
 AWARE-Mind studies learning and memory in a small agent. The language interface runs separately from the core that chooses actions.
 
 **Stage 1 is complete. No configuration qualified under the fixed rule.** All four principal configurations learned to collect energy and adapted when the rewarding berry changed. None met the fixed requirement of **80% meal-outcome prediction**. W0.1 came closest at **75.3%**. NoP made the most good choices after a change (**93.9%**) and predicted **73.7%** of meal outcomes correctly.
 
-[Final research report](docs/mind-progress/stage1-final.md) Â· [All 52 runs](docs/mind-progress/current.md) Â· [Next steps](docs/ROADMAP.md)
+[Final research report](docs/mind-progress/stage1-final.md) · [All 52 runs](docs/mind-progress/current.md) · [Next steps](docs/ROADMAP.md)
 
 <!--stage1-->
 
@@ -33,7 +37,7 @@ AWARE-Mind studies learning and memory in a small agent. The language interface 
 
 Main runs use five seeds. Longer runs use three. Means use unrounded scores. The per-seed table below shows whole percentages.
 
-40/40 main evaluations Â· 12/12 longer evaluations Â· 210 main and 144 longer-run training checkpoints
+40/40 main evaluations · 12/12 longer evaluations · 210 main and 144 longer-run training checkpoints
 
 ![Mean adaptation and outcome prediction percentages by configuration, with completed seed counts](docs/mind-progress/figures/current-main.svg)
 
@@ -56,7 +60,7 @@ Each bar averages five main runs. [Explore individual seeds](https://cerealnose.
 | Standard large batch | 51% | 52% | 51% | 50% | 54% |
 | NoP large batch | 92% | 90% | 89% | 89% | 88% |
 
-Each column shows one seed for the main runs. A dash marks an unavailable result. The scores alone cannot isolate the effect of memory. [Longer runs and full metrics](docs/mind-progress/current.md) Â· [Original interim report](docs/mind-progress/2026-12-28.md)
+Each column shows one seed for the main runs. A dash marks an unavailable result. The scores alone cannot isolate the effect of memory. [Longer runs and full metrics](docs/mind-progress/current.md) · [Original interim report](docs/mind-progress/2026-12-28.md)
 
 ### Training curves
 
@@ -106,9 +110,15 @@ Qwen3-VL used keyword fallback for topic selection on all 36 questions. Its 21 c
 
 [Download benchmark data](docs/mind-progress/data/language-benchmark.csv) · [View the gallery on the website](https://cerealnose.github.io/AWARE/#gallery)
 
-### What happens next
+### Stage 1b · Longer training and balanced meals
 
-The interface checks use Standard seed 1 as an unvalidated fallback. The proposed follow-up would examine prediction errors around rule changes and test how well agents retain earlier skills. [Interface checks and proposed studies](docs/mind-progress/stage1-final.md#proposed-next-steps)
+Run Standard (A) and Standard with balanced meal weights (B) for 600 updates each on seeds 11–15. Test on 1,024 fresh lives per test. If either version passes the prediction gate, run five no-memory controls to check full validation. Otherwise stop after ten runs. No further tuning on this valley.
+
+Compare ranking (AUC), probability error (Brier score), energy and adaptation to distinguish better predictions from a greater tendency to predict harm. The 80.7% simple rule is a reference. Neither beating it nor improving AUC is an additional pass condition. Independently verify the results before publication.
+
+### Other research directions
+
+The interface checks use Standard seed 1 as an unvalidated fallback. Later studies could examine how well agents retain earlier skills. [Interface checks and proposed studies](docs/mind-progress/stage1-final.md#proposed-next-steps)
 
 ## Language-model experiments
 
