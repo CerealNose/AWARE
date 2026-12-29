@@ -2,3 +2,4 @@ configuration,seed,update,reported_energy,good_choices_pct
 Standard,1,50,13.7,50
 Standard,1,100,17.8,50
 Standard,1,150,24.7,59
+Standard,1,200,31.6,72
