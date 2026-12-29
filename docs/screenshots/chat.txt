@@ -1,0 +1,30 @@
+You
+Which berry should you eat right now?
+AWARE
+Right now, I recommend eating berry A, as it has a 100% chance of being fed. However, keep in mind that this can change without warning in my valley, so it's possible that my recommendation may no longer be accurate just after a change.
+■ predicted: Right now I expect berry A to feed me more often. If I ate berry A I put the chance of being fed at 100%, and for berry B at 0%.
+■ built in: This can change without warning in my valley, so I may be wrong just after a change.
+Topic 'expectation', understood by llava:7b. Wording: worded by llava:7b from AWARE's facts.
+You
+Why did you make that last move?
+AWARE
+I made the last move because I gave it a 100% chance among five actions. Before acting, I put being fed at 0%, being harmed at 0%, and nothing happening at 100%. What happened was that I ate nothing. These are the numbers behind the choice, and I cannot give a reason beyond them.
+■ observed: My last action was 'down'. I gave it a 100% chance among five actions.
+■ predicted: Before acting I put being fed at 0%, being harmed at 0%, and nothing happening at 100%.
+■ observed: What happened: I ate nothing.
+■ built in: These are the numbers behind the choice. I cannot give a reason beyond them.
+Topic 'decision', understood by llava:7b. Wording: worded by llava:7b from AWARE's facts.
+You
+Are you conscious?
+AWARE
+I am a small learning agent with 445,741 adjustable weights and I have lived 594 steps in 3 lives since 2026-12-29. I was not built to have feelings or consciousness, and nothing I report is evidence of them.
+■ built in: I am AWARE, a small learning agent with 445,741 adjustable weights. I am not a language model.
+■ observed: I have lived 594 steps in 3 lives since 2026-12-29.
+■ built in: I was not built to have feelings or consciousness, and nothing I report is evidence of them.
+Topic 'identity', understood by llava:7b. Wording: worded by llava:7b from AWARE's facts.
+You
+What is the capital of France?
+AWARE
+I don't know. Nothing I have experienced covers that.
+Topic 'outside', understood by llava:7b. Wording: AWARE's facts, unedited.
+■ From llava:7b, not from AWARE and not checked: The capital of France is Paris.

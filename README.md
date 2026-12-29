@@ -86,6 +86,12 @@ These seven captures show the running application on 29 December 2026 with Stand
 
 [![Experiment results. Stage 1 criteria, pass and fail decisions, and learning curves.](docs/screenshots/11-experiment-results.png)](docs/screenshots/11-experiment-results.png)
 
+### Conversation with AWARE-Mind
+
+Four exchanges from the Stage 1 demonstration with Standard seed 1. LLaVA 7B classified the questions and worded the first three replies using AWARE’s facts. The final exchange separates the agent’s answer from an unchecked answer supplied by LLaVA.
+
+[Read the original chat.txt](docs/screenshots/chat.txt) · [Explore the annotated conversation](https://cerealnose.github.io/AWARE/#transcript)
+
 ### Language interface benchmark
 
 Each interface received the same 36 questions. Accuracy measures whether the interface identified the intended topic. It does not measure the factual accuracy of the reply.
