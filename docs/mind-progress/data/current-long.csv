@@ -2,3 +2,4 @@ configuration,seed,reported_energy,good_after_change_pct,outcome_foreseen_pct
 Standard,1,43.5,93,79
 W0.1,1,43.4,91,76
 W0.03,1,45.9,97,77
+NoP,1,46.2,98,77
