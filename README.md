@@ -37,23 +37,39 @@ AWARE tests that question with controlled interventions in language models. A se
 
 ## AWARE-Mind: experimental cognitive agent
 
-### Stage 1b · First five evaluations
+### Stage 1b · Balanced training caught more harmful meals
 
-**Archived snapshot · 29 December 2026, 10:53 UTC** · [Latest status](https://cerealnose.github.io/AWARE/#badges)
+**Interim snapshot · 29 December 2026 · 11:49 UTC · 9 of 10 candidate evaluations** · [Latest status](https://cerealnose.github.io/AWARE/#badges)
 
-On the two matched seeds (11 and 12), balanced training (B) raised mean meal prediction accuracy from 79.2% to 85.2%. Ranking accuracy (AUC) fell from 0.942 to 0.926. B may be more cautious about predicting a good meal. These two pairs cannot establish better discrimination.
+Across seeds 11–14, B identified more harmful meals than A on every seed. At the fixed 0.5 cutoff, B caught 22.3 percentage points more harmful meals while recognising 10.1 points fewer beneficial meals. Balanced accuracy rose by 6.1 points.
 
-| Seed | Version | Energy | Prediction | AUC |
-|---|---|---:|---:|---:|
-| 11 | A | 43.9 | 79.0% | 0.953 |
-| 11 | B | 42.0 | 85.0% | 0.931 |
-| 12 | A | 43.4 | 79.4% | 0.932 |
-| 12 | B | 42.4 | 85.4% | 0.920 |
-| 13 | A | 41.9 | 79.5% | 0.925 |
+| Metric | A · Standard | B · Balanced |
+| --- | ---: | ---: |
+| Balanced prediction accuracy | 78.7% | 84.8% |
+| Harmful meals identified | 61.8% | 84.0% |
+| Beneficial meals identified | 95.6% | 85.5% |
+| Adaptation | 91.5% | 89.8% |
+| Energy | 42.81 | 42.04 |
+| Ranking (AUC) | 0.931 | 0.922 |
+| Brier score (lower is better) | 0.059 | 0.114 |
 
-A scored 79.5% on seed 13. B was still training at the snapshot, so seed 13 is excluded from the paired comparison. The 80% rule applies to each version’s five-seed mean. The view checks and full validation decision remain open.
+B was more likely to predict harm. Its average ranking score was slightly lower and its probability estimates had more error. The gain at the cutoff is consistent with greater caution. These four pairs give no clear evidence that B learned to rank meals better.
 
-[Download the five evaluations](docs/mind-progress/data/stage1b-2026-12-29.csv) · [Read the fixed protocol](https://github.com/CerealNose/AWARE/blob/ecc383656229a782cbe7781ad64516ae2c2dc0a3/docs/mind/STAGE1B.md) · [View the configuration](https://github.com/CerealNose/AWARE/blob/ecc383656229a782cbe7781ad64516ae2c2dc0a3/configs/mind_stage1b.json) · [Stage 1b on the website](https://cerealnose.github.io/AWARE/#stage1b)
+On the same four seeds, the last-meal rule averaged 80.6% and an observer given the valley rules averaged 87.3%. The fixed prediction threshold is 80% over five seeds.
+
+#### Meal prediction by seed
+
+| Seed | A · Prediction | B · Prediction |
+| --- | ---: | ---: |
+| 11 | 79.0% | 85.0% |
+| 12 | 79.4% | 85.4% |
+| 13 | 79.5% | 83.6% |
+| 14 | 76.9% | 85.1% |
+| 15 | 79.3% | Pending |
+
+At this snapshot, A averaged 78.8% over all five seeds. B was still training on seed 15, so the comparison above excludes that seed for both versions. The view checks, any required no-memory controls and independent review still matter for validation.
+
+[Download all nine evaluations (CSV)](docs/mind-progress/data/stage1b-seeds-11-14-interim.csv) · [Read the fixed protocol](https://github.com/CerealNose/AWARE/blob/ecc383656229a782cbe7781ad64516ae2c2dc0a3/docs/mind/STAGE1B.md) · [View the configuration](https://github.com/CerealNose/AWARE/blob/ecc383656229a782cbe7781ad64516ae2c2dc0a3/configs/mind_stage1b.json) · [Stage 1b on the website](https://cerealnose.github.io/AWARE/#stage1b)
 
 AWARE-Mind studies learning and memory in a small agent. The language interface runs separately from the core that chooses actions.
 
