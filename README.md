@@ -2,9 +2,9 @@
 
 <!--dashboard-->
 
-[![1b Foundational learning — Validated · 3a Episodic memory — Passed · 3b Semantic memory — Passed · 3c Catastrophic forgetting — Did not pass · 3d Diversified rehearsal — Review pending](docs/mind-progress/figures/research-dashboard.svg?v=f58221aeaa)](https://cerealnose.github.io/AWARE/#dashboard)
+[![1b Foundational learning — Validated · 3a Episodic memory — Passed · 3b Semantic memory — Passed · 3c Catastrophic forgetting — Did not pass · 3d Diversified rehearsal — Passed](docs/mind-progress/figures/research-dashboard.svg?v=b5ca193e64)](https://cerealnose.github.io/AWARE/#dashboard)
 
-[![Formal scoring · 100.0% · 18,000 / 18,000 updates · 15 / 15 runs evaluated · Review pending · 30 Dec 23:11 UTC](docs/mind-progress/figures/stage3d-progress.svg?v=4e032ffa9c)](https://cerealnose.github.io/AWARE/#stage3d)
+[![Formal scoring · 100.0% · 18,000 / 18,000 updates · 15 / 15 runs evaluated · Passed · 30 Dec 23:11 UTC](docs/mind-progress/figures/stage3d-progress.svg?v=4871fa9e10)](https://cerealnose.github.io/AWARE/#stage3d)
 
 <!--/dashboard-->
 <!--badges-->
@@ -42,15 +42,17 @@ AWARE tests that question with controlled interventions in language models. A se
 
 ## Stage 3d · Can more varied memories help the agent keep both skills?
 
-The agent practises from saved experiences while learning a world with mirrored controls. What happens if those memories also include moves the agent rarely makes on its own?
+Stage 3d passed all three published tests. After learning mirrored controls, agents that rehearsed experiences with 40% random moves retained 92% of their original energy and earned 106% of that same baseline in the mirrored world. All five networks cleared both 80% targets.
 
-### Formal scoring · Seeds 16–20
+### Final results · Seeds 16–20
 
-![Formal scoring · 100.0% · 18,000 / 18,000 updates · 15 / 15 runs evaluated · Review pending · 30 Dec 23:11 UTC](docs/mind-progress/figures/stage3d-progress.svg?v=4e032ffa9c)
+![Formal scoring · 100.0% · 18,000 / 18,000 updates · 15 / 15 runs evaluated · Passed · 30 Dec 23:11 UTC](docs/mind-progress/figures/stage3d-progress.svg?v=4871fa9e10)
 
-Each of five networks trains three ways for 1,200 updates each. The bar tracks 18,000 training updates across 15 runs. A run counts as evaluated only when its test results are saved. Refresh GitHub for the latest checkpoint.
+![First-world retention and mirrored share averaged 92% and 106% with random moves, 84% and 101% with own moves, and 108% and 64% with both worlds.](docs/mind-progress/figures/stage3d-final.svg?v=1aef40e6f0)
 
-Each cell shows first-world retention / mirrored share after 1,200 updates. A dash means the evaluation is pending. Figures are provisional until reviewed.
+Each network trained three ways for 1,200 updates each. A separate script remeasured the saved networks and reproduced all 768 figures, the choice of 40% random moves and all three pass decisions.
+
+Each pair shows first-world retention / mirrored share. Both divide energy by the same starting value, so scores can exceed 100%. Each test used 1,024 lives.
 
 | Seed | Own moves | 40% random | Both worlds |
 | --- | ---: | ---: | ---: |
@@ -66,9 +68,9 @@ Each cell shows first-world retention / mirrored share after 1,200 updates. A da
 
 | Rule | Required across the five scored seeds |
 | --- | ---: |
-| N1 · Retention | Mean first-world retention of at least 80%. |
-| N2 · Learning | Mean mirrored share of at least 80%. |
-| N3 · Improvement | For each seed, subtract own-move retention from 40% random-move retention. The lower bound of the paired 95% t interval for the mean difference must exceed zero. |
+| N1 · Retention | Mean first-world retention of at least 80%. Passed with 92% (95% interval 91–94%). |
+| N2 · Learning | Mean mirrored share of at least 80%. Passed with 106% (95% interval 103–109%). |
+| N3 · Improvement | For each seed, subtract own-move retention from 40% random-move retention. The lower bound of the paired 95% t interval for the mean difference must exceed zero. Passed with +8 points (95% interval +2 to +15). |
 
 ### Practice results · Seed 21 only
 
@@ -93,7 +95,9 @@ The curves use 256 separate lives per checkpoint. The table uses 1,024 test live
 
 ### Why this matters
 
-With more varied memories, the agent expected the wrong world in 12% of practice lives, down from 24% with its own moves. The five-seed test asks whether the retention gain holds up. Fewer wrong-world predictions would support one explanation for that gain, but they do not decide the pass.
+Rehearsing a wider range of moves improved retention in every seed. The average gain was 8 percentage points (95% interval 2 to 15). On first-world visits, the share of lives where the agent predicted mirrored controls fell from 15% to 6%.
+
+Rehearsing only the agent’s own moves also cleared both targets on average. Training directly in both worlds was less consistent. Seeds 16 and 20 reached only about 1% in the mirrored world. The experiment supplied the timing of the change and the random moves. Whether agents can learn when to discount old evidence remains open.
 
 <!--/stage3d-->
 
