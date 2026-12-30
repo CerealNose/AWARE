@@ -39,7 +39,7 @@ AWARE tests that question with controlled interventions in language models. A se
 
 ## Stage 3d · Can more varied memories help the agent keep both skills?
 
-![Practice · 12.5% · 600 / 4,800 updates · 0 / 4 runs evaluated · Training · 30 Dec 11:30 UTC](docs/mind-progress/figures/stage3d-progress.svg?v=3978566030)
+![Practice · 16.7% · 800 / 4,800 updates · 0 / 4 runs evaluated · Training · 30 Dec 11:37 UTC](docs/mind-progress/figures/stage3d-progress.svg?v=22bcd86f5d)
 
 All six starting networks are trained. Practice uses seed 21 to compare four approaches over 1,200 updates each. Two versions replace 20% or 40% of moves with random actions while recording experience. This lets the agent revisit situations it rarely encounters when following its usual route.
 
