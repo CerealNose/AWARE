@@ -62,6 +62,12 @@ Each pair shows first-world retention / mirrored share. Both divide energy by th
 | 19 | 88.8% / 109.2% | 91.8% / 108.8% | 112.0% / 108.8% |
 | 20 | 84.7% / 93.2% | 92.4% / 107.2% | 104.2% / 1.3% |
 
+### Training curves and published results
+
+[![First-world and mirrored-world energy over 1,200 training updates](docs/mind-progress/figures/stage3d-curves.png)](https://github.com/CerealNose/AWARE/blob/4cc7ea3f4d36d9786d69780af5064a6c1690cf00/docs/mind/stage3d_curves.png)
+
+[Full report](https://github.com/CerealNose/AWARE/blob/4cc7ea3f4d36d9786d69780af5064a6c1690cf00/docs/mind/RESULTS_3D.md) · [Scoring records](https://github.com/CerealNose/AWARE/tree/4cc7ea3f4d36d9786d69780af5064a6c1690cf00/results/mind_stage3d) · [Verification results](https://github.com/CerealNose/AWARE/blob/4cc7ea3f4d36d9786d69780af5064a6c1690cf00/results/mind_stage3d/verify.json) · [Re-measurement script](https://github.com/CerealNose/AWARE/blob/4cc7ea3f4d36d9786d69780af5064a6c1690cf00/tools/verify_stage3d.py) · [Code](https://github.com/CerealNose/AWARE/blob/4cc7ea3f4d36d9786d69780af5064a6c1690cf00/aware_mind/stage3d.py) · [Tests](https://github.com/CerealNose/AWARE/blob/4cc7ea3f4d36d9786d69780af5064a6c1690cf00/tests/test_stage3d.py) · [Run instructions](https://github.com/CerealNose/AWARE/blob/4cc7ea3f4d36d9786d69780af5064a6c1690cf00/README.md) · [Stage 3c diagnosis](https://github.com/CerealNose/AWARE/blob/4cc7ea3f4d36d9786d69780af5064a6c1690cf00/docs/mind/DIAGNOSIS_3C.md) · [Diagnosis records](https://github.com/CerealNose/AWARE/tree/4cc7ea3f4d36d9786d69780af5064a6c1690cf00/results/mind_stage3c_diagnosis) · [Diagnosis script](https://github.com/CerealNose/AWARE/blob/4cc7ea3f4d36d9786d69780af5064a6c1690cf00/tools/diagnose_stage3c.py)
+
 ### Published pass rules
 
 [Stage 3d protocol · ed02a88](https://github.com/CerealNose/AWARE/blob/ed02a8805a0fd3e4c7880b330860b2468ccf1080/docs/mind/STAGE3D.md) · Committed on 30 December 2026 at 13:56 UTC, before scoring started at 13:58 UTC. Only the 40% random-move store is judged. It must meet all three conditions.
