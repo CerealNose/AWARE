@@ -2,9 +2,9 @@
 
 <!--dashboard-->
 
-[![1b Foundational learning — Validated · 3a Episodic memory — Passed · 3b Semantic memory — Passed · 3c Catastrophic forgetting — Did not pass · 3d Diversified rehearsal — In progress](docs/mind-progress/figures/research-dashboard.svg?v=c601c14d3a)](https://cerealnose.github.io/AWARE/#dashboard)
+[![1b Foundational learning — Validated · 3a Episodic memory — Passed · 3b Semantic memory — Passed · 3c Catastrophic forgetting — Did not pass · 3d Diversified rehearsal — Review pending](docs/mind-progress/figures/research-dashboard.svg?v=f58221aeaa)](https://cerealnose.github.io/AWARE/#dashboard)
 
-[![Formal scoring · 100.0% · 18,000 / 18,000 updates · 14 / 15 runs evaluated · Evaluating · 30 Dec 23:11 UTC](docs/mind-progress/figures/stage3d-progress.svg?v=14b0f69936)](https://cerealnose.github.io/AWARE/#stage3d)
+[![Formal scoring · 100.0% · 18,000 / 18,000 updates · 15 / 15 runs evaluated · Review pending · 30 Dec 23:11 UTC](docs/mind-progress/figures/stage3d-progress.svg?v=4e032ffa9c)](https://cerealnose.github.io/AWARE/#stage3d)
 
 <!--/dashboard-->
 <!--badges-->
@@ -46,7 +46,7 @@ The agent practises from saved experiences while learning a world with mirrored 
 
 ### Formal scoring · Seeds 16–20
 
-![Formal scoring · 100.0% · 18,000 / 18,000 updates · 14 / 15 runs evaluated · Evaluating · 30 Dec 23:11 UTC](docs/mind-progress/figures/stage3d-progress.svg?v=14b0f69936)
+![Formal scoring · 100.0% · 18,000 / 18,000 updates · 15 / 15 runs evaluated · Review pending · 30 Dec 23:11 UTC](docs/mind-progress/figures/stage3d-progress.svg?v=4e032ffa9c)
 
 Each of five networks trains three ways for 1,200 updates each. The bar tracks 18,000 training updates across 15 runs. A run counts as evaluated only when its test results are saved. Refresh GitHub for the latest checkpoint.
 
@@ -58,7 +58,7 @@ Each cell shows first-world retention / mirrored share after 1,200 updates. A da
 | 17 | 83.9% / 107.6% | 92.2% / 106.1% | 104.3% / 104.3% |
 | 18 | 84.9% / 106.9% | 91.6% / 105.4% | 111.0% / 106.7% |
 | 19 | 88.8% / 109.2% | 91.8% / 108.8% | 112.0% / 108.8% |
-| 20 | 84.7% / 93.2% | 92.4% / 107.2% | — |
+| 20 | 84.7% / 93.2% | 92.4% / 107.2% | 104.2% / 1.3% |
 
 ### Published pass rules
 
