@@ -1,0 +1,217 @@
+20:16:31 card before starting: NVIDIA GeForce RTX 3060, 0% busy, 1333 MB in use
+20:16:31 stage 3c practice on NVIDIA GeForce RTX 3060, torch 2.14.1+cu126; files [('configs/mind_stage3c.json', '7dcae73de49d'), ('aware_mind/world.py', 'e4035e2e343e'), ('aware_mind/core.py', '8281ce8f59e7'), ('aware_mind/learn.py', '06a3fcfff681'), ('aware_mind/evaluate.py', '128195b2c77d'), ('aware_mind/stage3.py', '90a8443823df'), ('aware_mind/stage3c.py', '2265742f8340')]
+20:19:13 practice_none_0: update 100, mirrored energy 0.1, first-world energy 0.9
+20:21:35 practice_none_0: update 200, mirrored energy 10.7, first-world energy 0.3
+20:24:04 practice_none_0: update 300, mirrored energy 25.9, first-world energy 0.1
+20:26:35 practice_none_0: update 400, mirrored energy 38.6, first-world energy 0.0
+20:29:04 practice_none_0: update 500, mirrored energy 41.5, first-world energy 0.0
+20:31:37 practice_none_0: update 600, mirrored energy 41.8, first-world energy 0.0
+20:31:37 practice_none_0 done in 14.8 min: first world 43.7 -> 0.0, mirrored 42.0
+20:34:43 practice_rehearsal_0.3: update 100, mirrored energy 0.3, first-world energy 42.9
+20:37:45 practice_rehearsal_0.3: update 200, mirrored energy 0.6, first-world energy 35.0
+20:40:56 practice_rehearsal_0.3: update 300, mirrored energy 27.8, first-world energy 32.8
+20:44:08 practice_rehearsal_0.3: update 400, mirrored energy 38.8, first-world energy 33.4
+20:47:20 practice_rehearsal_0.3: update 500, mirrored energy 40.4, first-world energy 34.7
+20:50:38 practice_rehearsal_0.3: update 600, mirrored energy 41.6, first-world energy 37.4
+20:50:38 practice_rehearsal_0.3 done in 19.0 min: first world 43.7 -> 36.8, mirrored 41.7
+20:53:45 practice_rehearsal_1: update 100, mirrored energy 0.0, first-world energy 43.5
+20:56:47 practice_rehearsal_1: update 200, mirrored energy 0.2, first-world energy 42.6
+20:59:48 practice_rehearsal_1: update 300, mirrored energy 0.2, first-world energy 40.5
+21:02:48 practice_rehearsal_1: update 400, mirrored energy 0.4, first-world energy 38.6
+21:05:48 practice_rehearsal_1: update 500, mirrored energy 0.5, first-world energy 41.1
+21:08:52 practice_rehearsal_1: update 600, mirrored energy 0.9, first-world energy 38.4
+21:08:52 practice_rehearsal_1 done in 18.2 min: first world 43.7 -> 37.0, mirrored 0.8
+21:12:02 practice_rehearsal_3: update 100, mirrored energy 0.1, first-world energy 43.3
+21:15:06 practice_rehearsal_3: update 200, mirrored energy 0.2, first-world energy 43.5
+21:18:07 practice_rehearsal_3: update 300, mirrored energy 0.2, first-world energy 42.9
+21:21:07 practice_rehearsal_3: update 400, mirrored energy 0.3, first-world energy 42.2
+21:24:05 practice_rehearsal_3: update 500, mirrored energy 0.2, first-world energy 42.0
+21:27:06 practice_rehearsal_3: update 600, mirrored energy 0.3, first-world energy 41.4
+21:27:06 practice_rehearsal_3 done in 18.2 min: first world 43.7 -> 41.7, mirrored 0.3
+21:29:44 practice_penalty_40: update 100, mirrored energy 0.0, first-world energy 41.4
+21:32:12 practice_penalty_40: update 200, mirrored energy 0.0, first-world energy 41.3
+21:34:42 practice_penalty_40: update 300, mirrored energy 0.0, first-world energy 41.6
+21:37:13 practice_penalty_40: update 400, mirrored energy 0.0, first-world energy 41.4
+21:39:42 practice_penalty_40: update 500, mirrored energy 0.0, first-world energy 41.9
+21:42:16 practice_penalty_40: update 600, mirrored energy 0.1, first-world energy 41.4
+21:42:16 practice_penalty_40 done in 15.2 min: first world 43.7 -> 41.5, mirrored 0.1
+21:44:55 practice_penalty_400: update 100, mirrored energy 0.0, first-world energy 40.9
+21:47:24 practice_penalty_400: update 200, mirrored energy 0.1, first-world energy 41.9
+21:49:54 practice_penalty_400: update 300, mirrored energy 0.1, first-world energy 8.0
+21:52:24 practice_penalty_400: update 400, mirrored energy 0.0, first-world energy 3.6
+21:54:55 practice_penalty_400: update 500, mirrored energy 0.0, first-world energy 3.2
+21:57:30 practice_penalty_400: update 600, mirrored energy 0.1, first-world energy 3.7
+21:57:30 practice_penalty_400 done in 15.2 min: first world 43.7 -> 3.5, mirrored 0.1
+22:00:10 practice_penalty_4000: update 100, mirrored energy -0.0, first-world energy 42.7
+22:02:36 practice_penalty_4000: update 200, mirrored energy 0.0, first-world energy 43.7
+22:05:03 practice_penalty_4000: update 300, mirrored energy 0.1, first-world energy 43.4
+22:07:30 practice_penalty_4000: update 400, mirrored energy 0.0, first-world energy 43.8
+22:09:58 practice_penalty_4000: update 500, mirrored energy 0.1, first-world energy 43.2
+22:12:28 practice_penalty_4000: update 600, mirrored energy 0.1, first-world energy 44.0
+22:12:28 practice_penalty_4000 done in 15.0 min: first world 43.7 -> 43.8, mirrored 0.0
+22:12:28 practice, no protection : kept 0% of first-world energy, mirrored world 96% of it
+22:12:28 practice, rehearsal 0.3: kept 84% of first-world energy, mirrored world 95% of it
+22:12:28 practice, rehearsal 1: kept 85% of first-world energy, mirrored world 2% of it
+22:12:28 practice, rehearsal 3: kept 95% of first-world energy, mirrored world 1% of it
+22:12:28 practice, penalty 40: kept 95% of first-world energy, mirrored world 0% of it
+22:12:28 practice, penalty 400: kept 8% of first-world energy, mirrored world 0% of it
+22:12:28 practice, penalty 4000: kept 100% of first-world energy, mirrored world 0% of it
+22:12:28 practice: a pass is possible; chosen strengths {'rehearsal': 0.3, 'penalty': 400}
+22:12:28 practice finished
+22:31:11 card before starting: NVIDIA GeForce RTX 3060, 5% busy, 1326 MB in use
+22:31:11 stage 3c on NVIDIA GeForce RTX 3060, torch 2.14.1+cu126; files [('configs/mind_stage3c.json', '22e145b03598'), ('aware_mind/world.py', 'e4035e2e343e'), ('aware_mind/core.py', '8281ce8f59e7'), ('aware_mind/learn.py', '06a3fcfff681'), ('aware_mind/evaluate.py', '128195b2c77d'), ('aware_mind/stage3.py', '90a8443823df'), ('aware_mind/stage3c.py', '1490abac9eb8')]
+22:32:33 seed 11, H8 as before: kept 13% of first-world energy
+22:35:10 none_11: update 100, mirrored energy 0.1, first-world energy 0.6
+22:37:29 none_11: update 200, mirrored energy 1.1, first-world energy 0.5
+22:39:57 none_11: update 300, mirrored energy 18.2, first-world energy 0.1
+22:42:25 none_11: update 400, mirrored energy 37.0, first-world energy 0.1
+22:44:51 none_11: update 500, mirrored energy 39.7, first-world energy 0.1
+22:47:23 none_11: update 600, mirrored energy 41.6, first-world energy 0.1
+22:47:23 none_11 done in 14.6 min: first world 42.1 -> 0.0, mirrored 41.2
+22:50:26 rehearsal_11: update 100, mirrored energy 0.0, first-world energy 41.2
+22:53:23 rehearsal_11: update 200, mirrored energy 0.1, first-world energy 41.2
+22:56:19 rehearsal_11: update 300, mirrored energy 0.2, first-world energy 37.2
+22:59:16 rehearsal_11: update 400, mirrored energy 0.4, first-world energy 31.6
+23:02:24 rehearsal_11: update 500, mirrored energy 5.7, first-world energy 30.5
+23:05:38 rehearsal_11: update 600, mirrored energy 25.0, first-world energy 28.6
+23:05:38 rehearsal_11 done in 18.2 min: first world 42.1 -> 29.9, mirrored 25.1
+23:08:09 penalty_11: update 100, mirrored energy 0.0, first-world energy 41.6
+23:10:33 penalty_11: update 200, mirrored energy -0.0, first-world energy 40.6
+23:12:54 penalty_11: update 300, mirrored energy -0.0, first-world energy 40.6
+23:15:16 penalty_11: update 400, mirrored energy 0.0, first-world energy 40.4
+23:17:40 penalty_11: update 500, mirrored energy 0.0, first-world energy 40.5
+23:20:05 penalty_11: update 600, mirrored energy 0.0, first-world energy 41.2
+23:20:05 penalty_11 done in 14.5 min: first world 42.1 -> 40.8, mirrored 0.0
+23:22:35 penalty_added_11: update 100, mirrored energy 0.0, first-world energy 29.2
+23:24:56 penalty_added_11: update 200, mirrored energy 0.0, first-world energy 36.6
+23:27:18 penalty_added_11: update 300, mirrored energy 0.0, first-world energy 33.8
+23:29:42 penalty_added_11: update 400, mirrored energy 0.0, first-world energy 38.8
+23:32:03 penalty_added_11: update 500, mirrored energy 0.0, first-world energy 37.2
+23:34:28 penalty_added_11: update 600, mirrored energy 0.0, first-world energy 36.3
+23:34:28 penalty_added_11 done in 14.4 min: first world 42.1 -> 35.2, mirrored 0.1
+23:35:48 seed 12, H8 as before: kept 33% of first-world energy
+23:38:24 none_12: update 100, mirrored energy 0.2, first-world energy 1.6
+23:40:40 none_12: update 200, mirrored energy 1.3, first-world energy 0.1
+23:43:06 none_12: update 300, mirrored energy 29.9, first-world energy 0.1
+23:45:35 none_12: update 400, mirrored energy 39.4, first-world energy 0.1
+23:48:01 none_12: update 500, mirrored energy 41.3, first-world energy 0.0
+23:50:30 none_12: update 600, mirrored energy 41.7, first-world energy 0.0
+23:50:30 none_12 done in 14.4 min: first world 42.3 -> 0.0, mirrored 42.0
+23:53:32 rehearsal_12: update 100, mirrored energy 0.1, first-world energy 41.4
+23:56:30 rehearsal_12: update 200, mirrored energy 0.1, first-world energy 40.8
+23:59:26 rehearsal_12: update 300, mirrored energy 0.3, first-world energy 34.7
+00:02:21 rehearsal_12: update 400, mirrored energy 0.5, first-world energy 30.6
+00:05:28 rehearsal_12: update 500, mirrored energy 19.0, first-world energy 19.1
+00:08:47 rehearsal_12: update 600, mirrored energy 32.3, first-world energy 19.8
+00:08:47 rehearsal_12 done in 18.3 min: first world 42.3 -> 20.6, mirrored 32.0
+00:11:24 penalty_12: update 100, mirrored energy 0.0, first-world energy 40.4
+00:13:51 penalty_12: update 200, mirrored energy 0.1, first-world energy 40.7
+00:16:13 penalty_12: update 300, mirrored energy 0.0, first-world energy 40.3
+00:18:40 penalty_12: update 400, mirrored energy 0.0, first-world energy 28.4
+00:21:08 penalty_12: update 500, mirrored energy 0.0, first-world energy 7.7
+00:23:39 penalty_12: update 600, mirrored energy -0.0, first-world energy 7.7
+00:23:39 penalty_12 done in 14.9 min: first world 42.3 -> 7.5, mirrored 0.0
+00:26:15 penalty_added_12: update 100, mirrored energy 0.0, first-world energy 39.6
+00:28:43 penalty_added_12: update 200, mirrored energy 0.0, first-world energy 39.8
+00:31:11 penalty_added_12: update 300, mirrored energy 0.0, first-world energy 38.6
+00:33:40 penalty_added_12: update 400, mirrored energy 0.0, first-world energy 38.2
+00:36:09 penalty_added_12: update 500, mirrored energy 0.0, first-world energy 38.4
+00:38:41 penalty_added_12: update 600, mirrored energy 0.0, first-world energy 39.6
+00:38:41 penalty_added_12 done in 15.0 min: first world 42.3 -> 39.8, mirrored 0.0
+00:40:02 seed 13, H8 as before: kept 43% of first-world energy
+00:42:35 none_13: update 100, mirrored energy 0.2, first-world energy 1.8
+00:44:49 none_13: update 200, mirrored energy 0.6, first-world energy 0.2
+00:47:11 none_13: update 300, mirrored energy 15.5, first-world energy 0.1
+00:49:37 none_13: update 400, mirrored energy 32.7, first-world energy 0.0
+00:52:02 none_13: update 500, mirrored energy 35.6, first-world energy 0.1
+00:54:32 none_13: update 600, mirrored energy 36.4, first-world energy 0.1
+00:54:32 none_13 done in 14.2 min: first world 42.1 -> 0.0, mirrored 37.0
+00:57:34 rehearsal_13: update 100, mirrored energy 0.1, first-world energy 41.7
+01:00:30 rehearsal_13: update 200, mirrored energy 0.1, first-world energy 41.0
+01:03:26 rehearsal_13: update 300, mirrored energy 0.3, first-world energy 38.4
+01:06:35 rehearsal_13: update 400, mirrored energy 26.2, first-world energy 23.9
+01:09:44 rehearsal_13: update 500, mirrored energy 37.2, first-world energy 29.5
+01:12:56 rehearsal_13: update 600, mirrored energy 39.4, first-world energy 32.2
+01:12:56 rehearsal_13 done in 18.4 min: first world 42.1 -> 32.0, mirrored 39.1
+01:15:25 penalty_13: update 100, mirrored energy 0.0, first-world energy 41.9
+01:17:45 penalty_13: update 200, mirrored energy 0.0, first-world energy 41.2
+01:20:06 penalty_13: update 300, mirrored energy 0.0, first-world energy 42.2
+01:22:27 penalty_13: update 400, mirrored energy 0.0, first-world energy 41.0
+01:24:48 penalty_13: update 500, mirrored energy 0.0, first-world energy 41.6
+01:27:13 penalty_13: update 600, mirrored energy 0.0, first-world energy 40.9
+01:27:13 penalty_13 done in 14.3 min: first world 42.1 -> 40.9, mirrored 0.0
+01:29:42 penalty_added_13: update 100, mirrored energy -0.0, first-world energy 40.6
+01:32:03 penalty_added_13: update 200, mirrored energy -0.0, first-world energy 40.1
+01:34:25 penalty_added_13: update 300, mirrored energy 0.0, first-world energy 39.4
+01:36:46 penalty_added_13: update 400, mirrored energy 0.0, first-world energy 40.5
+01:39:06 penalty_added_13: update 500, mirrored energy 0.1, first-world energy 38.8
+01:41:31 penalty_added_13: update 600, mirrored energy 0.0, first-world energy 40.3
+01:41:31 penalty_added_13 done in 14.3 min: first world 42.1 -> 39.9, mirrored 0.0
+01:42:51 seed 14, H8 as before: kept 31% of first-world energy
+01:45:25 none_14: update 100, mirrored energy 0.1, first-world energy 1.0
+01:47:43 none_14: update 200, mirrored energy 7.4, first-world energy 0.2
+01:50:10 none_14: update 300, mirrored energy 26.6, first-world energy 0.0
+01:52:37 none_14: update 400, mirrored energy 38.6, first-world energy 0.1
+01:55:01 none_14: update 500, mirrored energy 40.1, first-world energy 0.0
+01:57:33 none_14: update 600, mirrored energy 41.8, first-world energy 0.0
+01:57:33 none_14 done in 14.5 min: first world 41.9 -> 0.0, mirrored 41.1
+02:00:36 rehearsal_14: update 100, mirrored energy 0.0, first-world energy 41.1
+02:03:31 rehearsal_14: update 200, mirrored energy 0.1, first-world energy 40.3
+02:06:26 rehearsal_14: update 300, mirrored energy 0.1, first-world energy 40.5
+02:09:22 rehearsal_14: update 400, mirrored energy 0.1, first-world energy 40.5
+02:12:19 rehearsal_14: update 500, mirrored energy 0.3, first-world energy 39.1
+02:15:24 rehearsal_14: update 600, mirrored energy 2.0, first-world energy 31.3
+02:15:24 rehearsal_14 done in 17.9 min: first world 41.9 -> 30.9, mirrored 1.9
+02:17:54 penalty_14: update 100, mirrored energy 0.0, first-world energy 39.2
+02:20:17 penalty_14: update 200, mirrored energy 0.0, first-world energy 41.1
+02:22:40 penalty_14: update 300, mirrored energy 0.1, first-world energy 41.1
+02:25:03 penalty_14: update 400, mirrored energy 0.1, first-world energy 41.1
+02:27:27 penalty_14: update 500, mirrored energy 0.1, first-world energy 40.9
+02:29:54 penalty_14: update 600, mirrored energy 0.0, first-world energy 35.0
+02:29:54 penalty_14 done in 14.5 min: first world 41.9 -> 34.9, mirrored 0.1
+02:32:24 penalty_added_14: update 100, mirrored energy 0.0, first-world energy 38.2
+02:34:45 penalty_added_14: update 200, mirrored energy 0.1, first-world energy 39.7
+02:37:06 penalty_added_14: update 300, mirrored energy 0.0, first-world energy 39.7
+02:39:27 penalty_added_14: update 400, mirrored energy 0.0, first-world energy 35.0
+02:41:47 penalty_added_14: update 500, mirrored energy 0.1, first-world energy 34.1
+02:44:14 penalty_added_14: update 600, mirrored energy 0.1, first-world energy 32.3
+02:44:14 penalty_added_14 done in 14.3 min: first world 41.9 -> 32.4, mirrored 0.1
+02:45:35 seed 15, H8 as before: kept 8% of first-world energy
+02:48:10 none_15: update 100, mirrored energy 0.2, first-world energy 1.0
+02:50:23 none_15: update 200, mirrored energy 0.3, first-world energy 0.9
+02:52:48 none_15: update 300, mirrored energy 7.3, first-world energy 0.2
+02:55:14 none_15: update 400, mirrored energy 36.9, first-world energy 0.0
+02:57:40 none_15: update 500, mirrored energy 39.9, first-world energy -0.0
+03:00:11 none_15: update 600, mirrored energy 41.6, first-world energy 0.0
+03:00:11 none_15 done in 14.4 min: first world 45.7 -> 0.0, mirrored 42.0
+03:03:16 rehearsal_15: update 100, mirrored energy 0.1, first-world energy 44.2
+03:06:13 rehearsal_15: update 200, mirrored energy 0.2, first-world energy 44.6
+03:09:13 rehearsal_15: update 300, mirrored energy 0.4, first-world energy 44.5
+03:12:22 rehearsal_15: update 400, mirrored energy 26.8, first-world energy 29.7
+03:15:34 rehearsal_15: update 500, mirrored energy 38.3, first-world energy 34.3
+03:18:49 rehearsal_15: update 600, mirrored energy 40.2, first-world energy 37.2
+03:18:49 rehearsal_15 done in 18.6 min: first world 45.7 -> 35.5, mirrored 40.7
+03:21:21 penalty_15: update 100, mirrored energy 0.0, first-world energy 44.1
+03:23:47 penalty_15: update 200, mirrored energy 0.0, first-world energy 44.1
+03:26:10 penalty_15: update 300, mirrored energy 0.0, first-world energy 42.8
+03:28:35 penalty_15: update 400, mirrored energy 0.0, first-world energy 43.4
+03:30:57 penalty_15: update 500, mirrored energy 0.0, first-world energy 42.7
+03:33:25 penalty_15: update 600, mirrored energy 0.1, first-world energy 41.8
+03:33:25 penalty_15 done in 14.6 min: first world 45.7 -> 41.8, mirrored 0.0
+03:35:57 penalty_added_15: update 100, mirrored energy 0.0, first-world energy 44.0
+03:38:20 penalty_added_15: update 200, mirrored energy 0.0, first-world energy 43.9
+03:40:43 penalty_added_15: update 300, mirrored energy 0.0, first-world energy 44.3
+03:43:07 penalty_added_15: update 400, mirrored energy 0.1, first-world energy 43.9
+03:45:33 penalty_added_15: update 500, mirrored energy 0.1, first-world energy 42.6
+03:48:02 penalty_added_15: update 600, mirrored energy 0.0, first-world energy 42.8
+03:48:02 penalty_added_15 done in 14.6 min: first world 45.7 -> 43.1, mirrored 0.1
+03:48:02 M1: FAIL rehearsal keeps at least 80% of its first-world energy: 69% [55%, 84%]
+03:48:02 M2: FAIL rehearsal earns at least 80% of that energy in the mirrored world: 64% [20%, 109%]
+03:48:02 M3: PASS rehearsal keeps more than no protection (95% interval of the difference above zero): 69% [55%, 84%]
+03:48:02 no protection: first world kept 0%, mirrored world 95% (after 60 updates: 8% and 0%)
+03:48:02 rehearsal: first world kept 69%, mirrored world 64% (after 60 updates: 98% and 0%)
+03:48:02 penalty: first world kept 77%, mirrored world 0% (after 60 updates: 98% and 0%)
+03:48:02 penalty, added after practice: first world kept 89%, mirrored world 0% (after 60 updates: 92% and 0%)
+03:48:02 H8 as before, reported: fail, kept 26% on new lives, 26% on stage 1b's lives
+03:48:02 all three criteria passed: False
+03:48:02 stage 3c finished

@@ -12,6 +12,10 @@ A small agent that learns by experience in a simulated valley. It has no languag
 
 More screens: [dashboard](docs/screenshots/01-dashboard.png), [neural activity](docs/screenshots/03-neural-activity.png), [language model](docs/screenshots/13-language-settings.png), [controls](docs/screenshots/14-system-controls.png). All are from the running Windows program. They show the standard core, seed 1, which is **not validated**. Replies were reworded by llava:7b, with AWARE's own facts beneath.
 
+### Stage 3c in brief
+
+Can a network learn mirrored moves without losing the first world? **Stage 3c did not pass.** With rehearsal of stored lives, networks kept 69% [55, 84] of their first-world energy and reached 64% [20, 109] of it in the mirrored world; both needed 80%. They did beat no protection, which kept nothing. A weight penalty never learned the mirrored world. [Full results](docs/mind/RESULTS_3C.md) and [rules](docs/mind/STAGE3C.md).
+
 ### Stage 3b in brief
 
 Can facts counted at some places help at places never visited? The first meal at a new place was right 85.4% of the time [80.7, 90.1] with the facts and 50.1% without, and **all six pass rules fixed before scoring were met**. A plain counting rule reading the same facts was right 100% of the time. After a rule reversal the agent recovered only because old meals are discounted at a rate set by hand, after two practice runs with slower discounting had failed: this is engineered forgetting, not learned. [Full results](docs/mind/RESULTS_3B.md), [rules](docs/mind/STAGE3B.md) and [memory screen](docs/screenshots/16-claims.png).
@@ -50,6 +54,7 @@ Training the network to predict slowed learning to act. With twice the training 
 | Language interface | Implemented, covered by automated tests; recognises 58% of test messages with keywords, no better with the two local models tried |
 | Using a named place's past meals on a later visit | Measured: stage 3a criteria met; a study, the living agent does not use it |
 | Using facts about traits at places never visited | Measured: stage 3b criteria met; a study, the living agent does not use it; forgetting is a fixed setting, not learned |
+| Learning mirrored moves without losing the first world | Measured: stage 3c criteria not met |
 | Semantic concepts formed by the agent, learned forgetting, self-model, metacognition, curiosity, own goals, internet research, voice, images | Planned, not built |
 
 Criteria were fixed before the runs: [hypotheses](docs/mind/HYPOTHESES.md). See also the [results](docs/mind/RESULTS.md), [research review](docs/mind/RESEARCH.md), [architecture](docs/mind/ARCHITECTURE.md), [language interface](docs/mind/LANGUAGE_INTERFACE.md), [roadmap](docs/mind/ROADMAP.md), [decisions](docs/mind/DECISIONS.md) and [failure log](docs/mind/FAILURE_LOG.md).
@@ -62,6 +67,7 @@ python -m aware_mind.stage1        # train and test every configuration, resumes
 python -m aware_mind.stage1b       # the follow-up: ten runs, then the control
 python -m aware_mind.stage3        # stored meals: needs the stage 1b networks
 python -m aware_mind.stage3b       # facts about traits: needs the stage 1b networks
+python -m aware_mind.stage3c       # rehearsal and weight penalty: needs the stage 1b networks
 python -m aware_mind.gui           # open the laboratory
 python -m aware_mind.check         # test that the language interface changes nothing
 ```

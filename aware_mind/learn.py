@@ -83,8 +83,9 @@ def pulls(core, B, weights, hp):
     return dict(size_act=float(g[0].norm()), size_view=float(g[1].norm()), size_outcome=float(g[2].norm()), act_view=cos(g[0], g[1]), act_outcome=cos(g[0], g[2]))
 
 
-def train(variant, seed, device="cpu", rules=TRAIN, hp=None, log=None, keep=None, core=None):
-    """Returns the trained core and its history. `log` receives one record per update. Give `core` to continue from existing weights."""
+def train(variant, seed, device="cpu", rules=TRAIN, hp=None, log=None, keep=None, core=None, extra=None):
+    """Returns the trained core and its history. `log` receives one record per update. Give `core` to continue from existing weights.
+    `extra(core, update, part)` adds a loss to each step of learning (stage 3c); without it nothing here differs."""
     see, feel, memory, own = VARIANTS[variant]
     weights, hp = (see, feel), {**HYPER, **own, **(hp or {})}
     torch.manual_seed(seed)
@@ -104,8 +105,11 @@ def train(variant, seed, device="cpu", rules=TRAIN, hp=None, log=None, keep=None
         B["adv"] = (adv - adv.mean()) / (adv.std() + 1e-8)
         M, tug = {}, pulls(core, {k: v[:64] for k, v in B.items()}, weights, hp)
         for _ in range(hp["epochs"]):
-            for i in torch.randperm(world.n, generator=rng, device=device).chunk(hp["parts"]):
+            for j, i in enumerate(torch.randperm(world.n, generator=rng, device=device).chunk(hp["parts"])):
                 total, parts = losses(core, {k: v[i] for k, v in B.items()}, weights, hp)
+                if extra is not None:
+                    parts["extra"] = extra(core, u, j)
+                    total = total + parts["extra"]
                 opt.zero_grad(); total.backward()
                 grad = torch.nn.utils.clip_grad_norm_(core.parameters(), hp["max_grad"])
                 opt.step()

@@ -1,0 +1,52 @@
+{
+ "network": "results/mind_stage1b/A_11.pt",
+ "rows": [
+  {
+   "method": "no protection",
+   "strength": 0,
+   "kept": 0.0007372571798795813,
+   "mirrored": 0.9615956032662727
+  },
+  {
+   "method": "rehearsal",
+   "strength": 0.3,
+   "kept": 0.8416684353391941,
+   "mirrored": 0.954926776957362
+  },
+  {
+   "method": "rehearsal",
+   "strength": 1,
+   "kept": 0.8465499715150635,
+   "mirrored": 0.018140994850370303
+  },
+  {
+   "method": "rehearsal",
+   "strength": 3,
+   "kept": 0.9534634331609343,
+   "mirrored": 0.007629494755420516
+  },
+  {
+   "method": "penalty",
+   "strength": 40,
+   "kept": 0.9483808268450978,
+   "mirrored": 0.0017761195697099004
+  },
+  {
+   "method": "penalty",
+   "strength": 400,
+   "kept": 0.08003708627026061,
+   "mirrored": 0.0018319723863674444
+  },
+  {
+   "method": "penalty",
+   "strength": 4000,
+   "kept": 1.0011170563331508,
+   "mirrored": 0.0007707688698741078
+  }
+ ],
+ "chosen": {
+  "rehearsal": 0.3,
+  "penalty": 400
+ },
+ "pass_possible": true
+}
