@@ -39,7 +39,7 @@ AWARE tests that question with controlled interventions in language models. A se
 
 ## Stage 3c · Can the agent learn mirrored movement without losing its original skill?
 
-![Seed 12 · 500/600 updates · 39.2% · 1/5 seeds complete · 7/20 runs evaluated · 4,700/12,000 updates · 30 Dec 00:36 UTC](docs/mind-progress/figures/stage3c-progress.svg?v=db98b94f5e)
+![Formal scoring · 40.0% · 2/5 seeds complete · 8/20 runs evaluated · 4,800/12,000 updates · 30 Dec 00:38 UTC](docs/mind-progress/figures/stage3c-progress.svg?v=3abcdd77e0)
 
 [Published Stage 3c protocol](https://github.com/CerealNose/AWARE/blob/383346e8fd8c753821a2a4704163083dff7b5e40/docs/mind/STAGE3C.md) · 20 runs across five seeds. Each seed tests no protection, rehearsal 0.3, penalty 400 and penalty 40. Only rehearsal is judged. The selection rule chose penalty 400, and the team added 40 after practice. The separate 60-update H8 check is excluded from this bar.
 
@@ -51,6 +51,7 @@ AWARE tests that question with controlled interventions in language models. A se
 | 11 | Penalty 400 | 97.1% | 0.1% |
 | 11 | Rehearsal 0.3 | 71.1% | 59.6% |
 | 11 | Unprotected | 0.1% | 97.8% |
+| 12 | Penalty 40 | 94.2% | 0.1% |
 | 12 | Penalty 400 | 17.7% | 0.1% |
 | 12 | Rehearsal 0.3 | 48.6% | 75.5% |
 | 12 | Unprotected | 0.0% | 99.2% |
