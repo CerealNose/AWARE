@@ -2,9 +2,9 @@
 
 <!--dashboard-->
 
-[![1b Foundational learning — Validated · 3a Episodic memory — Passed · 3b Semantic memory — Passed · 3c Catastrophic forgetting — Did not pass · 3d Diversified rehearsal — Practice complete](docs/mind-progress/figures/research-dashboard.svg?v=a73622b73b)](https://cerealnose.github.io/AWARE/#dashboard)
+[![1b Foundational learning — Validated · 3a Episodic memory — Passed · 3b Semantic memory — Passed · 3c Catastrophic forgetting — Did not pass · 3d Diversified rehearsal — In progress](docs/mind-progress/figures/research-dashboard.svg?v=c601c14d3a)](https://cerealnose.github.io/AWARE/#dashboard)
 
-[![Practice · 100.0% · 4,800 / 4,800 updates · 4 / 4 runs evaluated · Practice complete · 30 Dec 13:58 UTC](docs/mind-progress/figures/stage3d-progress.svg?v=b41d7baea0)](https://cerealnose.github.io/AWARE/#stage3d)
+[![Formal scoring · 0.0% · 0 / 18,000 updates · 0 / 15 runs evaluated · Training · 30 Dec 13:58 UTC](docs/mind-progress/figures/stage3d-progress.svg?v=8824874fe6)](https://cerealnose.github.io/AWARE/#stage3d)
 
 <!--/dashboard-->
 <!--badges-->
@@ -42,15 +42,58 @@ AWARE tests that question with controlled interventions in language models. A se
 
 ## Stage 3d · Can more varied memories help the agent keep both skills?
 
-Practice · 100.0% · 4,800 / 4,800 updates · 4 / 4 runs evaluated · Practice complete · 30 Dec 13:58 UTC
+The agent practises from saved experiences while learning a world with mirrored controls. What happens if those memories also include moves the agent rarely makes on its own?
 
-All six starting networks are trained. Practice uses seed 21 to compare four approaches over 1,200 updates each. Two versions replace 20% or 40% of moves with random actions while recording experience. This lets the agent revisit situations it rarely encounters when following its usual route.
+### Formal scoring · Seeds 16–20
 
-The comparisons use the agent’s own moves and training in both worlds side by side. To advance, a random-move version must reach 80% in each world. The stronger of the two on its weaker score is the candidate for formal testing.
+![Formal scoring · 0.0% · 0 / 18,000 updates · 0 / 15 runs evaluated · Training · 30 Dec 13:58 UTC](docs/mind-progress/figures/stage3d-progress.svg?v=8824874fe6)
 
-Scoring uses five fresh seeds (16–20) and three methods per seed. The test asks whether varied memories improve retention and reduce how often the agent expects mirrored controls in the original world.
+Each of five networks trains three ways for 1,200 updates each. The bar tracks 18,000 training updates across 15 runs. A run counts as evaluated only when its test results are saved. Refresh GitHub for the latest checkpoint.
 
-The bar counts logged updates in the current phase. Practice and formal scoring have separate totals. A run counts as complete after evaluation. Refresh GitHub to see the latest checkpoint.
+Each cell shows first-world retention / mirrored share after 1,200 updates. A dash means the evaluation is pending. Figures are provisional until reviewed.
+
+| Seed | Own moves | 40% random | Both worlds |
+| --- | ---: | ---: | ---: |
+| 16 | — | — | — |
+| 17 | — | — | — |
+| 18 | — | — | — |
+| 19 | — | — | — |
+| 20 | — | — | — |
+
+### Published pass rules
+
+[Stage 3d protocol · ed02a88](https://github.com/CerealNose/AWARE/blob/ed02a8805a0fd3e4c7880b330860b2468ccf1080/docs/mind/STAGE3D.md) · Committed on 30 December 2026 at 13:56 UTC, before scoring started at 13:58 UTC. Only the 40% random-move store is judged. It must meet all three conditions.
+
+| Rule | Required across the five scored seeds |
+| --- | ---: |
+| N1 · Retention | Mean first-world retention of at least 80%. |
+| N2 · Learning | Mean mirrored share of at least 80%. |
+| N3 · Improvement | For each seed, subtract own-move retention from 40% random-move retention. The lower bound of the paired 95% t interval for the mean difference must exceed zero. |
+
+### Practice results · Seed 21 only
+
+The 40% store retained 87% of first-world energy, up from 75% with the Stage 3c method. Both reached 104% in the mirrored world. The 20% store also cleared both marks, but its weaker score was 81% versus 87% for the 40% store. That comparison selected the 40% store for scoring. Seed 21 is excluded from formal scoring.
+
+| Practice method | First energy | Mirror energy | Kept | Mirrored share | Wrong world |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Own moves | 32.7 | 45.1 | 75% | 104% | 24% |
+| 20% random | 35.2 | 45.6 | 81% | 105% | 19% |
+| 40% random | 37.9 | 45.1 | 87% | 104% | 12% |
+| Both worlds | 46.4 | 43.5 | 107% | 100% | 0% |
+
+Both percentages use the starting first-world energy of 43.5 as their baseline, so a score can exceed 100%. “Wrong world” is the share of first-world test lives where the network expected mirrored controls. Training in both worlds requires continued access to the original world and serves only as a reference.
+
+![Seed 21 retention and mirrored share. Own moves 75% and 104%, 20% random 81% and 105%, 40% random 87% and 104%, both worlds 107% and 100%.](docs/mind-progress/figures/stage3d-practice.svg?v=225563e98f)
+
+### What changed during practice?
+
+![Energy in the original and mirrored worlds for all four practice methods, sampled every 50 updates.](docs/mind-progress/figures/stage3d-practice-curves.svg?v=f07c46dbfe)
+
+The curves use 256 separate lives per checkpoint. The table uses 1,024 test lives. On those tests, the 40% store fell from 91% retention halfway through training to 87% at the end, while its mirrored share rose from 96% to 104%.
+
+### Why this matters
+
+With more varied memories, the agent expected the wrong world in 12% of practice lives, down from 24% with its own moves. The five-seed test asks whether the retention gain holds up. Fewer wrong-world predictions would support one explanation for that gain, but they do not decide the pass.
 
 <!--/stage3d-->
 
