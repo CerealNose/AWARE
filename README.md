@@ -4,7 +4,7 @@
 
 [![1b Foundational learning — Validated · 3a Episodic memory — Passed · 3b Semantic memory — Passed · 3c Catastrophic forgetting — Did not pass · 3d Diversified rehearsal — Practice complete](docs/mind-progress/figures/research-dashboard.svg?v=a73622b73b)](https://cerealnose.github.io/AWARE/#dashboard)
 
-[![Practice · 100.0% · 4,800 / 4,800 updates · 4 / 4 runs evaluated · Practice complete · 30 Dec 13:48 UTC](docs/mind-progress/figures/stage3d-progress.svg?v=34a13852f5)](https://cerealnose.github.io/AWARE/#stage3d)
+[![Practice · 100.0% · 4,800 / 4,800 updates · 4 / 4 runs evaluated · Practice complete · 30 Dec 13:58 UTC](docs/mind-progress/figures/stage3d-progress.svg?v=b41d7baea0)](https://cerealnose.github.io/AWARE/#stage3d)
 
 <!--/dashboard-->
 <!--badges-->
@@ -42,7 +42,7 @@ AWARE tests that question with controlled interventions in language models. A se
 
 ## Stage 3d · Can more varied memories help the agent keep both skills?
 
-Practice · 100.0% · 4,800 / 4,800 updates · 4 / 4 runs evaluated · Practice complete · 30 Dec 13:48 UTC
+Practice · 100.0% · 4,800 / 4,800 updates · 4 / 4 runs evaluated · Practice complete · 30 Dec 13:58 UTC
 
 All six starting networks are trained. Practice uses seed 21 to compare four approaches over 1,200 updates each. Two versions replace 20% or 40% of moves with random actions while recording experience. This lets the agent revisit situations it rarely encounters when following its usual route.
 
