@@ -35,42 +35,80 @@ AWARE tests that question with controlled interventions in language models. A se
 
 **Help test the findings.** [Report a replication or propose a stronger control](https://github.com/CerealNose/AWARE/issues/new). Include the experiment, commit, seed and observed result. Failed replications are especially useful.
 
+<!--stage3d-->
+
+## Stage 3d · Can more varied memories help the agent keep both skills?
+
+![Practice · 12.5% · 600 / 4,800 updates · 0 / 4 runs evaluated · Training · 30 Dec 11:30 UTC](docs/mind-progress/figures/stage3d-progress.svg?v=3978566030)
+
+All six starting networks are trained. Practice uses seed 21 to compare four approaches over 1,200 updates each. Two versions replace 20% or 40% of moves with random actions while recording experience. This lets the agent revisit situations it rarely encounters when following its usual route.
+
+The comparisons use the agent’s own moves and training in both worlds side by side. To advance, a random-move version must reach 80% in each world. The stronger of the two on its weaker score is the candidate for formal testing.
+
+Scoring uses five fresh seeds (16–20) and three methods per seed. The test asks whether varied memories improve retention and reduce how often the agent expects mirrored controls in the original world.
+
+The bar counts logged updates in the current phase. Practice and formal scoring have separate totals. A run counts as complete after evaluation. Refresh GitHub to see the latest checkpoint.
+
+<!--/stage3d-->
+
 <!--stage3c-->
 
-## Stage 3c · Can the agent learn mirrored movement without losing its original skill?
+## Stage 3c · Learning mirrored movement cost the agent its original skill
 
-![Review pending · 100.0% · 5/5 seeds complete · 20/20 runs evaluated · 12,000/12,000 updates · 30 Dec 03:48 UTC](docs/mind-progress/figures/stage3c-progress.svg?v=85f0a1dac3)
+Stage 3c did not pass. After 600 updates with reversed movement controls, rehearsal retained 69% of original energy and earned 64% in the mirrored world. Both means needed to reach 80%. None of the 20 runs reached both marks.
 
-[Published Stage 3c protocol](https://github.com/CerealNose/AWARE/blob/383346e8fd8c753821a2a4704163083dff7b5e40/docs/mind/STAGE3C.md) · 20 runs across five seeds. Each seed tests no protection, rehearsal 0.3, penalty 400 and penalty 40. Only rehearsal is judged. The selection rule chose penalty 400, and the team added 40 after practice. The separate 60-update H8 check is excluded from this bar.
+[Final report](https://github.com/CerealNose/AWARE/blob/5cacadb7fb443656325e89144ad820fc4d494b61/docs/mind/RESULTS_3C.md) · [Published rules](https://github.com/CerealNose/AWARE/blob/5cacadb7fb443656325e89144ad820fc4d494b61/docs/mind/STAGE3C.md) · [Verification code](https://github.com/CerealNose/AWARE/blob/5cacadb7fb443656325e89144ad820fc4d494b61/tools/verify_stage3c.py) · [Verification record](https://github.com/CerealNose/AWARE/blob/5cacadb7fb443656325e89144ad820fc4d494b61/results/mind_stage3c/verify.json)
 
-### Formal evaluations · Review pending
+![Mean original and mirrored energy across five seeds. Only rehearsal earned substantial energy in both worlds.](docs/mind-progress/figures/stage3c-final.svg?v=9273199edc)
 
-| Seed | Method | Original retained | Mirrored performance |
+### Four ways to train
+
+| Training method | Original kept (95% CI) | Mirrored (95% CI) | Both ≥80% |
 | --- | ---: | ---: | ---: |
-| 11 | Penalty 40 | 83.8% | 0.1% |
-| 11 | Penalty 400 | 97.1% | 0.1% |
-| 11 | Rehearsal 0.3 | 71.1% | 59.6% |
-| 11 | Unprotected | 0.1% | 97.8% |
-| 12 | Penalty 40 | 94.2% | 0.1% |
-| 12 | Penalty 400 | 17.7% | 0.1% |
-| 12 | Rehearsal 0.3 | 48.6% | 75.5% |
-| 12 | Unprotected | 0.0% | 99.2% |
-| 13 | Penalty 40 | 94.8% | 0.1% |
-| 13 | Penalty 400 | 97.0% | 0.1% |
-| 13 | Rehearsal 0.3 | 76.0% | 92.8% |
-| 13 | Unprotected | 0.1% | 87.8% |
-| 14 | Penalty 40 | 77.3% | 0.3% |
-| 14 | Penalty 400 | 83.3% | 0.2% |
-| 14 | Rehearsal 0.3 | 73.6% | 4.5% |
-| 14 | Unprotected | 0.0% | 98.0% |
-| 15 | Penalty 40 | 94.4% | 0.1% |
-| 15 | Penalty 400 | 91.4% | 0.1% |
-| 15 | Rehearsal 0.3 | 77.7% | 89.2% |
-| 15 | Unprotected | 0.1% | 91.9% |
+| No protection | 0% (0% to 0%) | 95% (89% to 101%) | 0/5 |
+| Rehearsal 0.3 | 69% (55% to 84%) | 64% (20% to 109%) | 0/5 |
+| Penalty 400 | 77% (35% to 119%) | 0% (0% to 0%) | 0/5 |
+| Penalty 40 | 89% (79% to 99%) | 0% (0% to 0%) | 0/5 |
 
-Each row uses a completed 600-update evaluation. Percentages compare energy in each world with that network’s original energy before training. The final decision requires all five seeds.
+Both scores divide final energy by the same network’s starting energy in the original world. Intervals are 95% t intervals across five seeds and can extend above 100%. Each final evaluation used 1,024 lives. Only rehearsal counted toward the verdict. The team added penalty 40 after practice.
 
-The progress bar tracks formal training updates across five Balanced networks, seeds 11–15. Practice runs are excluded. Completed runs appear after evaluation.
+### Rehearsal by seed
+
+| Rehearsal | Original kept | Mirrored |
+| --- | ---: | ---: |
+| Seed 11 | 71% | 60% |
+| Seed 12 | 49% | 76% |
+| Seed 13 | 76% | 93% |
+| Seed 14 | 74% | 5% |
+| Seed 15 | 78% | 89% |
+
+Seed 15 came closest to both targets. Seed 14 earned just 5% in the mirrored world. The earlier practice run used a different network and reached 84% and 95%.
+
+### When did the original skill slip?
+
+![Original and mirrored energy by update across four methods and five seeds.](docs/mind-progress/figures/stage3c_forgetting_curves.png)
+
+Rehearsal held original energy for roughly 200 updates before it began to fall. The curves sample 256 separate lives every 20 updates, so their endpoints can differ from the final scores by up to five percentage points.
+
+### Independent verification
+
+A separate evaluation script reran the saved networks. All 379 figures agreed and the three decisions matched. Recalculating the ratios and intervals from the published records also reproduced the results. This checks the scoring of the same networks. Independent retraining remains untested.
+
+| Rule | Required | Observed | Result |
+| --- | ---: | ---: | ---: |
+| M1 · Original energy | ≥80% | 69% | Fail |
+| M2 · Mirrored energy | ≥80% | 64% | Fail |
+| M3 · Gain over no protection | Lower limit above zero | +69 points (95% CI +55 to +84) | Pass |
+
+The separate 60-update forgetting test (H8) retained 26% on fresh lives against an 80% target.
+
+### Why this matters
+
+Without protection, the agent learned the new controls and lost nearly all its original energy. Both weight penalties preserved much of the original skill while earning almost nothing in the mirrored world. Rehearsal helped the agent use both sets of controls, but performance varied widely.
+
+With rehearsal, correct choices after a change held at 91% and meal prediction slipped from 94% to 93%. Yet original energy fell from 42.8 to 29.8. Good choices at meals can coexist with fewer rewards over a whole life. These scores alone cannot explain why.
+
+<details><summary>Earlier practice results and graphs</summary>
 
 ### Practice results · One Standard network, seed 11
 
@@ -98,13 +136,7 @@ Rehearsal uses stored examples of earlier behaviour while learning the new contr
 
 The graph samples 256 evaluation lives every 20 updates. The table uses a separate final evaluation over 1,024 lives, so the endpoints can differ.
 
-### Why this matters for Stage 3c
-
-Stage 3b discounted outdated observations. Stage 3c asks whether the network can keep a useful skill while its weights change. The practice selection rule maximised the weaker of the two scores. It selected rehearsal 0.3 and penalty 400. The latter narrowly beat penalty 40 on mirrored energy (0.183% versus 0.178%) despite much worse retention.
-
-Formal success requires rehearsal to average at least 80% in each world. The 95% interval for its paired retention gain over unprotected training must also lie above zero. Penalty runs are comparisons. Practice alone cannot establish a pass.
-
-[View the live website](https://cerealnose.github.io/AWARE/#stage3c) · Reload GitHub for the latest checkpoint.
+</details>
 
 <!--/stage3c-->
 
