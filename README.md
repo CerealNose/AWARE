@@ -99,11 +99,21 @@ Both percentages use the starting first-world energy of 43.5 as their baseline, 
 
 The curves use 256 separate lives per checkpoint. The table uses 1,024 test lives. On those tests, the 40% store fell from 91% retention halfway through training to 87% at the end, while its mirrored share rose from 96% to 104%.
 
-### Why this matters
+### Why Stage 3d matters
 
-Rehearsing a wider range of moves improved retention in every seed. The average gain was 8 percentage points (95% interval 2 to 15). On first-world visits, the share of lives where the agent predicted mirrored controls fell from 15% to 6%.
+The agent had to learn reversed movement controls without losing its original skill. What it practised made a difference. When 40% of the moves in its saved experiences were random, it retained 92% of its original energy, compared with 84% when it rehearsed only its own moves. All five networks improved. The average gain was 8 percentage points (95% confidence interval 2 to 15).
 
-Rehearsing only the agent’s own moves also cleared both targets on average. Training directly in both worlds was less consistent. Seeds 16 and 20 reached only about 1% in the mirrored world. The experiment supplied the timing of the change and the random moves. Whether agents can learn when to discount old evidence remains open.
+The agent also seemed less likely to confuse the two worlds. In the original world, its predictions fit the mirrored controls in 6% of test lives, down from 15%. That offers a possible explanation for the gain, though the experiment did not establish the cause.
+
+Both rehearsal methods cleared the two 80% targets on average. Training directly in both worlds was less consistent. Two of five networks reached only about 1% in the mirrored world. The researchers chose the random moves and told the agent when the controls changed. The agent still had to learn the new skill, but it never had to decide when an old memory had become unreliable.
+
+### What comes next? Learned forgetting
+
+Imagine a berry that has been safe for weeks. After one bad meal, should the agent avoid it? One bad outcome could be a fluke. Several in a row might mean the local rule has changed.
+
+Stage 3b used a fixed rule that halved the weight of old meal evidence every two visits. The proposed next experiment asks whether the agent can learn how much weight to give that evidence from the outcomes it observes.
+
+The plan is to compare a learned rate, the fixed two-visit rule and no decay across regions where the rules stay stable or change at different speeds. The key question is whether the agent can recover faster after a genuine change while still making good choices when the rule stays the same.
 
 <!--/stage3d-->
 
@@ -260,7 +270,7 @@ The difference between correct and shuffled facts shows that matching evidence t
 
 Adaptive forgetting is a proposed follow-up. Can the reader learn when to discount old evidence? Compare a learned rate with fixed decay and no decay in stable regions and in regions that change at different speeds.
 
-Retaining skills after new training (H8) is still unresolved. Stage 3b kept the network weights frozen. A separate test would measure the original skill before and after learning mirrored movements, with equal training budgets for each method.
+Stage 3b kept the network weights frozen. Stages 3c and 3d tested a different question by changing the weights during training and measuring how much of the original movement skill survived.
 
 <!--stage3a-->
 
