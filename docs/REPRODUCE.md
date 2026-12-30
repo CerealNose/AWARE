@@ -42,3 +42,28 @@ python -m aware.exp002.posthoc_compare
 ```
 
 The first needs `report_1.pt`, which training produces. Adapter weights and saved activations are not in the repository.
+
+# Recalculate Stage 3c energy scores
+
+The agent records live on the research branch. Run this Python snippet from the root of a Git clone of AWARE. It reads the published revision directly, so you can leave your working branch and files in place. If Git cannot find the revision, run `git fetch origin artificial-mind` first.
+
+```python
+import json
+import statistics
+import subprocess
+
+revision = "5cacadb7fb443656325e89144ad820fc4d494b61"
+for method in ("none", "rehearsal", "penalty", "penalty_added"):
+    scores = []
+    for seed in range(11, 16):
+        path = f"results/mind_stage3c/{method}_{seed}.json"
+        run = json.loads(subprocess.check_output(["git", "show", f"{revision}:{path}"]))
+        baseline = run["before"]["first"]["energy"]
+        scores.append([run["end"][world]["energy"] / baseline for world in ("first", "mirrored")])
+    kept, mirrored = map(statistics.mean, zip(*scores))
+    print(method, f"{kept:.0%}", f"{mirrored:.0%}")
+```
+
+The columns show original energy retained and mirrored energy earned. Divide by each seed’s starting energy before averaging. Expect 0% and 95% without protection, 69% and 64% with rehearsal, 77% and 0% for penalty 400, and 89% and 0% for penalty 40.
+
+This calculation checks the published means. Repeating the [network evaluation](https://github.com/CerealNose/AWARE/blob/5cacadb7fb443656325e89144ad820fc4d494b61/tools/verify_stage3c.py) also requires saved weights, which are excluded from the repository. See the [full results](https://github.com/CerealNose/AWARE/blob/5cacadb7fb443656325e89144ad820fc4d494b61/docs/mind/RESULTS_3C.md) for intervals and pass rules.
