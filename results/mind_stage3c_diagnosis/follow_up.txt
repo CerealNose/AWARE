@@ -1,0 +1,19 @@
+first world, rehearsal 600: lives grouped by the world its predictions expect after step 40
+  seed 11: expects first: 72% of lives, energy 41.1, bumps 1%; mixed: 4% of lives, energy 3.0, bumps 78%; expects mirrored: 24% of lives, energy 0.1, bumps 87%
+  seed 12: expects first: 54% of lives, energy 40.3, bumps 4%; mixed: 4% of lives, energy 0.8, bumps 85%; expects mirrored: 42% of lives, energy 0.1, bumps 93%
+  seed 13: expects first: 78% of lives, energy 41.4, bumps 1%; mixed: 1% of lives, energy 8.6, bumps 74%; expects mirrored: 20% of lives, energy 0.0, bumps 90%
+  seed 14: expects first: 77% of lives, energy 40.3, bumps 2%; mixed: 7% of lives, energy 8.8, bumps 47%; expects mirrored: 16% of lives, energy 0.5, bumps 66%
+  seed 15: expects first: 77% of lives, energy 45.2, bumps 0%; mixed: 1% of lives, energy 8.8, bumps 60%; expects mirrored: 22% of lives, energy 0.0, bumps 89%
+mirrored world, rehearsal 600: lives grouped by the world its predictions expect after step 40
+  seed 11: expects first: 0% of lives, energy 0.0, bumps 0%; mixed: 12% of lives, energy 26.0, bumps 2%; expects mirrored: 88% of lives, energy 24.8, bumps 3%
+  seed 12: expects first: 0% of lives, energy 0.0, bumps 0%; mixed: 17% of lives, energy 33.8, bumps 2%; expects mirrored: 83% of lives, energy 31.9, bumps 2%
+  seed 13: expects first: 0% of lives, energy 0.0, bumps 0%; mixed: 0% of lives, energy 0.0, bumps 0%; expects mirrored: 100% of lives, energy 39.0, bumps 1%
+  seed 14: expects first: 0% of lives, energy 0.0, bumps 0%; mixed: 34% of lives, energy 2.5, bumps 14%; expects mirrored: 66% of lives, energy 1.2, bumps 61%
+  seed 15: expects first: 0% of lives, energy 0.0, bumps 0%; mixed: 0% of lives, energy 0.0, bumps 0%; expects mirrored: 100% of lives, energy 40.9, bumps 1%
+
+hand-over at step 40, mean of five networks (energy and share of moves into a wall, by slice of life)
+  steps 21-40: before 4.44 energy, 0.2% bumps; own 3.13 energy, 24.1% bumps; handed_over 4.46 energy, 0.2% bumps
+  steps 41-60: before 4.42 energy, 0.2% bumps; own 3.16 energy, 25.3% bumps; handed_over 4.31 energy, 1.5% bumps
+  steps 61-80: before 4.12 energy, 0.2% bumps; own 2.97 energy, 25.6% bumps; handed_over 3.97 energy, 2.2% bumps
+  steps 81-100: before 4.09 energy, 0.2% bumps; own 2.88 energy, 25.8% bumps; handed_over 3.95 energy, 2.4% bumps
+  steps 181-200: before 4.52 energy, 0.3% bumps; own 3.20 energy, 26.6% bumps; handed_over 4.36 energy, 2.6% bumps

@@ -1,0 +1,95 @@
+seed 11 done after 29 s
+seed 12 done after 54 s
+seed 13 done after 80 s
+seed 14 done after 105 s
+seed 15 done after 135 s
+
+first world, mean of five networks                    before    rehearsal 60   rehearsal 600
+  energy                                            42.732          42.102          30.164
+  meals                                             52.422          52.127          37.430
+  right                                              0.877           0.872           0.870
+  entropy                                            0.160           0.193           0.260
+  bumps                                              0.002           0.003           0.248
+  stays                                              0.000           0.000           0.003
+  reverses                                           0.072           0.071           0.059
+  good_in_view                                       0.631           0.629           0.548
+  steps_closer                                       0.926           0.919           0.762
+  expects mirrored, steps 1-1                        0.086           0.539           0.732
+  expects mirrored, steps 2-3                        0.048           0.320           0.541
+  expects mirrored, steps 4-10                       0.056           0.187           0.378
+  expects mirrored, steps 11-50                      0.049           0.121           0.346
+  expects mirrored, steps 51-200                     0.047           0.111           0.337
+  energy, steps 1-20                                 3.912           3.751           2.631
+  energy, steps 21-40                                4.439           4.369           3.129
+  energy, steps 41-60                                4.424           4.398           3.158
+  energy, steps 61-80                                4.124           4.073           2.971
+  energy, steps 81-100                               4.085           4.001           2.881
+  energy, steps 101-120                              4.115           4.135           2.907
+  energy, steps 121-140                              4.110           4.076           2.920
+  energy, steps 141-160                              4.473           4.405           3.166
+  energy, steps 161-180                              4.530           4.441           3.203
+  energy, steps 181-200                              4.520           4.452           3.199
+  share good, steps 1-20                             0.821           0.815           0.795
+  share good, steps 21-40                            0.894           0.888           0.889
+  share good, steps 41-60                            0.894           0.890           0.890
+  share good, steps 61-80                            0.851           0.848           0.852
+  share good, steps 81-100                           0.847           0.843           0.840
+  share good, steps 101-120                          0.858           0.855           0.851
+  share good, steps 121-140                          0.862           0.856           0.858
+  share good, steps 141-160                          0.909           0.901           0.898
+  share good, steps 161-180                          0.915           0.910           0.913
+  share good, steps 181-200                          0.920           0.913           0.918
+
+mirrored world, mean of five networks                    before    rehearsal 60   rehearsal 600
+  energy                                             0.034           0.038          27.727
+  meals                                              0.168           0.187          38.105
+  right                                              0.489           0.479           0.763
+  entropy                                            0.365           0.200           0.406
+  bumps                                              0.877           0.931           0.105
+  stays                                              0.000           0.000           0.009
+  reverses                                           0.055           0.027           0.060
+  good_in_view                                       0.364           0.347           0.579
+  steps_closer                                       0.053           0.032           0.730
+  expects mirrored, steps 1-1                        0.086           0.539           0.732
+  expects mirrored, steps 2-3                        0.034           0.657           0.800
+  expects mirrored, steps 4-10                       0.026           0.840           0.849
+  expects mirrored, steps 11-50                      0.023           0.962           0.862
+  expects mirrored, steps 51-200                     0.028           0.987           0.879
+  energy, steps 1-20                                 0.020           0.028           2.151
+  energy, steps 21-40                                0.005           0.007           2.994
+  energy, steps 41-60                                0.001           0.003           2.954
+  energy, steps 61-80                                0.002          -0.000           2.709
+  energy, steps 81-100                               0.002          -0.000           2.667
+  energy, steps 101-120                              0.001           0.000           2.732
+  energy, steps 121-140                              0.001           0.000           2.693
+  energy, steps 141-160                              0.001          -0.000           2.906
+  energy, steps 161-180                              0.001           0.000           2.961
+  energy, steps 181-200                              0.001           0.000           2.962
+  share good, steps 1-20                             0.516           0.486           0.697
+  share good, steps 21-40                            0.411           0.505           0.784
+  share good, steps 41-60                            0.457           0.606           0.778
+  share good, steps 61-80                            0.507           0.330           0.737
+  share good, steps 81-100                           0.448           0.383           0.733
+  share good, steps 101-120                          0.298           0.267           0.753
+  share good, steps 121-140                          0.449           0.410           0.757
+  share good, steps 141-160                          0.502           0.200           0.796
+  share good, steps 161-180                          0.413           0.086           0.810
+  share good, steps 181-200                          0.472           0.133           0.804
+
+first world, energy lost by rehearsal 600, split exactly into its two parts
+  seed 11: 42.0 -> 29.8 = lost 12.2: fewer meals 11.7, worse choices 0.4 | meals 52.4 -> 37.8, share good 0.867 -> 0.859
+  seed 12: 42.4 -> 22.0 = lost 20.4: fewer meals 20.0, worse choices 0.4 | meals 52.3 -> 27.7, share good 0.874 -> 0.863
+  seed 13: 41.9 -> 32.5 = lost 9.4: fewer meals 9.0, worse choices 0.4 | meals 52.5 -> 41.2, share good 0.865 -> 0.859
+  seed 14: 41.9 -> 31.6 = lost 10.3: fewer meals 9.8, worse choices 0.5 | meals 52.6 -> 40.2, share good 0.864 -> 0.856
+  seed 15: 45.6 -> 34.9 = lost 10.6: fewer meals 10.5, worse choices 0.1 | meals 52.3 -> 40.2, share good 0.914 -> 0.912
+
+first world, energy when the action chances are sharpened (temperature 1, 0.5, likeliest only)
+  before            42.7    43.3    43.3
+  rehearsal 600     30.2    32.4    33.9
+
+same states, before against rehearsal 600
+  seed 11: divergence 0.181, entropy_old 0.163, entropy_new 0.204, likeliest_differs 0.077, of_those_the_mirror_move 0.288
+  seed 12: divergence 0.093, entropy_old 0.159, entropy_new 0.189, likeliest_differs 0.056, of_those_the_mirror_move 0.272
+  seed 13: divergence 0.102, entropy_old 0.164, entropy_new 0.185, likeliest_differs 0.052, of_those_the_mirror_move 0.261
+  seed 14: divergence 0.031, entropy_old 0.153, entropy_new 0.186, likeliest_differs 0.038, of_those_the_mirror_move 0.179
+  seed 15: divergence 0.209, entropy_old 0.162, entropy_new 0.187, likeliest_differs 0.065, of_those_the_mirror_move 0.308

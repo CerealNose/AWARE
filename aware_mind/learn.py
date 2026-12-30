@@ -83,14 +83,15 @@ def pulls(core, B, weights, hp):
     return dict(size_act=float(g[0].norm()), size_view=float(g[1].norm()), size_outcome=float(g[2].norm()), act_view=cos(g[0], g[1]), act_outcome=cos(g[0], g[2]))
 
 
-def train(variant, seed, device="cpu", rules=TRAIN, hp=None, log=None, keep=None, core=None, extra=None):
+def train(variant, seed, device="cpu", rules=TRAIN, hp=None, log=None, keep=None, core=None, extra=None, make=Valley):
     """Returns the trained core and its history. `log` receives one record per update. Give `core` to continue from existing weights.
-    `extra(core, update, part)` adds a loss to each step of learning (stage 3c); without it nothing here differs."""
+    `extra(core, update, part)` adds a loss to each step of learning (stage 3c) and `make` builds the worlds (stage 3d mixes two);
+    without them nothing here differs."""
     see, feel, memory, own = VARIANTS[variant]
     weights, hp = (see, feel), {**HYPER, **own, **(hp or {})}
     torch.manual_seed(seed)
     core = (core or Core(hp["width"], hp["state"], memory).to(device)).train()  # a core that has been measured is in evaluation mode, which the GPU cannot learn in
-    world, rng = Valley(hp["worlds"], rules, seed=10_000 + seed, device=device), torch.Generator(device=device).manual_seed(20_000 + seed)
+    world, rng = make(hp["worlds"], rules, seed=10_000 + seed, device=device), torch.Generator(device=device).manual_seed(20_000 + seed)
     opt, hist, t0 = torch.optim.Adam(core.parameters(), lr=hp["lr"], eps=1e-5), [], time.time()
     for u in range(hp["updates"]):
         for g in opt.param_groups: g["lr"] = hp["lr"] * (1 - .9 * u / hp["updates"])

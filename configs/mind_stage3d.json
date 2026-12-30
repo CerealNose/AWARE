@@ -1,0 +1,21 @@
+{
+  "stage": "3d",
+  "seeds": [16, 17, 18, 19, 20],
+  "practice_seed": 21,
+  "test_seed": 2000000,
+  "practice_test_seed": 1900000,
+  "curve_seed": 1950000,
+  "lives": 1024,
+  "curve_lives": 256,
+  "curve_every": 50,
+  "network_updates": 600,
+  "updates": 1200,
+  "middle": 600,
+  "worlds": 256,
+  "lr": 0.0003,
+  "store_lives": 1024,
+  "rehearsal_strength": 0.3,
+  "practice_shares": [0.2, 0.4],
+  "share": 0.4,
+  "criteria": {"kept": 0.8, "mirrored": 0.8}
+}

@@ -1,0 +1,200 @@
+09:48:15 card before starting: NVIDIA GeForce RTX 3060, 2% busy, 1280 MB in use
+09:48:15 stage 3d networks on NVIDIA GeForce RTX 3060, torch 2.14.1+cu126; files [('configs/mind_stage3d.json', '1d479002d573'), ('aware_mind/world.py', 'e4035e2e343e'), ('aware_mind/core.py', '8281ce8f59e7'), ('aware_mind/learn.py', '40aa241c5326'), ('aware_mind/evaluate.py', '128195b2c77d'), ('aware_mind/baselines.py', '84f6cf276701'), ('aware_mind/stage3.py', '90a8443823df'), ('aware_mind/stage3c.py', '1490abac9eb8'), ('aware_mind/stage3d.py', '126ffd52af46')]
+09:50:47 network 21: update 100, energy 19.6
+09:51:21 card before starting: NVIDIA GeForce RTX 3060, 0% busy, 1349 MB in use
+09:51:21 stage 3d networks on NVIDIA GeForce RTX 3060, torch 2.14.1+cu126; files [('configs/mind_stage3d.json', '1d479002d573'), ('aware_mind/world.py', 'e4035e2e343e'), ('aware_mind/core.py', '8281ce8f59e7'), ('aware_mind/learn.py', '40aa241c5326'), ('aware_mind/evaluate.py', '128195b2c77d'), ('aware_mind/baselines.py', '84f6cf276701'), ('aware_mind/stage3.py', '90a8443823df'), ('aware_mind/stage3c.py', '1490abac9eb8'), ('aware_mind/stage3d.py', '74953f06d980')]
+09:53:40 network 21: update 100, energy 19.6
+09:56:00 network 21: update 200, energy 33.5
+09:58:17 network 21: update 300, energy 37.8
+10:00:35 network 21: update 400, energy 41.1
+10:02:50 network 21: update 500, energy 43.0
+10:05:04 network 21: update 600, energy 43.8
+10:05:05 network 21 done in 13.7 min: first-world energy 43.5
+10:07:18 network 16: update 100, energy 18.0
+10:09:25 network 16: update 200, energy 27.4
+10:11:34 network 16: update 300, energy 38.8
+10:13:46 network 16: update 400, energy 40.6
+10:15:53 network 16: update 500, energy 42.1
+10:18:01 network 16: update 600, energy 42.8
+10:18:03 network 16 done in 12.9 min: first-world energy 43.0
+10:20:11 network 17: update 100, energy 19.2
+10:22:24 network 17: update 200, energy 35.1
+10:24:32 network 17: update 300, energy 39.3
+10:26:40 network 17: update 400, energy 40.1
+10:28:48 network 17: update 500, energy 41.5
+10:30:54 network 17: update 600, energy 41.8
+10:30:55 network 17 done in 12.9 min: first-world energy 41.6
+10:33:03 network 18: update 100, energy 18.9
+10:35:10 network 18: update 200, energy 33.0
+10:37:17 network 18: update 300, energy 38.7
+10:39:25 network 18: update 400, energy 40.4
+10:41:32 network 18: update 500, energy 41.3
+10:43:39 network 18: update 600, energy 42.4
+10:43:40 network 18 done in 12.7 min: first-world energy 42.9
+10:45:47 network 19: update 100, energy 18.4
+10:48:06 network 19: update 200, energy 31.6
+10:50:26 network 19: update 300, energy 38.4
+10:52:45 network 19: update 400, energy 40.5
+10:55:14 network 19: update 500, energy 41.9
+10:57:36 network 19: update 600, energy 42.2
+10:57:37 network 19 done in 13.9 min: first-world energy 42.1
+10:59:56 network 20: update 100, energy 17.8
+11:02:16 network 20: update 200, energy 28.0
+11:04:40 network 20: update 300, energy 37.8
+11:06:56 network 20: update 400, energy 40.4
+11:09:13 network 20: update 500, energy 41.9
+11:11:31 network 20: update 600, energy 41.8
+11:11:32 network 20 done in 13.9 min: first-world energy 42.2
+11:11:32 networks finished
+11:11:35 card before starting: NVIDIA GeForce RTX 3060, 0% busy, 1273 MB in use
+11:11:35 stage 3d practice on NVIDIA GeForce RTX 3060, torch 2.14.1+cu126; files [('configs/mind_stage3d.json', '1d479002d573'), ('aware_mind/world.py', 'e4035e2e343e'), ('aware_mind/core.py', '8281ce8f59e7'), ('aware_mind/learn.py', '40aa241c5326'), ('aware_mind/evaluate.py', '128195b2c77d'), ('aware_mind/baselines.py', '84f6cf276701'), ('aware_mind/stage3.py', '90a8443823df'), ('aware_mind/stage3c.py', '1490abac9eb8'), ('aware_mind/stage3d.py', '74953f06d980')]
+11:17:43 practice_store_0: update 200, first-world energy 42.1, mirrored 0.1
+11:24:18 practice_store_0: update 400, first-world energy 19.6, mirrored 34.4
+11:30:56 practice_store_0: update 600, first-world energy 32.0, mirrored 41.5
+11:37:41 practice_store_0: update 800, first-world energy 34.0, mirrored 43.2
+11:44:13 practice_store_0: update 1000, first-world energy 34.3, mirrored 44.0
+11:50:54 practice_store_0: update 1200, first-world energy 35.2, mirrored 44.9
+11:51:02 practice_store_0 done in 39.4 min: first world 43.5 -> 32.7, mirrored 45.1, wrong-world lives 24%
+11:57:26 practice_store_0.2: update 200, first-world energy 42.9, mirrored 0.1
+12:04:16 practice_store_0.2: update 400, first-world energy 35.7, mirrored 35.7
+12:11:24 practice_store_0.2: update 600, first-world energy 37.9, mirrored 42.8
+12:18:44 practice_store_0.2: update 800, first-world energy 37.4, mirrored 44.8
+12:25:18 practice_store_0.2: update 1000, first-world energy 36.7, mirrored 44.2
+12:32:30 practice_store_0.2: update 1200, first-world energy 35.3, mirrored 45.8
+12:32:37 practice_store_0.2 done in 41.6 min: first world 43.5 -> 35.2, mirrored 45.6, wrong-world lives 19%
+12:38:49 practice_store_0.4: update 200, first-world energy 42.5, mirrored 0.2
+12:45:57 practice_store_0.4: update 400, first-world energy 39.7, mirrored 36.5
+12:53:21 practice_store_0.4: update 600, first-world energy 39.5, mirrored 41.3
+13:00:48 practice_store_0.4: update 800, first-world energy 39.2, mirrored 43.3
+13:07:41 practice_store_0.4: update 1000, first-world energy 38.1, mirrored 44.3
+13:14:32 practice_store_0.4: update 1200, first-world energy 38.9, mirrored 44.8
+13:14:40 practice_store_0.4 done in 42.0 min: first world 43.5 -> 37.9, mirrored 45.1, wrong-world lives 12%
+13:20:29 practice_both: update 200, first-world energy 43.0, mirrored 0.2
+13:26:18 practice_both: update 400, first-world energy 44.2, mirrored 4.9
+13:32:19 practice_both: update 600, first-world energy 43.0, mirrored 36.9
+13:37:57 practice_both: update 800, first-world energy 44.4, mirrored 41.9
+13:43:24 practice_both: update 1000, first-world energy 45.4, mirrored 42.9
+13:48:52 practice_both: update 1200, first-world energy 46.2, mirrored 43.1
+13:48:59 practice_both done in 34.3 min: first world 43.5 -> 46.4, mirrored 43.5, wrong-world lives 0%
+13:48:59 practice, 0: kept 75%, mirrored 104% of the old first-world energy (at 600 updates 71% and 96%); wrong-world lives 24%; 39 min on NVIDIA GeForce RTX 3060
+13:48:59 practice, 0.2: kept 81%, mirrored 105% of the old first-world energy (at 600 updates 87% and 99%); wrong-world lives 19%; 42 min on NVIDIA GeForce RTX 3060
+13:48:59 practice, 0.4: kept 87%, mirrored 104% of the old first-world energy (at 600 updates 91% and 96%); wrong-world lives 12%; 42 min on NVIDIA GeForce RTX 3060
+13:48:59 practice, both: kept 107%, mirrored 100% of the old first-world energy (at 600 updates 98% and 85%); wrong-world lives 0%; 34 min on NVIDIA GeForce RTX 3060
+13:48:59 practice: a pass is possible; chosen share 0.4
+13:48:59 practice finished
+13:58:09 card before starting: NVIDIA GeForce RTX 3060, 2% busy, 1379 MB in use
+13:58:09 stage 3d on NVIDIA GeForce RTX 3060, torch 2.14.1+cu126; files [('configs/mind_stage3d.json', '441efc39d2c5'), ('aware_mind/world.py', 'e4035e2e343e'), ('aware_mind/core.py', '8281ce8f59e7'), ('aware_mind/learn.py', '40aa241c5326'), ('aware_mind/evaluate.py', '128195b2c77d'), ('aware_mind/baselines.py', '84f6cf276701'), ('aware_mind/stage3.py', '90a8443823df'), ('aware_mind/stage3c.py', '1490abac9eb8'), ('aware_mind/stage3d.py', '74953f06d980')]
+14:04:25 narrow_16: update 200, first-world energy 38.5, mirrored 0.2
+14:10:30 narrow_16: update 400, first-world energy 29.1, mirrored 10.9
+14:16:50 narrow_16: update 600, first-world energy 34.4, mirrored 34.8
+14:23:19 narrow_16: update 800, first-world energy 36.5, mirrored 37.7
+14:29:37 narrow_16: update 1000, first-world energy 35.6, mirrored 38.9
+14:35:53 narrow_16: update 1200, first-world energy 35.4, mirrored 39.4
+14:36:00 narrow_16 done in 37.8 min: first world 43.4 -> 33.6, mirrored 39.3, wrong-world lives 20%
+14:41:59 wider_16: update 200, first-world energy 42.0, mirrored 0.1
+14:48:12 wider_16: update 400, first-world energy 39.9, mirrored 31.6
+14:54:36 wider_16: update 600, first-world energy 39.4, mirrored 36.8
+15:00:59 wider_16: update 800, first-world energy 41.8, mirrored 40.8
+15:07:17 wider_16: update 1000, first-world energy 40.0, mirrored 43.9
+15:13:35 wider_16: update 1200, first-world energy 40.1, mirrored 44.7
+15:13:42 wider_16 done in 37.7 min: first world 43.4 -> 40.9, mirrored 44.8, wrong-world lives 4%
+15:19:05 both_16: update 200, first-world energy 42.6, mirrored 0.1
+15:24:25 both_16: update 400, first-world energy 43.2, mirrored 0.1
+15:29:42 both_16: update 600, first-world energy 43.6, mirrored 0.2
+15:35:08 both_16: update 800, first-world energy 44.8, mirrored 0.3
+15:40:27 both_16: update 1000, first-world energy 45.2, mirrored 0.3
+15:45:46 both_16: update 1200, first-world energy 45.5, mirrored 0.3
+15:45:53 both_16 done in 32.2 min: first world 43.4 -> 46.1, mirrored 0.4, wrong-world lives 0%
+15:51:54 narrow_17: update 200, first-world energy 32.7, mirrored 3.0
+15:58:10 narrow_17: update 400, first-world energy 35.3, mirrored 39.8
+16:04:27 narrow_17: update 600, first-world energy 34.9, mirrored 43.1
+16:10:51 narrow_17: update 800, first-world energy 35.2, mirrored 43.9
+16:17:06 narrow_17: update 1000, first-world energy 35.7, mirrored 45.4
+16:23:29 narrow_17: update 1200, first-world energy 35.1, mirrored 45.3
+16:23:37 narrow_17 done in 37.7 min: first world 41.6 -> 34.9, mirrored 44.7, wrong-world lives 15%
+16:29:49 wider_17: update 200, first-world energy 39.1, mirrored 1.6
+16:36:28 wider_17: update 400, first-world energy 38.7, mirrored 39.3
+16:42:52 wider_17: update 600, first-world energy 39.7, mirrored 41.5
+16:49:26 wider_17: update 800, first-world energy 38.9, mirrored 43.0
+16:55:53 wider_17: update 1000, first-world energy 38.5, mirrored 43.5
+17:02:35 wider_17: update 1200, first-world energy 36.9, mirrored 44.6
+17:02:43 wider_17 done in 39.1 min: first world 41.6 -> 38.3, mirrored 44.1, wrong-world lives 7%
+17:08:41 both_17: update 200, first-world energy 41.4, mirrored 12.6
+17:13:59 both_17: update 400, first-world energy 39.4, mirrored 38.1
+17:19:11 both_17: update 600, first-world energy 41.0, mirrored 40.8
+17:24:41 both_17: update 800, first-world energy 43.0, mirrored 42.2
+17:30:03 both_17: update 1000, first-world energy 43.4, mirrored 43.4
+17:35:16 both_17: update 1200, first-world energy 44.8, mirrored 43.5
+17:35:23 both_17 done in 32.7 min: first world 41.6 -> 43.4, mirrored 43.4, wrong-world lives 0%
+17:41:41 narrow_18: update 200, first-world energy 29.8, mirrored 14.9
+17:48:01 narrow_18: update 400, first-world energy 37.3, mirrored 41.2
+17:54:21 narrow_18: update 600, first-world energy 40.0, mirrored 42.2
+18:01:09 narrow_18: update 800, first-world energy 37.0, mirrored 44.3
+18:07:31 narrow_18: update 1000, first-world energy 38.5, mirrored 45.5
+18:13:57 narrow_18: update 1200, first-world energy 36.1, mirrored 46.2
+18:14:04 narrow_18 done in 38.7 min: first world 42.7 -> 36.3, mirrored 45.7, wrong-world lives 15%
+18:20:19 wider_18: update 200, first-world energy 38.0, mirrored 12.0
+18:26:39 wider_18: update 400, first-world energy 39.3, mirrored 40.2
+18:32:57 wider_18: update 600, first-world energy 39.5, mirrored 42.8
+18:39:48 wider_18: update 800, first-world energy 38.6, mirrored 44.3
+18:46:26 wider_18: update 1000, first-world energy 37.9, mirrored 45.1
+18:53:02 wider_18: update 1200, first-world energy 37.2, mirrored 44.8
+18:53:10 wider_18 done in 39.1 min: first world 42.7 -> 39.1, mirrored 45.1, wrong-world lives 7%
+18:58:56 both_18: update 200, first-world energy 42.8, mirrored 3.3
+19:04:19 both_18: update 400, first-world energy 44.4, mirrored 41.1
+19:09:44 both_18: update 600, first-world energy 45.7, mirrored 43.5
+19:15:44 both_18: update 800, first-world energy 46.3, mirrored 44.7
+19:21:15 both_18: update 1000, first-world energy 47.1, mirrored 44.7
+19:26:43 both_18: update 1200, first-world energy 47.6, mirrored 46.0
+19:26:50 both_18 done in 33.7 min: first world 42.7 -> 47.4, mirrored 45.6, wrong-world lives 0%
+19:33:09 narrow_19: update 200, first-world energy 40.5, mirrored 0.0
+19:40:03 narrow_19: update 400, first-world energy 34.2, mirrored 36.2
+19:46:58 narrow_19: update 600, first-world energy 37.5, mirrored 41.7
+19:54:07 narrow_19: update 800, first-world energy 37.8, mirrored 44.2
+20:00:43 narrow_19: update 1000, first-world energy 38.5, mirrored 44.9
+20:07:08 narrow_19: update 1200, first-world energy 37.9, mirrored 45.9
+20:07:15 narrow_19 done in 40.4 min: first world 41.8 -> 37.2, mirrored 45.7, wrong-world lives 11%
+20:13:24 wider_19: update 200, first-world energy 40.2, mirrored 0.3
+20:19:51 wider_19: update 400, first-world energy 40.7, mirrored 38.2
+20:26:19 wider_19: update 600, first-world energy 39.8, mirrored 43.1
+20:32:47 wider_19: update 800, first-world energy 40.1, mirrored 44.2
+20:39:03 wider_19: update 1000, first-world energy 40.2, mirrored 44.4
+20:45:22 wider_19: update 1200, first-world energy 39.8, mirrored 45.3
+20:45:29 wider_19 done in 38.2 min: first world 41.8 -> 38.4, mirrored 45.5, wrong-world lives 7%
+20:50:50 both_19: update 200, first-world energy 42.8, mirrored 0.3
+20:56:03 both_19: update 400, first-world energy 43.1, mirrored 35.6
+21:01:14 both_19: update 600, first-world energy 44.4, mirrored 41.5
+21:06:33 both_19: update 800, first-world energy 45.4, mirrored 43.6
+21:12:39 both_19: update 1000, first-world energy 45.8, mirrored 44.8
+21:20:56 both_19: update 1200, first-world energy 47.1, mirrored 45.1
+21:21:07 both_19 done in 35.6 min: first world 41.8 -> 46.8, mirrored 45.5, wrong-world lives 0%
+21:28:07 narrow_20: update 200, first-world energy 40.8, mirrored 0.1
+21:34:27 narrow_20: update 400, first-world energy 31.8, mirrored 28.9
+21:40:44 narrow_20: update 600, first-world energy 37.2, mirrored 35.2
+21:47:12 narrow_20: update 800, first-world energy 34.0, mirrored 38.1
+21:53:34 narrow_20: update 1000, first-world energy 36.6, mirrored 38.5
+21:59:54 narrow_20: update 1200, first-world energy 35.1, mirrored 39.0
+22:00:01 narrow_20 done in 38.9 min: first world 42.1 -> 35.7, mirrored 39.3, wrong-world lives 14%
+22:06:08 wider_20: update 200, first-world energy 41.5, mirrored 0.0
+22:12:52 wider_20: update 400, first-world energy 37.9, mirrored 29.5
+22:19:23 wider_20: update 600, first-world energy 39.7, mirrored 40.5
+22:25:52 wider_20: update 800, first-world energy 38.8, mirrored 43.5
+22:32:13 wider_20: update 1000, first-world energy 39.8, mirrored 43.7
+22:38:35 wider_20: update 1200, first-world energy 39.6, mirrored 44.8
+22:38:42 wider_20 done in 38.7 min: first world 42.1 -> 38.9, mirrored 45.2, wrong-world lives 6%
+22:44:06 both_20: update 200, first-world energy 42.0, mirrored 0.1
+22:49:23 both_20: update 400, first-world energy 42.9, mirrored 0.2
+22:54:51 both_20: update 600, first-world energy 43.1, mirrored 0.4
+23:01:02 both_20: update 800, first-world energy 42.8, mirrored 0.5
+23:06:24 both_20: update 1000, first-world energy 43.2, mirrored 0.6
+23:11:37 both_20: update 1200, first-world energy 43.5, mirrored 0.6
+23:11:43 both_20 done in 33.0 min: first world 42.1 -> 43.9, mirrored 0.6, wrong-world lives 0%
+23:11:43 N1: PASS with random moves stored, rehearsal keeps at least 80% of its first-world energy: 92% [91%, 94%]
+23:11:43 N2: PASS and earns at least 80% of that energy in the mirrored world: 106% [103%, 109%]
+23:11:43 N3: PASS and keeps more than with its own moves stored (95% interval of the difference above zero): 8% [2%, 15%]
+23:11:43 own moves: first world kept 84%, mirrored world 101%, wrong-world lives in the first world 15% (at 600 updates: kept 86%, mirrored 93%)
+23:11:43 random moves: first world kept 92%, mirrored world 106%, wrong-world lives in the first world 6% (at 600 updates: kept 94%, mirrored 96%)
+23:11:43 both worlds: first world kept 108%, mirrored world 64%, wrong-world lives in the first world 0% (at 600 updates: kept 103%, mirrored 60%)
+23:11:43 prediction (fewer first-world lives expect mirrored moves with random moves stored): held, difference -9% [-15%, -3%]
+23:11:43 all three criteria passed: True
+23:11:43 stage 3d finished

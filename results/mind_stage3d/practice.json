@@ -1,0 +1,47 @@
+{
+ "network": 21,
+ "rows": [
+  {
+   "arm": "0",
+   "kept": 0.750168267073499,
+   "mirrored": 1.0363120344610965,
+   "kept_middle": 0.710894732118819,
+   "mirrored_middle": 0.9596944269945257,
+   "wrong": 0.2421875,
+   "minutes": 39.43399242957433,
+   "card": "NVIDIA GeForce RTX 3060"
+  },
+  {
+   "arm": "0.2",
+   "kept": 0.8096114152382662,
+   "mirrored": 1.046968949116037,
+   "kept_middle": 0.8672036255945437,
+   "mirrored_middle": 0.985181279727183,
+   "wrong": 0.1865234375,
+   "minutes": 41.5543639977773,
+   "card": "NVIDIA GeForce RTX 3060"
+  },
+  {
+   "arm": "0.4",
+   "kept": 0.8695705824284304,
+   "mirrored": 1.035156600556403,
+   "kept_middle": 0.9092479583595082,
+   "mirrored_middle": 0.9639011038320021,
+   "wrong": 0.1162109375,
+   "minutes": 42.03329666852951,
+   "card": "NVIDIA GeForce RTX 3060"
+  },
+  {
+   "arm": "both",
+   "kept": 1.0659158215920308,
+   "mirrored": 0.9989230907296061,
+   "kept_middle": 0.9842502019204882,
+   "mirrored_middle": 0.8520820245894284,
+   "wrong": 0.0009765625,
+   "minutes": 34.320501772562665,
+   "card": "NVIDIA GeForce RTX 3060"
+  }
+ ],
+ "chosen": 0.4,
+ "pass_possible": true
+}

@@ -1,0 +1,8 @@
+{
+ "figures": 768,
+ "agree": 768,
+ "rules_match": true,
+ "share_follows_practice": true,
+ "different": [],
+ "device": "cuda"
+}
