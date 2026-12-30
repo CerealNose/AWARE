@@ -4,7 +4,7 @@
 
 [![1b Foundational learning — Validated · 3a Episodic memory — Passed · 3b Semantic memory — Passed · 3c Catastrophic forgetting — Did not pass · 3d Diversified rehearsal — In progress](docs/mind-progress/figures/research-dashboard.svg?v=c601c14d3a)](https://cerealnose.github.io/AWARE/#dashboard)
 
-[![Formal scoring · 86.7% · 15,600 / 18,000 updates · 12 / 15 runs evaluated · Training · 30 Dec 21:59 UTC](docs/mind-progress/figures/stage3d-progress.svg?v=b63411e029)](https://cerealnose.github.io/AWARE/#stage3d)
+[![Formal scoring · 86.7% · 15,600 / 18,000 updates · 13 / 15 runs evaluated · Training · 30 Dec 22:00 UTC](docs/mind-progress/figures/stage3d-progress.svg?v=a3949f9439)](https://cerealnose.github.io/AWARE/#stage3d)
 
 <!--/dashboard-->
 <!--badges-->
@@ -46,7 +46,7 @@ The agent practises from saved experiences while learning a world with mirrored 
 
 ### Formal scoring · Seeds 16–20
 
-![Formal scoring · 86.7% · 15,600 / 18,000 updates · 12 / 15 runs evaluated · Training · 30 Dec 21:59 UTC](docs/mind-progress/figures/stage3d-progress.svg?v=b63411e029)
+![Formal scoring · 86.7% · 15,600 / 18,000 updates · 13 / 15 runs evaluated · Training · 30 Dec 22:00 UTC](docs/mind-progress/figures/stage3d-progress.svg?v=a3949f9439)
 
 Each of five networks trains three ways for 1,200 updates each. The bar tracks 18,000 training updates across 15 runs. A run counts as evaluated only when its test results are saved. Refresh GitHub for the latest checkpoint.
 
@@ -58,7 +58,7 @@ Each cell shows first-world retention / mirrored share after 1,200 updates. A da
 | 17 | 83.9% / 107.6% | 92.2% / 106.1% | 104.3% / 104.3% |
 | 18 | 84.9% / 106.9% | 91.6% / 105.4% | 111.0% / 106.7% |
 | 19 | 88.8% / 109.2% | 91.8% / 108.8% | 112.0% / 108.8% |
-| 20 | — | — | — |
+| 20 | 84.7% / 93.2% | — | — |
 
 ### Published pass rules
 
