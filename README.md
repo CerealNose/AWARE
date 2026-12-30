@@ -1,10 +1,13 @@
 ![AWARE — Open research into introspection, memory and adaptation](docs/assets/aware.svg)
 
+<!--dashboard-->
+
+[![1b Foundational learning — Validated · 3a Episodic memory — Passed · 3b Semantic memory — Passed · 3c Catastrophic forgetting — Did not pass · 3d Diversified rehearsal — In progress](docs/mind-progress/figures/research-dashboard.svg?v=c601c14d3a)](https://cerealnose.github.io/AWARE/#dashboard)
+
+[![Practice · 16.7% · 800 / 4,800 updates · 0 / 4 runs evaluated · Training · 30 Dec 11:37 UTC](docs/mind-progress/figures/stage3d-progress.svg?v=22bcd86f5d)](https://cerealnose.github.io/AWARE/#stage3d)
+
+<!--/dashboard-->
 <!--badges-->
-
-[![Stage 1b · 15/15 complete · B · Balanced · seed 11 · Complete · Prediction A 78.8% · B 85.3% · Adaptation A 92.0% · B 90.8%](docs/badges/overview.svg?v=3175f5eaa8)](https://cerealnose.github.io/AWARE/#stage1b)
-
-29 Dec 2026 · Balanced (B) validated · Five matched seeds · All 15 models independently checked.
 
 <details>
 <summary>Project details and research links</summary>
@@ -39,7 +42,7 @@ AWARE tests that question with controlled interventions in language models. A se
 
 ## Stage 3d · Can more varied memories help the agent keep both skills?
 
-![Practice · 16.7% · 800 / 4,800 updates · 0 / 4 runs evaluated · Training · 30 Dec 11:37 UTC](docs/mind-progress/figures/stage3d-progress.svg?v=22bcd86f5d)
+Practice · 16.7% · 800 / 4,800 updates · 0 / 4 runs evaluated · Training · 30 Dec 11:37 UTC
 
 All six starting networks are trained. Practice uses seed 21 to compare four approaches over 1,200 updates each. Two versions replace 20% or 40% of moves with random actions while recording experience. This lets the agent revisit situations it rarely encounters when following its usual route.
 
@@ -294,6 +297,10 @@ On returning to a familiar place, AWARE could use a past experience to choose it
 ## AWARE-Mind: experimental cognitive agent
 
 ### Stage 1b · Balanced passed all required checks
+
+[![Stage 1b · 15/15 complete · B · Balanced · seed 11 · Complete · Prediction A 78.8% · B 85.3% · Adaptation A 92.0% · B 90.8%](docs/badges/overview.svg?v=3175f5eaa8)](https://cerealnose.github.io/AWARE/#stage1b)
+
+29 Dec 2026 · Balanced (B) validated · Five matched seeds · All 15 models independently checked.
 
 **Final results · 29 December 2026 · 15 of 15 runs complete**
 
