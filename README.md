@@ -2,7 +2,7 @@
 
 <!--dashboard-->
 
-[![Combined memory passed all five criteria](docs/memory/combined.svg)](https://cerealnose.github.io/AWARE/#combined-memory)
+[![Research dashboard. Combined memory passed. Odd places stopped on the first try and met all six practice targets on the second.](docs/mind-progress/figures/research-dashboard.svg?v=60c4034110)](https://cerealnose.github.io/AWARE/#dashboard)
 
 <!--/dashboard-->
 <!--badges-->
@@ -43,6 +43,8 @@ AWARE tests that question with controlled interventions in language models. A se
 Before tasting a berry, the agent can recall meals from this particular place or use facts gathered across the region. Each of five frozen networks ran 64 individuals for 256 visits each. Every individual built its own memory from what it ate.
 
 ### Combined memory · Scored results
+
+[![Combined memory passed all five criteria](docs/memory/combined.svg)](https://cerealnose.github.io/AWARE/#combined-memory)
 
 | Memory available | Returns | New places | Energy, first 50 steps |
 | --- | --- | --- | --- |
@@ -135,9 +137,7 @@ Regional claims
 
 </details>
 
-<details><summary>Earlier results from Stage 1b to Stage 3f</summary>
-
-[![1b Foundational learning — Validated · 3a Episodic memory — Passed · 3b Semantic memory — Passed · 3c Catastrophic forgetting — Did not pass · 3d Diversified rehearsal — Passed · 3e and 3f — Stopped early](docs/mind-progress/figures/research-dashboard.svg?v=fafb2b1de9)](https://cerealnose.github.io/AWARE/#dashboard)
+<details><summary>Stage 3d scoring record</summary>
 
 [![Formal scoring · 100.0% · 18,000 / 18,000 updates · 15 / 15 runs evaluated · Passed · 30 Dec 23:11 UTC](docs/mind-progress/figures/stage3d-progress.svg?v=4871fa9e10)](https://cerealnose.github.io/AWARE/#stage3d)
 
