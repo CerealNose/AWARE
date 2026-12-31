@@ -7,7 +7,7 @@ import torch
 from aware_mind import language, learn, life
 from aware_mind.core import Core
 from aware_mind.memory import Reader, save_reader
-from aware_mind.semantic import NO_SWAP, ClaimReader, Claims, good
+from aware_mind.semantic import NO_SWAP, ClaimReader, good
 from aware_mind.semantic import load_reader as load_fact_reader
 from aware_mind.semantic import save_reader as save_fact_reader
 from aware_mind.memory import load_reader
