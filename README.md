@@ -2,9 +2,7 @@
 
 <!--dashboard-->
 
-[![1b Foundational learning — Validated · 3a Episodic memory — Passed · 3b Semantic memory — Passed · 3c Catastrophic forgetting — Did not pass · 3d Diversified rehearsal — Passed · 3e and 3f — Stopped early](docs/mind-progress/figures/research-dashboard.svg?v=fafb2b1de9)](https://cerealnose.github.io/AWARE/#dashboard)
-
-[![Formal scoring · 100.0% · 18,000 / 18,000 updates · 15 / 15 runs evaluated · Passed · 30 Dec 23:11 UTC](docs/mind-progress/figures/stage3d-progress.svg?v=4871fa9e10)](https://cerealnose.github.io/AWARE/#stage3d)
+[![Combined memory passed all five criteria](docs/memory/combined.svg)](https://cerealnose.github.io/AWARE/#combined-memory)
 
 <!--/dashboard-->
 <!--badges-->
@@ -37,6 +35,113 @@ In a five-sentence task, a language model located a signal removal **68.5%** of 
 AWARE tests that question with controlled interventions in language models. A separate project, AWARE-Mind, studies how an agent learns when its environment changes. Neither track establishes consciousness or subjective experience.
 
 **Help test the findings.** [Report a replication or propose a stronger control](https://github.com/CerealNose/AWARE/issues/new). Include the experiment, commit, seed and observed result. Failed replications are especially useful.
+
+## When should AWARE trust a place over a regional rule?
+
+31 December 2026 · Combined memory passed all five formal criteria. The first odd-places design stopped in practice. Its replacement met all six practice targets and still needs a formal score.
+
+Before tasting a berry, the agent can recall meals from this particular place or use facts gathered across the region. Each of five frozen networks ran 64 individuals for 256 visits each. Every individual built its own memory from what it ate.
+
+### Combined memory · Scored results
+
+| Memory available | Returns | New places | Energy, first 50 steps |
+| --- | --- | --- | --- |
+| Both | 84.6% | 84.7% | 10.87 |
+| Regional facts | 84.9% | 84.7% | 10.85 |
+| Place history | 84.0% | 50.2% | 10.73 |
+
+The 80% target applied to the mean first-meal accuracy. With both memories, the 95% intervals across networks were 80.1–89.1% on returns and 79.2–90.1% at new places. The pooled controls scored 50.0% with no memory and 49.8% with the wrong records. Early energy rose by 0.30 over no memory (95% interval +0.24 to +0.35).
+
+Old meals could mislead the agent. On returns during visits 13–16 after a rule reversal, both memories scored just 37.0% against 84.0% for regional facts alone. A simple counting rule reached 100% on the original task using the same records.
+
+[Combined study](https://github.com/CerealNose/AWARE/blob/0a7b243c46a00b5eccfe6f8eaf328cef2b115721/docs/mind/RESULTS_TOGETHER.md) · [Published rules](https://github.com/CerealNose/AWARE/blob/0a7b243c46a00b5eccfe6f8eaf328cef2b115721/docs/mind/TOGETHER.md)
+
+### Odd places · Two practice rounds
+
+One in eight places breaks the regional rule and keeps its berry when the rule flips. An unseen exception is unpredictable, so the new-place target covers only places that follow the rule. Return visits include exceptions.
+
+| First-meal measure | Target | First design | Retrained reader |
+| --- | --- | --- | --- |
+| Returns | ≥80% | 66.3% | 82.5% |
+| New, rule-following | ≥80% | 59.2% | 81.0% |
+| No memory | 45–55% | 50.0% | 49.9% |
+| Wrong memory | 45–55% | 49.7% | 51.2% |
+| Gain over facts on returns | Lower 95% bound > 0 | +8.2 pts (lower +6.8) | +8.5 pts (lower +7.6) |
+| Gain over app after reversal¹ | ≥20 pts | +14.9 pts | +25.3 pts |
+| Criteria met | 6 of 6 | 3 of 6 | 6 of 6 |
+
+¹ Return visits in the final four visits of the 16-visit reversal test. Each column reports its own practice round. Neither column is a formal result.
+
+The first design changed how the agent chose between memories and slowed forgetting. It missed both accuracy targets and the reversal target. A counting rule still got 98.8% of returns right. That prompted Stage 3g, which retrained only the component that turns regional facts into the agent’s starting state.
+
+[![Familiar exceptions in practice. Both 81.3%, facts alone 20.1%.](docs/memory/exceptions.svg)](docs/memory/exceptions.svg)
+
+### Why this matters
+
+When every place followed its region, remembering individual places added no measurable benefit. At familiar exceptions, both memories beat regional facts alone by 61.2 percentage points in the second practice round. The rules for choosing and forgetting are still programmed.
+
+There is a trade-off. The retrained system beat the current app at new rule-following places (81.0% versus 66.9%) but trailed on returns (82.5% versus 84.6%). Both accuracy intervals extend below 80%, and individual networks missed the target.
+
+### What happens next
+
+The published protocol calls for one scored round on unused seeds starting at 8,700,000. All six criteria must pass before the app changes. The current app already uses both memories with the earlier reader.
+
+[First practice report](https://github.com/CerealNose/AWARE/blob/0a7b243c46a00b5eccfe6f8eaf328cef2b115721/docs/mind/RESULTS_CHOOSER.md) · [Retraining, practice and formal protocol](https://github.com/CerealNose/AWARE/blob/0a7b243c46a00b5eccfe6f8eaf328cef2b115721/docs/mind/CHOOSER2.md)
+
+### Inside the app · Both memories enabled
+
+Across 100 visits the app matched the study code on starting states, actions, energy and all 5,223 stored meals. Restarting mid-visit reproduced the uninterrupted run. The screens show one individual’s journal in a world without reversals. Its counts are separate from the study scores.
+
+[![How the agent started this visit and its first-meal history](docs/memory/17-own-memory.png)](docs/memory/17-own-memory.png)
+
+<details><summary>View nine more laboratory screens</summary>
+
+
+Dashboard
+
+[![Dashboard](docs/memory/01-dashboard.png)](docs/memory/01-dashboard.png)
+
+Communication
+
+[![Communication](docs/memory/02-communication.png)](docs/memory/02-communication.png)
+
+Neural activity
+
+[![Neural activity](docs/memory/03-neural-activity.png)](docs/memory/03-neural-activity.png)
+
+Virtual environment
+
+[![Virtual environment](docs/memory/04-virtual-environment.png)](docs/memory/04-virtual-environment.png)
+
+Experiment results
+
+[![Experiment results](docs/memory/11-experiment-results.png)](docs/memory/11-experiment-results.png)
+
+Language settings
+
+[![Language settings](docs/memory/13-language-settings.png)](docs/memory/13-language-settings.png)
+
+System controls
+
+[![System controls](docs/memory/14-system-controls.png)](docs/memory/14-system-controls.png)
+
+Place memory
+
+[![Place memory](docs/memory/15-memory.png)](docs/memory/15-memory.png)
+
+Regional claims
+
+[![Regional claims](docs/memory/16-claims.png)](docs/memory/16-claims.png)
+
+</details>
+
+<details><summary>Earlier results from Stage 1b to Stage 3f</summary>
+
+[![1b Foundational learning — Validated · 3a Episodic memory — Passed · 3b Semantic memory — Passed · 3c Catastrophic forgetting — Did not pass · 3d Diversified rehearsal — Passed · 3e and 3f — Stopped early](docs/mind-progress/figures/research-dashboard.svg?v=fafb2b1de9)](https://cerealnose.github.io/AWARE/#dashboard)
+
+[![Formal scoring · 100.0% · 18,000 / 18,000 updates · 15 / 15 runs evaluated · Passed · 30 Dec 23:11 UTC](docs/mind-progress/figures/stage3d-progress.svg?v=4871fa9e10)](https://cerealnose.github.io/AWARE/#stage3d)
+
+</details>
 
 <!--stage3ef-->
 ## Stages 3e and 3f · When should old evidence count less?
@@ -88,9 +193,9 @@ Stage 3d showed that varied practice helped preserve an old skill. These checks 
 
 The observer that could only forget also knew the possible rules and how noisy meals were. Its gain cannot be attributed entirely to forgetting, and it sets no hard ceiling on what a learned method could do.
 
-### What happens next?
+### An alternative considered after Stage 3f
 
-The 3f plan is closed. A possible next experiment would separate recognising that a change occurred from predicting what replaced the old rule. For example, compare two agents given the same meals, one that discounts old evidence and one that can infer a berry swap. This is an open research question. No new scored round has been announced.
+The 3f plan is closed. A possible next experiment would separate recognising that a change occurred from predicting what replaced the old rule. For example, compare two agents given the same meals, one that discounts old evidence and one that can infer a berry swap. This is an open research question. The odd-places study addresses a separate question about exceptions.
 
 [Published stop record](https://github.com/CerealNose/AWARE/blob/70cdf0be8fcfc7102d3fda7afbdf159949298574/docs/mind/STOPS_3E_3F.md) · [3e data](https://github.com/CerealNose/AWARE/blob/70cdf0be8fcfc7102d3fda7afbdf159949298574/results/mind_stage3e/feasibility.json) · [3e exploratory check](https://github.com/CerealNose/AWARE/blob/70cdf0be8fcfc7102d3fda7afbdf159949298574/results/mind_stage3e/headroom.json) · [3f data](https://github.com/CerealNose/AWARE/blob/70cdf0be8fcfc7102d3fda7afbdf159949298574/results/mind_stage3f/check.json)
 <!--/stage3ef-->
