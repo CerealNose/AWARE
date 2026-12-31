@@ -1,0 +1,44 @@
+09:46:29 card before starting: NVIDIA GeForce RTX 3060, 10% busy, 969 MB in use
+09:46:29 chooser, practice, on NVIDIA GeForce RTX 3060, torch 2.14.1+cu126; files [('configs/mind_chooser.json', '50d3e061147c'), ('aware_mind/world.py', 'e4035e2e343e'), ('aware_mind/core.py', '8281ce8f59e7'), ('aware_mind/learn.py', '40aa241c5326'), ('aware_mind/memory.py', '7002388b0509'), ('aware_mind/semantic.py', '4f200e84d2af'), ('aware_mind/together.py', '8155174b9db8'), ('aware_mind/chooser_run.py', '16e8fe41f869')]
+09:52:13 seed 11 done in 5.7 min: first meal right with both memories 63.6% on returns, 54.9% at new places; facts only 56.0% on returns; none 50.3%; wrong 49.4%
+09:58:05 seed 12 done in 5.9 min: first meal right with both memories 62.3% on returns, 55.6% at new places; facts only 53.8% on returns; none 50.3%; wrong 50.1%
+10:03:57 seed 13 done in 5.9 min: first meal right with both memories 72.4% on returns, 65.5% at new places; facts only 64.9% on returns; none 50.0%; wrong 50.0%
+10:09:40 seed 14 done in 5.7 min: first meal right with both memories 71.3% on returns, 68.9% at new places; facts only 64.1% on returns; none 49.5%; wrong 50.2%
+10:15:22 seed 15 done in 5.7 min: first meal right with both memories 61.6% on returns, 51.2% at new places; facts only 51.6% on returns; none 50.0%; wrong 48.9%
+10:17:27 seed 11 reloaded: 147456 figures, largest difference 0
+10:19:16 seed 12 reloaded: 147456 figures, largest difference 0
+10:21:07 seed 13 reloaded: 147456 figures, largest difference 0
+10:22:49 seed 14 reloaded: 147456 figures, largest difference 0
+10:24:32 seed 15 reloaded: 147456 figures, largest difference 0
+10:24:33 P1 first meal right on return visits: FAIL 66.3% [59.8%, 72.7%]
+10:24:33 P2 first meal right at new places that follow the rule: FAIL 59.2% [49.8%, 68.6%]
+10:24:33 P3 first meal right with no memory: PASS 50.0% [49.6%, 50.4%]
+10:24:33 P4 first meal right with the wrong memory: PASS 49.7% [49.1%, 50.4%]
+10:24:33 P5 return visits, both memories minus region facts alone: PASS +8.2 points [+6.8, +9.6]
+10:24:33 P6 returns, visits 13 to 16 after the reversal, new chooser minus today's: FAIL +14.9 points [+11.3, +18.5]
+10:24:33 both: first meal right 66.3% on returns (81.4% at odd places), 59.2% at new places; energy 43.70 a visit, 10.41 in the first 50 steps
+10:24:33 today: first meal right 84.1% on returns (83.2% at odd places), 67.2% at new places; energy 43.81 a visit, 10.68 in the first 50 steps
+10:24:33 facts: first meal right 58.1% on returns (43.5% at odd places), 59.5% at new places; energy 43.60 a visit, 10.32 in the first 50 steps
+10:24:33 place: first meal right 83.6% on returns (83.1% at odd places), 50.2% at new places; energy 43.75 a visit, 10.75 in the first 50 steps
+10:24:33 none: first meal right 49.9% on returns (50.6% at odd places), 50.1% at new places; energy 43.57 a visit, 10.57 in the first 50 steps
+10:24:33 wrong: first meal right 49.5% on returns (49.1% at odd places), 49.9% at new places; energy 43.25 a visit, 10.17 in the first 50 steps
+10:24:33 a plain rule reading the same memory, returns: right 98.8%, says something in 100.0%
+10:24:33 a plain rule reading the same memory, new: right 97.1%, says something in 100.0%
+10:24:33 a plain rule reading the same memory, returns_odd: right 96.3%, says something in 100.0%
+10:24:33 a plain rule reading the same memory, returns_usual: right 99.1%, says something in 100.0%
+10:24:33 a plain rule reading the same memory, new_odd: right 1.7%, says something in 100.0%
+10:24:33 a plain rule reading the same memory, all: right 91.9%, says something in 100.0%
+10:24:33 the new chooser, returns: by the place 24.5%, by the region 75.5%, blank 0.0%
+10:24:33 the new chooser, new: by the place 0.0%, by the region 100.0%, blank 0.0%
+10:24:33 the new chooser, returns_odd: by the place 95.8%, by the region 4.2%, blank 0.0%
+10:24:33 the new chooser, returns_usual: by the place 14.1%, by the region 85.9%, blank 0.0%
+10:24:33 the new chooser, new_odd: by the place 0.0%, by the region 100.0%, blank 0.0%
+10:24:33 the new chooser, all: by the place 12.3%, by the region 87.7%, blank 0.0%
+10:24:33 both memories, by earlier visits to the region: 51.0% 55.5% 61.0% 61.9% 58.2% 61.6% 62.9% 60.0% 59.6% 60.9% 55.9% 56.6% 55.5% 53.7% 54.0% 53.8%
+10:24:33 after the reversal, both, in blocks of 4 visits to a region: returns 49.7% 55.9% 57.1% 57.3%; new 46.3% 49.6% 50.2% 51.8%
+10:24:33 after the reversal, today, in blocks of 4 visits to a region: returns 26.9% 34.0% 38.4% 42.5%; new 44.3% 54.6% 65.2% 73.1%
+10:24:33 after the reversal, facts, in blocks of 4 visits to a region: returns 45.1% 49.8% 50.4% 52.5%; new 46.2% 49.7% 50.4% 51.5%
+10:24:33 after the reversal, place, in blocks of 4 visits to a region: returns 27.2% 33.3% 38.8% 42.7%; new 51.4% 49.7% 50.7% 48.9%
+10:24:33 restart check: largest difference 0.0
+10:24:33 all pass marks met: False
+10:24:33 practice finished

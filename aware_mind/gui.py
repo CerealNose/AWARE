@@ -86,6 +86,11 @@ def table(heads, stretch=0):
     return t
 
 
+def fix(t, widths):
+    """Set these columns' widths by hand: sizing to contents cut the words off on Windows."""
+    for i, width in widths.items(): t.horizontalHeader().setSectionResizeMode(i, W.QHeaderView.Fixed); t.setColumnWidth(i, width)
+
+
 def fill(t, rows, colours=None):
     t.setRowCount(len(rows))
     for i, r in enumerate(rows):
@@ -200,7 +205,7 @@ class Window(W.QMainWindow):
         for i, (t, x, n) in enumerate((("State", s.d_state, "of this individual"), ("Lived", s.d_steps, "steps since birth"), ("Meals that fed it", s.d_meals, "in the last 200 steps"), ("Next view foreseen", s.d_hit, "cells right, last 200 steps"))): g.addWidget(pane(t, x, label(n, "dim")), 0, i)
         s.d_energy = chart("energy since birth", "step"); s.d_line = s.d_energy.plot(pen=pg.mkPen(OK, width=2)); g.addWidget(pane("Energy", s.d_energy), 1, 0, 1, 2)
         s.d_parts = table(["Part", "Status", "Note"], 2); s.shown_parts = None
-        for i, width in ((0, 290), (1, 100)): s.d_parts.horizontalHeader().setSectionResizeMode(i, W.QHeaderView.Fixed); s.d_parts.setColumnWidth(i, width)  # sized by hand: sizing to contents cut the words off on Windows
+        fix(s.d_parts, {0: 290, 1: 100})
         s.fill_parts(); g.addWidget(pane("Cognitive parts", s.d_parts), 1, 2, 2, 2)
         s.d_info, s.d_hw = label("", "", True), label("", "", True); g.addWidget(pane("Individual", s.d_info), 2, 0); g.addWidget(pane("Computer", s.d_hw), 2, 1); g.setRowStretch(1, 3); g.setRowStretch(2, 2)
         for c in range(4): g.setColumnStretch(c, 1)
@@ -256,7 +261,7 @@ class Window(W.QMainWindow):
         g.addWidget(pane("Training: energy per life", lines(chart("energy", "million steps"), ["score"], [""], [OK])), 1, 0)
         g.addWidget(pane("Training: prediction loss", lines(chart("cross-entropy", "million steps", True), ["see", "feel"], ["next view", "outcome"], [GUESS, A])), 1, 1)
         g.addWidget(pane("Training: gradient size before clipping", lines(chart("norm", "million steps"), ["grad"], [""], [SEEN])), 1, 2)
-        t = table(["Weights", "Count", "Size now"], 0); fill(t, [(n, f"{p.numel():,}", f"{float(p.detach().norm()):.2f}") for n, p in c.named_parameters() if p.ndim > 1]); g.addWidget(pane("Network", t, note=f"{c.parameters_count():,} weights in all. They were trained before this life and do not change now."), 0, 2)
+        t = table(["Weights", "Count", "Size now"], 0); fix(t, {1: 96, 2: 96}); fill(t, [(n, f"{p.numel():,}", f"{float(p.detach().norm()):.2f}") for n, p in c.named_parameters() if p.ndim > 1]); g.addWidget(pane("Network", t, note=f"{c.parameters_count():,} weights in all. They were trained before this life and do not change now."), 0, 2)
         for k in range(3): g.setColumnStretch(k, 1)
         return g
 
@@ -280,6 +285,7 @@ class Window(W.QMainWindow):
         for h in D["hypotheses"]: by.setdefault((h["id"], h["claim"], h["needed"]), {})[h["config"]] = h
         t = table(["", "Claim", "Needed", *names], 2); t.horizontalHeader().setSectionResizeMode(1, W.QHeaderView.Stretch)
         for k in range(4): t.horizontalHeader().setSectionResizeMode(3 + k, W.QHeaderView.Stretch)
+        fix(t, {0: 56})
         fill(t, [(*k, *(f"{v[n]['result']}\n{v[n]['found'].replace('; ', chr(10))}" for n in names)) for k, v in by.items()], {(i, 3 + j): OK if v[n]["result"] == "pass" else BAD for i, v in enumerate(by.values()) for j, n in enumerate(names)}); t.verticalHeader().setSectionResizeMode(W.QHeaderView.ResizeToContents)
         core = s.mind.training  # the table is stage 1's; a later core must not be labelled with a stage 1 name
         living = f" The core living in this laboratory is from stage 1b, version {core['version']}, seed {core['seed']}; the results on this screen are stage 1's." if "version" in core else f" Configuration living in this laboratory: {D['individual']['variant']}, seed {D['individual']['seed']}{'' if D['chosen'] else ' (none was validated)'}."

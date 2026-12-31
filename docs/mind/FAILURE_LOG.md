@@ -51,3 +51,9 @@
 **25. The chooser did harm after a rule reversal.** It prefers a place's old meals, so in visits 13 to 16 after the reversal, returns were right 37.0% of the time with both memories and 84.0% with facts only. Stated before scoring, reported without a pass mark and not changed. [Results](RESULTS_TOGETHER.md).
 
 **26. No test built the program's window.** A layout edit left an indentation error that stopped the program opening, and every test still passed; only the screenshot run caught it. A test that opens the window on every page was added. An earlier screenshot run had shown a sentence that stopped being true once the agent visits places (that the good berry can change without warning), corrected before anything was published.
+
+**27. A new chooser for places that break their region's rule failed in practice.** It came with slower forgetting, and missed three of six marks: 66.3% on returns, 59.2% at new places, and +14.9 points after a reversal where +20 was needed. It was not scored or retuned. A plain rule reading the same memory was right 98.8% on returns, so the loss is in turning the memory into a starting state. [Results](RESULTS_CHOOSER.md).
+
+**28. A setting was chosen from a simulation that left out the trained reader.** Half-life 8 was proposed because counting alone said new places needed it. With the reader, new places did worse (59.2% against 67.2% at half-life 2, on the same practice lives). The plan noted the risk, and it was not tested before the setting was proposed.
+
+**29. Two table columns were cut off on Windows** in published screenshots: the network's weight counts and the claim numbers of stage 1. Both were given fixed widths. The longest text in the "Needed" column is still shortened.

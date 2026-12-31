@@ -104,3 +104,63 @@ def test_copies_start_alike():
     assert w.good[:3].tolist() == [2, 3, 2]
     for _ in range(3): obs, r, ate, over = w.step(torch.zeros(12, dtype=torch.long))
     assert obs.shape[0] == 12 and not over
+
+
+def test_odd_places_keep_their_own_berry_through_a_reversal():
+    C_odd = dict(C, odd_one_in=8)
+    j = journey(6, C_odd, 5)
+    assert not journey(6, C, 5)["odd"].any()
+    for who in range(6):
+        for region in (who * 2, who * 2 + 1):
+            at = j["region"][:, who] == region
+            rows = {}
+            for v in at.nonzero()[:, 0].tolist():
+                rows.setdefault(int(j["place"][v, who]), []).append(v)
+            odd = [p for p, vs in rows.items() if j["odd"][vs[0], who]]
+            assert len(rows) == 24 and len(odd) == 3  # one in eight of each set of eight
+            # one trait, and for each of its values one berry, fits every place that is not odd, before the reversal
+            usual = [vs for p, vs in rows.items() if p not in odd]
+            before = [(v, j["traits"][v, who].tolist(), int(j["good"][v, who])) for vs in usual for v in vs if j["phase"][v, who] != REVERSED]
+            trait = [t for t in range(3) if len({(x[t], g) for _, x, g in before}) == 2]
+            assert trait
+            rule = {x[trait[0]]: g for _, x, g in before}
+            for p, vs in rows.items():
+                goods = [int(j["good"][v, who]) for v in vs]
+                phases = [int(j["phase"][v, who]) for v in vs]
+                value = int(j["traits"][vs[0], who, trait[0]])
+                assert all(bool(j["odd"][v, who]) == (p in odd) for v in vs)
+                if p in odd:
+                    assert len(set(goods)) == 1  # its own, whatever the region does
+                    said = 5 - rule[value] if phases[0] == REVERSED else rule[value]
+                    assert goods[0] == 5 - said  # the berry the rule did not give it when it was drawn
+                else: assert all(g == (5 - rule[value] if ph == REVERSED else rule[value]) for g, ph in zip(goods, phases))
+    assert torch.equal(journey(6, C_odd, 5)["good"], j["good"])
+
+
+def region_with_a_rule(memory, recall):
+    """Four places of one region where trait 0 decides: value 0 has berry 2, value 1 has berry 3."""
+    for visit, traits in enumerate(([0, 0, 0], [1, 1, 0], [0, 1, 1], [1, 0, 1])):
+        memory.add(*one_meal(visit, 0, traits, berry=2 if traits[0] == 0 else 3, visit=visit), visit)
+
+
+def test_a_place_that_agreed_with_its_region_goes_by_the_region_and_one_that_did_not_by_itself():
+    today, new = readers(), readers()
+    new.by_agreement = True
+    memory = Memory(1)
+    region_with_a_rule(memory, new)
+    memory.add(*one_meal(10, 0, [0, 0, 1], berry=2, visit=4), 4)  # as its region said
+    memory.add(*one_meal(11, 0, [1, 1, 1], berry=2, visit=5), 5)  # the region said 3
+    assert int(ask(new, memory, 10, 0, [0, 0, 1])[1]) == FACTS
+    _, route, says = ask(new, memory, 11, 0, [1, 1, 1])
+    assert int(route) == PLACE and int(says) == 2
+    assert int(ask(today, memory, 10, 0, [0, 0, 1])[1]) == PLACE  # today's chooser never leaves a place it knows
+    assert int(ask(new, memory, 0, 0, [0, 0, 0])[1]) == PLACE  # the region said nothing when it was first visited
+    assert int(ask(new, memory, 10, 0, [0, 0, 1], use_facts=False)[1]) == PLACE
+    assert int(ask(new, memory, 11, 0, [1, 1, 1], use_place=False)[1]) == FACTS
+    for visit in range(6, 26):  # the region's rule is reversed and new places show it
+        traits = [visit % 2, visit // 2 % 2, visit // 4 % 2]
+        memory.add(*one_meal(visit + 20, 0, traits, berry=3 if traits[0] == 0 else 2, visit=visit), visit)
+    _, route, says = ask(new, memory, 10, 0, [0, 0, 1])
+    assert int(route) == FACTS and int(says) == 3  # not what it last showed, but what its region shows now
+    _, route, says = ask(new, memory, 11, 0, [1, 1, 1])
+    assert int(route) == PLACE and int(says) == 2  # it kept its own

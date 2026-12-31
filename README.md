@@ -1,6 +1,6 @@
 # AWARE
 
-> **Development branch `artificial-mind`.** Two separate lines of work live here. The published research on self-monitoring in language models (release v0.1.0) is unchanged and starts at [Language model research](#language-model-research). This first part describes **AWARE-Mind**, a new experiment whose first stage, a follow-up to it, two memory studies and a test of both memories together have finished. The program now uses both memories.
+> **Development branch `artificial-mind`.** Two separate lines of work live here. The published research on self-monitoring in language models (release v0.1.0) is unchanged and starts at [Language model research](#language-model-research). This first part describes **AWARE-Mind**, a new experiment whose first stage, a follow-up to it, two memory studies and a test of both memories together have finished. The program now uses both memories. A follow-up on how it chooses between them failed in practice and was stopped.
 
 ## AWARE-Mind
 
@@ -17,6 +17,10 @@ More screens: [dashboard](docs/screenshots_together/01-dashboard.png), [neural a
 ### Both memories together, in brief
 
 Does one individual that fills its own memory still choose well? **All five pass marks were met on the one scored round.** The first meal was right 84.6% of the time [80.1, 89.1] on return visits and 84.7% [79.2, 90.1] at new places, and 50.0% with no memory. **Place memory added nothing**: facts about the region alone did as well, and after a rule reversal preferring a place's old meals did harm. A plain counting rule reading the same memory was right 100% of the time. What to remember and forget is programmed, not learned. [Full results](docs/mind/RESULTS_TOGETHER.md) and [rules](docs/mind/TOGETHER.md).
+
+### Odd places and a new chooser, in brief
+
+Can place memory earn its keep if some places break their region's rule? **Practice missed three of six pass marks, so the experiment stopped before scoring.** The new design, a new chooser with slower forgetting, was right 66.3% of the time on returns, against 84.1% for the one in use. A plain rule reading the same memory was right 98.8%, so what failed is turning region facts into a starting state. The program is unchanged. These are practice figures. [Results](docs/mind/RESULTS_CHOOSER.md) and [design](docs/mind/CHOOSER.md).
 
 ### Stages 3e and 3f in brief
 
