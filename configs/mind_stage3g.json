@@ -1,0 +1,20 @@
+{
+  "stage": "3g",
+  "first_seed": 11,
+  "seeds": [11, 12, 13, 14, 15],
+  "network": "results/mind_stage1b/B_{seed}.pt",
+  "earlier_reader": "results/mind_stage3b/reader_{seed}.pt",
+  "regions": 64,
+  "visited": 16,
+  "new": 16,
+  "odd_one_in": 8,
+  "half_life": 8,
+  "report_half_life": 2,
+  "updates": 900,
+  "worlds": 256,
+  "early_steps": 50,
+  "check_seed": 8900000,
+  "criteria": {
+    "first_meal_right": 0.8
+  }
+}

@@ -1,0 +1,211 @@
+11:03:29 card before starting: NVIDIA GeForce RTX 4060, 0% busy, 0 MB in use
+11:03:29 stage 3g on NVIDIA GeForce RTX 3060, torch 2.14.1+cu126; files [('configs/mind_stage3g.json', '810dcf6fb2e6'), ('aware_mind/world.py', 'e4035e2e343e'), ('aware_mind/core.py', '8281ce8f59e7'), ('aware_mind/learn.py', '40aa241c5326'), ('aware_mind/semantic.py', '4f200e84d2af'), ('aware_mind/stage3.py', '90a8443823df'), ('aware_mind/stage3b.py', '971ad1be0b98'), ('aware_mind/together.py', '8155174b9db8'), ('aware_mind/stage3g.py', '9d4d64190e97')]
+11:04:32 seed 11: update 25, first meal right 54%, energy 42.8
+11:05:29 seed 11: update 50, first meal right 77%, energy 43.4
+11:06:27 seed 11: update 75, first meal right 85%, energy 43.5
+11:07:22 seed 11: update 100, first meal right 80%, energy 43.8
+11:08:19 seed 11: update 125, first meal right 81%, energy 43.3
+11:09:17 seed 11: update 150, first meal right 83%, energy 43.0
+11:10:12 seed 11: update 175, first meal right 81%, energy 44.3
+11:11:00 seed 11: update 200, first meal right 84%, energy 43.8
+11:11:50 seed 11: update 225, first meal right 79%, energy 42.9
+11:12:40 seed 11: update 250, first meal right 79%, energy 44.3
+11:13:30 seed 11: update 275, first meal right 84%, energy 43.2
+11:14:19 seed 11: update 300, first meal right 84%, energy 43.4
+11:15:08 seed 11: update 325, first meal right 83%, energy 44.2
+11:15:56 seed 11: update 350, first meal right 82%, energy 43.2
+11:16:45 seed 11: update 375, first meal right 86%, energy 43.6
+11:17:33 seed 11: update 400, first meal right 82%, energy 44.1
+11:18:21 seed 11: update 425, first meal right 78%, energy 43.7
+11:19:09 seed 11: update 450, first meal right 82%, energy 43.1
+11:19:57 seed 11: update 475, first meal right 81%, energy 43.5
+11:20:45 seed 11: update 500, first meal right 82%, energy 43.5
+11:21:34 seed 11: update 525, first meal right 86%, energy 43.3
+11:22:21 seed 11: update 550, first meal right 79%, energy 42.8
+11:23:09 seed 11: update 575, first meal right 85%, energy 43.5
+11:23:57 seed 11: update 600, first meal right 80%, energy 43.2
+11:24:45 seed 11: update 625, first meal right 80%, energy 43.9
+11:25:33 seed 11: update 650, first meal right 88%, energy 43.4
+11:26:20 seed 11: update 675, first meal right 81%, energy 43.7
+11:27:08 seed 11: update 700, first meal right 83%, energy 43.9
+11:27:54 seed 11: update 725, first meal right 84%, energy 43.5
+11:28:40 seed 11: update 750, first meal right 81%, energy 43.6
+11:29:27 seed 11: update 775, first meal right 80%, energy 43.5
+11:30:13 seed 11: update 800, first meal right 88%, energy 43.5
+11:31:00 seed 11: update 825, first meal right 83%, energy 43.9
+11:31:48 seed 11: update 850, first meal right 84%, energy 43.8
+11:32:35 seed 11: update 875, first meal right 84%, energy 43.9
+11:33:21 seed 11: update 900, first meal right 84%, energy 43.8
+11:33:35 seed 11, with odd places, half-life 8: first meal right 83.9% retrained, 53.4% earlier reader, 95.3% counting rule
+11:33:35 seed 11, with odd places, half-life 2: first meal right 74.7% retrained, 62.3% earlier reader, 88.3% counting rule
+11:33:35 seed 11, without odd places, half-life 8: first meal right 84.4% retrained, 84.5% earlier reader, 100.0% counting rule
+11:33:35 seed 11, without odd places, half-life 2: first meal right 82.6% retrained, 84.3% earlier reader, 100.0% counting rule
+11:33:35 seed 11: mark of 80% at half-life 8, with and without odd places: MET
+11:33:35 stage 3g finished
+11:35:12 card before starting: NVIDIA GeForce RTX 4060, 0% busy, 0 MB in use
+11:35:12 stage 3g on NVIDIA GeForce RTX 3060, torch 2.14.1+cu126; files [('configs/mind_stage3g.json', '810dcf6fb2e6'), ('aware_mind/world.py', 'e4035e2e343e'), ('aware_mind/core.py', '8281ce8f59e7'), ('aware_mind/learn.py', '40aa241c5326'), ('aware_mind/semantic.py', '4f200e84d2af'), ('aware_mind/stage3.py', '90a8443823df'), ('aware_mind/stage3b.py', '971ad1be0b98'), ('aware_mind/together.py', '8155174b9db8'), ('aware_mind/stage3g.py', '9d4d64190e97')]
+11:36:12 seed 12: update 25, first meal right 71%, energy 43.8
+11:37:08 seed 12: update 50, first meal right 67%, energy 43.4
+11:38:03 seed 12: update 75, first meal right 75%, energy 44.0
+11:38:58 seed 12: update 100, first meal right 74%, energy 43.1
+11:39:52 seed 12: update 125, first meal right 79%, energy 44.1
+11:40:48 seed 12: update 150, first meal right 79%, energy 43.3
+11:41:42 seed 12: update 175, first meal right 72%, energy 43.6
+11:42:39 seed 12: update 200, first meal right 71%, energy 44.2
+11:43:34 seed 12: update 225, first meal right 78%, energy 43.7
+11:44:27 seed 12: update 250, first meal right 76%, energy 43.9
+11:45:20 seed 12: update 275, first meal right 80%, energy 43.9
+11:46:13 seed 12: update 300, first meal right 78%, energy 44.0
+11:47:05 seed 12: update 325, first meal right 79%, energy 43.2
+11:47:57 seed 12: update 350, first meal right 76%, energy 43.3
+11:48:50 seed 12: update 375, first meal right 73%, energy 42.1
+11:49:43 seed 12: update 400, first meal right 78%, energy 43.3
+11:50:35 seed 12: update 425, first meal right 80%, energy 43.9
+11:51:29 seed 12: update 450, first meal right 81%, energy 44.0
+11:52:22 seed 12: update 475, first meal right 79%, energy 43.6
+11:53:15 seed 12: update 500, first meal right 80%, energy 44.0
+11:54:07 seed 12: update 525, first meal right 76%, energy 43.4
+11:55:01 seed 12: update 550, first meal right 79%, energy 43.6
+11:55:54 seed 12: update 575, first meal right 79%, energy 43.5
+11:56:47 seed 12: update 600, first meal right 82%, energy 43.6
+11:57:40 seed 12: update 625, first meal right 76%, energy 42.7
+11:58:32 seed 12: update 650, first meal right 82%, energy 44.0
+11:59:26 seed 12: update 675, first meal right 81%, energy 43.9
+12:00:21 seed 12: update 700, first meal right 77%, energy 43.8
+12:01:16 seed 12: update 725, first meal right 79%, energy 43.7
+12:02:10 seed 12: update 750, first meal right 77%, energy 43.1
+12:03:04 seed 12: update 775, first meal right 77%, energy 44.2
+12:03:57 seed 12: update 800, first meal right 79%, energy 43.8
+12:04:49 seed 12: update 825, first meal right 75%, energy 43.1
+12:05:42 seed 12: update 850, first meal right 78%, energy 43.7
+12:06:34 seed 12: update 875, first meal right 80%, energy 42.6
+12:07:27 seed 12: update 900, first meal right 82%, energy 44.3
+12:07:42 seed 12, with odd places, half-life 8: first meal right 82.7% retrained, 53.0% earlier reader, 97.7% counting rule
+12:07:42 seed 12, with odd places, half-life 2: first meal right 67.9% retrained, 66.2% earlier reader, 89.1% counting rule
+12:07:42 seed 12, without odd places, half-life 8: first meal right 75.1% retrained, 85.7% earlier reader, 100.0% counting rule
+12:07:42 seed 12, without odd places, half-life 2: first meal right 71.2% retrained, 85.8% earlier reader, 100.0% counting rule
+12:07:42 seed 12: mark of 80% at half-life 8, with and without odd places: NOT MET
+12:08:33 seed 13: update 25, first meal right 70%, energy 44.2
+12:09:28 seed 13: update 50, first meal right 79%, energy 43.5
+12:10:22 seed 13: update 75, first meal right 80%, energy 43.9
+12:11:16 seed 13: update 100, first meal right 84%, energy 43.6
+12:12:09 seed 13: update 125, first meal right 80%, energy 43.7
+12:13:02 seed 13: update 150, first meal right 82%, energy 43.7
+12:13:58 seed 13: update 175, first meal right 82%, energy 43.2
+12:14:51 seed 13: update 200, first meal right 78%, energy 44.0
+12:15:44 seed 13: update 225, first meal right 81%, energy 43.3
+12:16:36 seed 13: update 250, first meal right 80%, energy 43.7
+12:17:29 seed 13: update 275, first meal right 82%, energy 43.3
+12:18:22 seed 13: update 300, first meal right 78%, energy 43.2
+12:19:20 seed 13: update 325, first meal right 77%, energy 43.2
+12:20:16 seed 13: update 350, first meal right 81%, energy 43.1
+12:21:12 seed 13: update 375, first meal right 78%, energy 43.7
+12:22:09 seed 13: update 400, first meal right 80%, energy 43.8
+12:23:06 seed 13: update 425, first meal right 80%, energy 43.5
+12:24:03 seed 13: update 450, first meal right 79%, energy 43.4
+12:24:58 seed 13: update 475, first meal right 81%, energy 44.0
+12:25:57 seed 13: update 500, first meal right 78%, energy 43.6
+12:26:53 seed 13: update 525, first meal right 84%, energy 43.6
+12:27:50 seed 13: update 550, first meal right 77%, energy 43.6
+12:28:48 seed 13: update 575, first meal right 75%, energy 43.4
+12:29:44 seed 13: update 600, first meal right 79%, energy 42.8
+12:30:49 seed 13: update 625, first meal right 80%, energy 43.5
+12:31:58 seed 13: update 650, first meal right 81%, energy 43.5
+12:33:34 seed 13: update 675, first meal right 81%, energy 44.1
+12:35:09 seed 13: update 700, first meal right 79%, energy 43.3
+12:36:23 seed 13: update 725, first meal right 80%, energy 43.7
+12:37:37 seed 13: update 750, first meal right 76%, energy 43.1
+12:38:43 seed 13: update 775, first meal right 80%, energy 44.0
+12:39:54 seed 13: update 800, first meal right 77%, energy 44.0
+12:40:59 seed 13: update 825, first meal right 76%, energy 43.5
+12:42:37 seed 13: update 850, first meal right 80%, energy 43.7
+12:44:44 seed 13: update 875, first meal right 77%, energy 43.5
+12:46:35 seed 13: update 900, first meal right 77%, energy 43.5
+12:47:06 seed 13, with odd places, half-life 8: first meal right 82.7% retrained, 67.5% earlier reader, 97.7% counting rule
+12:47:06 seed 13, with odd places, half-life 2: first meal right 73.4% retrained, 70.9% earlier reader, 88.3% counting rule
+12:47:06 seed 13, without odd places, half-life 8: first meal right 82.6% retrained, 82.6% earlier reader, 100.0% counting rule
+12:47:06 seed 13, without odd places, half-life 2: first meal right 81.6% retrained, 82.8% earlier reader, 100.0% counting rule
+12:47:06 seed 13: mark of 80% at half-life 8, with and without odd places: MET
+12:49:18 seed 14: update 25, first meal right 64%, energy 43.4
+12:51:11 seed 14: update 50, first meal right 81%, energy 43.8
+12:52:17 seed 14: update 75, first meal right 71%, energy 43.4
+12:53:23 seed 14: update 100, first meal right 75%, energy 43.2
+12:54:26 seed 14: update 125, first meal right 79%, energy 43.4
+12:55:33 seed 14: update 150, first meal right 78%, energy 42.9
+12:56:40 seed 14: update 175, first meal right 78%, energy 43.8
+12:57:50 seed 14: update 200, first meal right 79%, energy 43.5
+12:58:55 seed 14: update 225, first meal right 81%, energy 44.1
+13:00:02 seed 14: update 250, first meal right 82%, energy 44.0
+13:01:06 seed 14: update 275, first meal right 82%, energy 43.7
+13:02:06 seed 14: update 300, first meal right 84%, energy 43.2
+13:03:06 seed 14: update 325, first meal right 82%, energy 43.4
+13:04:06 seed 14: update 350, first meal right 80%, energy 43.6
+13:05:16 seed 14: update 375, first meal right 76%, energy 43.3
+13:06:20 seed 14: update 400, first meal right 83%, energy 44.3
+13:07:28 seed 14: update 425, first meal right 85%, energy 43.6
+13:08:37 seed 14: update 450, first meal right 79%, energy 43.1
+13:09:46 seed 14: update 475, first meal right 84%, energy 43.1
+13:10:54 seed 14: update 500, first meal right 85%, energy 43.5
+13:12:03 seed 14: update 525, first meal right 77%, energy 43.7
+13:13:09 seed 14: update 550, first meal right 78%, energy 43.5
+13:14:20 seed 14: update 575, first meal right 84%, energy 42.7
+13:15:32 seed 14: update 600, first meal right 83%, energy 43.7
+13:16:39 seed 14: update 625, first meal right 81%, energy 43.5
+13:17:44 seed 14: update 650, first meal right 81%, energy 43.0
+13:18:51 seed 14: update 675, first meal right 82%, energy 43.0
+13:19:57 seed 14: update 700, first meal right 82%, energy 43.5
+13:21:03 seed 14: update 725, first meal right 81%, energy 43.0
+13:22:11 seed 14: update 750, first meal right 83%, energy 43.4
+13:23:19 seed 14: update 775, first meal right 83%, energy 44.0
+13:24:25 seed 14: update 800, first meal right 82%, energy 43.2
+13:25:24 seed 14: update 825, first meal right 80%, energy 42.2
+13:26:25 seed 14: update 850, first meal right 85%, energy 43.7
+13:27:29 seed 14: update 875, first meal right 84%, energy 43.9
+13:28:35 seed 14: update 900, first meal right 80%, energy 43.9
+13:28:53 seed 14, with odd places, half-life 8: first meal right 82.0% retrained, 70.3% earlier reader, 98.4% counting rule
+13:28:53 seed 14, with odd places, half-life 2: first meal right 73.6% retrained, 70.1% earlier reader, 87.5% counting rule
+13:28:53 seed 14, without odd places, half-life 8: first meal right 83.4% retrained, 82.0% earlier reader, 100.0% counting rule
+13:28:53 seed 14, without odd places, half-life 2: first meal right 82.4% retrained, 82.0% earlier reader, 100.0% counting rule
+13:28:53 seed 14: mark of 80% at half-life 8, with and without odd places: MET
+13:29:58 seed 15: update 25, first meal right 57%, energy 46.1
+13:30:58 seed 15: update 50, first meal right 84%, energy 46.9
+13:31:53 seed 15: update 75, first meal right 79%, energy 47.0
+13:32:47 seed 15: update 100, first meal right 83%, energy 47.4
+13:33:42 seed 15: update 125, first meal right 90%, energy 47.2
+13:34:34 seed 15: update 150, first meal right 91%, energy 47.0
+13:35:26 seed 15: update 175, first meal right 88%, energy 47.3
+13:36:18 seed 15: update 200, first meal right 86%, energy 47.3
+13:37:09 seed 15: update 225, first meal right 91%, energy 46.8
+13:38:02 seed 15: update 250, first meal right 91%, energy 47.5
+13:38:52 seed 15: update 275, first meal right 91%, energy 47.3
+13:39:45 seed 15: update 300, first meal right 92%, energy 47.5
+13:40:37 seed 15: update 325, first meal right 93%, energy 47.5
+13:41:33 seed 15: update 350, first meal right 95%, energy 47.1
+13:42:27 seed 15: update 375, first meal right 92%, energy 48.0
+13:43:24 seed 15: update 400, first meal right 90%, energy 47.1
+13:44:21 seed 15: update 425, first meal right 93%, energy 47.6
+13:45:19 seed 15: update 450, first meal right 91%, energy 47.2
+13:46:13 seed 15: update 475, first meal right 89%, energy 48.0
+13:47:10 seed 15: update 500, first meal right 93%, energy 47.4
+13:48:09 seed 15: update 525, first meal right 91%, energy 47.3
+13:49:09 seed 15: update 550, first meal right 91%, energy 47.1
+13:50:09 seed 15: update 575, first meal right 91%, energy 48.0
+13:51:10 seed 15: update 600, first meal right 91%, energy 47.4
+13:52:04 seed 15: update 625, first meal right 91%, energy 47.0
+13:52:56 seed 15: update 650, first meal right 91%, energy 47.8
+13:53:51 seed 15: update 675, first meal right 89%, energy 47.6
+13:54:42 seed 15: update 700, first meal right 95%, energy 47.6
+13:55:34 seed 15: update 725, first meal right 93%, energy 47.3
+13:56:27 seed 15: update 750, first meal right 91%, energy 47.1
+13:57:19 seed 15: update 775, first meal right 94%, energy 47.6
+13:58:22 seed 15: update 800, first meal right 89%, energy 47.3
+13:59:23 seed 15: update 825, first meal right 91%, energy 47.5
+14:00:28 seed 15: update 850, first meal right 93%, energy 48.0
+14:01:30 seed 15: update 875, first meal right 86%, energy 48.2
+14:02:25 seed 15: update 900, first meal right 87%, energy 47.4
+14:02:41 seed 15, with odd places, half-life 8: first meal right 92.5% retrained, 50.8% earlier reader, 98.4% counting rule
+14:02:41 seed 15, with odd places, half-life 2: first meal right 79.1% retrained, 63.1% earlier reader, 85.2% counting rule
+14:02:41 seed 15, without odd places, half-life 8: first meal right 91.0% retrained, 93.1% earlier reader, 100.0% counting rule
+14:02:41 seed 15, without odd places, half-life 2: first meal right 88.3% retrained, 93.0% earlier reader, 100.0% counting rule
+14:02:41 seed 15: mark of 80% at half-life 8, with and without odd places: MET
+14:02:41 stage 3g finished

@@ -164,3 +164,15 @@ def test_a_place_that_agreed_with_its_region_goes_by_the_region_and_one_that_did
     assert int(route) == FACTS and int(says) == 3  # not what it last showed, but what its region shows now
     _, route, says = ask(new, memory, 11, 0, [1, 1, 1])
     assert int(route) == PLACE and int(says) == 2  # it kept its own
+
+
+def test_second_study_adds_one_comparison_and_keeps_the_marks():
+    import json, pathlib
+    from aware_mind import chooser_run
+    root = pathlib.Path(__file__).resolve().parents[1] / "configs"
+    first, second = (json.loads((root / f).read_text()) for f in ("mind_chooser.json", "mind_chooser2.json"))
+    assert list(chooser_run.arms_of(first)) == list(chooser_run.ARMS)
+    assert list(chooser_run.arms_of(second)) == [*chooser_run.ARMS, "today_new_reader"]
+    same = ("seeds", "criteria", "individuals", "regions", "test_seed", "odd_one_in", "half_life", "today_half_life", "warmup", "new", "returns", "after_new", "after_returns")
+    assert all(first[k] == second[k] for k in same)
+    assert second["practice_seed"] != first["practice_seed"] and second["earlier_fact_reader"] == first["fact_reader"]

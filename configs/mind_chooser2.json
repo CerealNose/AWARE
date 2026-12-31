@@ -1,0 +1,30 @@
+{
+  "name": "odd places, the chooser, and the facts reader retrained on odd places",
+  "results": "mind_chooser2",
+  "seeds": [11, 12, 13, 14, 15],
+  "network": "results/mind_stage1b/B_{seed}.pt",
+  "place_reader": "results/mind_stage3/reader_{seed}.pt",
+  "fact_reader": "results/mind_stage3g/reader_{seed}.pt",
+  "earlier_fact_reader": "results/mind_stage3b/reader_{seed}.pt",
+  "test_seed": 8700000,
+  "practice_seed": 8500000,
+  "individuals": 64,
+  "regions": 4,
+  "warmup": 16,
+  "new": 16,
+  "returns": 16,
+  "after_new": 8,
+  "after_returns": 8,
+  "odd_one_in": 8,
+  "half_life": 8,
+  "today_half_life": 2,
+  "early_steps": 50,
+  "criteria": {
+    "first_meal_right": 0.8,
+    "control_low": 0.45,
+    "control_high": 0.55,
+    "over_facts_low": 0.0,
+    "after_flip_gain": 0.2,
+    "identical_within": 1e-06
+  }
+}
