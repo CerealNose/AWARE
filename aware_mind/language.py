@@ -40,6 +40,13 @@ class Reply:
     def as_dict(s): return asdict(s)
 
 
+def visit_fact(mind):
+    """Where an agent with places is now, and what it started the visit from."""
+    h = mind.visits.here
+    start = ("I started it with nothing remembered.", "I started it from the meals I had at this place.", "I started it from what I ate at other places in this region.")[h["route"]]
+    return Fact(f"This visit is to place {h['place'] + 1} in region {h['region'] + 1}, {'where I have been before' if h['returned'] else 'which is new to me'}. {start}", "observed")
+
+
 def facts(mind, topic):
     """Everything AWARE can truthfully say about a topic."""
     F, L, r = Fact, mind.last, mind.recent()
@@ -48,7 +55,8 @@ def facts(mind, topic):
                 F("I was not built to have feelings or consciousness, and nothing I report is evidence of them.", "built in")]
     if topic == "state":
         if not L: return [F("I have not taken a step since I was started.", "observed")]
-        return [F(f"I am at step {L['moment']} of life {L['life']}, looking for berries in my valley.", "observed"), F(f"In my last {r['steps']} steps I ate {r['meals']} berries and my energy changed by {r['energy']:+.1f}.", "observed")]
+        now = [F(f"I am at step {L['moment']} of life {L['life']}, looking for berries in my valley.", "observed"), F(f"In my last {r['steps']} steps I ate {r['meals']} berries and my energy changed by {r['energy']:+.1f}.", "observed")]
+        return now + ([visit_fact(mind)] if mind.visits else [])
     if topic == "decision":
         if not L: return []
         i = ("up", "down", "left", "right", "stay").index(L["action"])
@@ -60,19 +68,25 @@ def facts(mind, topic):
         a, b = L["expect"]
         best = "berry A" if a > b else "berry B"
         lead = f"Right now I expect {best} to feed me more often." if abs(a - b) >= .1 else "Right now I have no clear expectation about which berry feeds me."
-        return [F(f"{lead} If I ate berry A I put the chance of being fed at {a:.0%}, and for berry B at {b:.0%}.", "predicted"), F("This can change without warning in my valley, so I may be wrong just after a change.", "built in")]
+        return [F(f"{lead} If I ate berry A I put the chance of being fed at {a:.0%}, and for berry B at {b:.0%}.", "predicted"), F("Which berry is good stays the same while I am at one place, but the next place may differ." if mind.visits else "This can change without warning in my valley, so I may be wrong just after a change.", "built in")]
     if topic == "history":
         m = mind.meals()
         if not m: return [F("I have not eaten anything yet.", "observed")]
-        return [F("My latest meals, newest first: " + ", ".join(f"{k} at step {s} ({'fed' if e > 0 else 'harmed'})" for s, k, e in m[:5]) + ".", "observed")]
+        meals = [F("My latest meals, newest first: " + ", ".join(f"{k} at step {s} ({'fed' if e > 0 else 'harmed'})" for s, k, e in m[:5]) + ".", "observed")]
+        return meals + ([visit_fact(mind)] if mind.visits else [])
     if topic == "learning":
         t, k = mind.training, mind.totals()
-        return [F(f"My weights were trained on {t.get('steps', 0):,} steps before this life began. They do not change now.", "measured"), F("What I still learn in each life is which berry is good, and I hold that only in my current state.", "built in"), F(f"Since birth I have eaten {k['meals']} berries: {k['fed']} fed me and {k['harmed']} harmed me.", "observed")]
+        held = "I hold that in my current state, and a separate store keeps what I ate, by place and region, for later visits." if mind.visits else "I hold that only in my current state."
+        return [F(f"My weights were trained on {t.get('steps', 0):,} steps before this life began. They do not change now.", "measured"), F("What I still learn in each life is which berry is good. " + held, "built in"), F(f"Since birth I have eaten {k['meals']} berries: {k['fed']} fed me and {k['harmed']} harmed me.", "observed")]
     if topic == "reliability":
         if not r["meals"]: return [F("I have too few meals to judge my predictions.", "observed")]
         return [F(f"Over my last {r['steps']} steps I foresaw {r['cells']:.0%} of the cells in my next view correctly.", "measured"), F(f"I called the outcome correctly for {r['outcomes_right']} of my last {r['meals']} meals.", "measured"), F("I am never certain.", "built in")]
     if topic == "limits":
-        return [F("I know only my valley: walls, two kinds of berry, my own moves and their outcomes.", "built in"), F("I cannot read, use the internet, recall past lives, set my own goals or learn from this conversation. Those abilities are not built.", "built in")]
+        v = mind.visits
+        cannot = F(f"I cannot read, use the internet, {'' if v else 'recall past lives, '}set my own goals or learn from this conversation. Those abilities are not built.", "built in")
+        out = [F("I know only my valley: walls, two kinds of berry, my own moves and their outcomes.", "built in")]
+        if v: out.append(F("I keep what I ate at each place I visit, and use it to start a later visit there or at another place in the same region. I keep nothing else of past lives." if v.on else "My memory of past visits is switched off, so I start each visit with nothing remembered.", "built in"))
+        return out + [cannot]
     return []
 
 

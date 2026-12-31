@@ -95,7 +95,7 @@ Longer empty stretches without any chance of a swap cannot be tested in this val
 
 ## Which core the laboratory shows
 
-The fixed rule selects version B, seed 11 (the first seed, not the best). The Stage 1b screenshots use it. The program still opens the Stage 1 core unless given `--core results/mind_stage1b/core.pt`.
+The fixed rule selects version B, seed 11 (the first seed, not the best). The Stage 1b screenshots use it. The program still opens the Stage 1 core unless given `--core results/mind_stage1b/core.pt`. (Since 31 December 2026 it opens version B, seed 11 by default, for a new individual kept in a new folder.)
 
 ![The laboratory with the Stage 1b core](../screenshots_stage1b/04-virtual-environment.png)
 

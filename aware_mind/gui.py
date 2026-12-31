@@ -1,6 +1,7 @@
 """AWARE Cognitive Laboratory: a window onto one running Mind. Everything shown is read from the Mind, its journal or saved results.
 
-    python -m aware_mind.gui [--mind FOLDER] [--core FILE] [--results FOLDER] [--memory FOLDER] [--claims FOLDER] [--shots FOLDER]
+    python -m aware_mind.gui [--mind FOLDER] [--core FILE] [--results FOLDER] [--memory FOLDER] [--claims FOLDER] [--shots FOLDER [--visits N]]
+    python -m aware_mind.gui [--place-reader FILE] [--fact-reader FILE] [--no-memory]    the living agent's memory, or one valley and none
     python -m aware_mind.gui --memory-shot FILE [--place N]     one picture of the memory screen
     python -m aware_mind.gui --claims-shot FILE [--region N] [--place N] [--after K]    one picture of the claims screen
 """
@@ -23,6 +24,7 @@ from .life import Mind
 from .memory import Store, knows, load_reader
 from .semantic import NO_SWAP, Claims, evidence, rule_of_thumb, swapped
 from .semantic import load_reader as load_claim_reader
+from .together import ROUTES
 from .world import ACTIONS, TRAIN, VIEW, R, Valley
 
 W = QtWidgets
@@ -49,6 +51,15 @@ PARTS = [  # name, what is true today
     ("Journal", "Working", "programmed; the core cannot read it"), ("Language interface", "Working", "programmed; outside the core"), ("Episodic memory, kept by place", "Study only", "stage 3a; the living agent does not use it"), ("Semantic memory", "Study only", "stage 3b; the living agent does not use it"), ("Self-model", "Not built", "stage 5"),
     ("Metacognition", "Not built", "stage 6"), ("Curiosity and own goals", "Not built", "stage 7"), ("Internet research", "Not built", "stage 8"),
 ]
+
+
+def parts(mind):
+    """The dashboard's list, true of the agent on screen."""
+    v = mind.visits
+    if not v: return PARTS
+    state = "Working" if v.on else "Switched off"
+    used = {"Episodic memory, kept by place": "starts a return visit; reader from stage 3a", "Semantic memory": "starts a visit to a new place; reader from stage 3b"}
+    return [(name, state, used[name]) if name in used else (name, status, note) for name, status, note in PARTS]
 
 
 def label(text="", name="", wrap=False):
@@ -188,10 +199,16 @@ class Window(W.QMainWindow):
         s.d_state, s.d_steps, s.d_meals, s.d_hit = (label("", "big") for _ in range(4))
         for i, (t, x, n) in enumerate((("State", s.d_state, "of this individual"), ("Lived", s.d_steps, "steps since birth"), ("Meals that fed it", s.d_meals, "in the last 200 steps"), ("Next view foreseen", s.d_hit, "cells right, last 200 steps"))): g.addWidget(pane(t, x, label(n, "dim")), 0, i)
         s.d_energy = chart("energy since birth", "step"); s.d_line = s.d_energy.plot(pen=pg.mkPen(OK, width=2)); g.addWidget(pane("Energy", s.d_energy), 1, 0, 1, 2)
-        s.d_parts = table(["Part", "Status", "Note"], 2); fill(s.d_parts, PARTS, {(i, 1): OK if p[1] == "Working" else DIM for i, p in enumerate(PARTS)}); g.addWidget(pane("Cognitive parts", s.d_parts), 1, 2, 2, 2)
+        s.d_parts = table(["Part", "Status", "Note"], 2); s.shown_parts = None
+        for i, width in ((0, 290), (1, 100)): s.d_parts.horizontalHeader().setSectionResizeMode(i, W.QHeaderView.Fixed); s.d_parts.setColumnWidth(i, width)  # sized by hand: sizing to contents cut the words off on Windows
+        s.fill_parts(); g.addWidget(pane("Cognitive parts", s.d_parts), 1, 2, 2, 2)
         s.d_info, s.d_hw = label("", "", True), label("", "", True); g.addWidget(pane("Individual", s.d_info), 2, 0); g.addWidget(pane("Computer", s.d_hw), 2, 1); g.setRowStretch(1, 3); g.setRowStretch(2, 2)
         for c in range(4): g.setColumnStretch(c, 1)
         return g
+
+    def fill_parts(s):
+        rows = parts(s.mind)
+        if rows != s.shown_parts: s.shown_parts = rows; fill(s.d_parts, rows, {(i, 1): OK if p[1] == "Working" else DIM for i, p in enumerate(rows)})
 
     def _talk(s):
         s.chat, s.say, s.send = W.QTextBrowser(), W.QLineEdit(), W.QPushButton("Send"); s.say.setPlaceholderText("Ask AWARE about its life, its choices or its limits"); s.say.returnPressed.connect(s.ask); s.send.clicked.connect(s.ask)
@@ -244,14 +261,14 @@ class Window(W.QMainWindow):
         return g
 
     def _valley(s):
-        s.v_map, s.v_see, s.v_guess, s.v_next, s.v_bars, s.v_text, s.v_rule = Grid(380), Grid(150), Grid(150), Grid(150), Bars(), label("", "", True), label("", "dim", True)
-        g = W.QGridLayout(); g.setSpacing(14); g.addWidget(pane("The valley", s.v_map, s.v_rule, note="Disc: berry A. Diamond: berry B. AWARE sees only inside the dashed square."), 0, 0, 2, 1)
+        s.v_map, s.v_see, s.v_guess, s.v_next, s.v_bars, s.v_text, s.v_rule, s.v_place = Grid(380), Grid(150), Grid(150), Grid(150), Bars(), label("", "", True), label("", "dim", True), label("", "", True)
+        g = W.QGridLayout(); g.setSpacing(14); g.addWidget(pane("The valley", *([s.v_place] if s.mind.visits else []), s.v_map, s.v_rule, note="Disc: berry A. Diamond: berry B. AWARE sees only inside the dashed square."), 0, 0, 2, 1)
         views = W.QHBoxLayout()
         for t, x in (("Saw", s.v_see), ("Foresaw", s.v_guess), ("Then saw", s.v_next)): v = W.QVBoxLayout(); v.addWidget(label(t, "dim")); v.addWidget(x, 1); views.addLayout(v)
         g.addWidget(pane("Prediction of the next view", views, note="Red outlines mark cells it got wrong."), 0, 1)
         g.addWidget(pane("Last decision", s.v_text, s.v_bars), 0, 2)
         s.v_expect = chart("expected chance of being fed", "step", True); s.v_expect.setYRange(0, 1); s.v_a, s.v_b = s.v_expect.plot(pen=pg.mkPen(A, width=2), name="berry A"), s.v_expect.plot(pen=pg.mkPen(B, width=2, style=Qt.DashLine), name="berry B"); s.v_marks = []
-        g.addWidget(pane("What it expects from each berry", s.v_expect, note="Vertical lines mark the moments when the hidden rule changed or a new life began."), 1, 1, 1, 2)
+        g.addWidget(pane("What it expects from each berry", s.v_expect, note="Vertical lines mark where a new visit began." if s.mind.visits else "Vertical lines mark the moments when the hidden rule changed or a new life began."), 1, 1, 1, 2)
         g.setColumnStretch(0, 5); g.setColumnStretch(1, 5); g.setColumnStretch(2, 5); g.setRowStretch(0, 1); g.setRowStretch(1, 1)
         return g
 
@@ -278,10 +295,37 @@ class Window(W.QMainWindow):
 
     def _memory(s):
         v, s.m_tabs = W.QVBoxLayout(), W.QTabWidget()
-        for name, make in (("Places visited before (stage 3a)", s._stored), ("Places never visited (stage 3b)", s._claims)):
+        tabs = [("This agent", s._own)] if s.mind.visits else []
+        tabs += [("Places visited before (stage 3a)", s._stored), ("Places never visited (stage 3b)", s._claims)]
+        s.claims_tab = len(tabs) - 1
+        for name, make in tabs:
             page = W.QWidget(); page.setObjectName("page"); g = make(); g.setContentsMargins(0, 12, 0, 0); page.setLayout(g); s.m_tabs.addTab(page, name)
+        s.m_tabs.setCurrentIndex(0)
         v.addWidget(s.m_tabs)
         return v
+
+    def _own(s):
+        g = W.QGridLayout(); g.setSpacing(14)
+        s.o_now, s.o_size = label("", "", True), label("", "dim", True)
+        s.o_by = table(["How the visit started", "Visits with a meal", "First meal fed it"], 0)
+        s.o_visits = table(["Visit", "Place", "Region", "Been there", "Started from", "Meals", "First meal", "Energy"], 4)
+        g.addWidget(pane("Now", s.o_now, s.o_size), 0, 0)
+        g.addWidget(pane("First meals, by how the visit started", s.o_by, note="Counted from this individual's own journal. It is not a controlled test."), 0, 1)
+        g.addWidget(pane("Latest finished visits", s.o_visits, note="A programmed rule picks what a visit starts from: this place's meals if it has any, otherwise what was eaten elsewhere in its region. Only what was eaten and what each meal did is kept, never the hidden rule."), 1, 0, 1, 2)
+        g.setColumnStretch(0, 2); g.setColumnStretch(1, 3); g.setRowStretch(0, 2); g.setRowStretch(1, 5)
+        return g
+
+    def show_own(s):
+        m = s.mind; v = m.visits
+        s.o_now.setText(s.place_line()); s.o_size.setText(f"{len(v.places)} places visited, {len(v.memory.store)} meals kept.")
+        by = m.first_meals_by_start()
+        fill(s.o_by, [(ROUTES[k].capitalize(), n, f"{fed} ({fed / n:.0%})" if n else "-") for k, (n, fed) in sorted(by.items())])
+        fill(s.o_visits, [(life, place + 1, region + 1, "yes" if back else "no", ROUTES[start], meals, "-" if first is None else "fed" if first > 0 else "harmed", f"{energy:+.1f}") for life, place, region, back, start, meals, first, energy in m.visits_made()],
+             {(i, 6): OK if row[6] is not None and row[6] > 0 else BAD for i, row in enumerate(m.visits_made()) if row[6] is not None})
+
+    def place_line(s):
+        v = s.mind.visits; h = v.here
+        return f"Place {h['place'] + 1} in region {h['region'] + 1} ({'visited before' if h['returned'] else 'new'}). This visit started from: {ROUTES[h['route']]}." + ("" if v.on else " Memory is switched off.")
 
     def _stored(s):
         g = W.QGridLayout(); g.setSpacing(14)
@@ -305,7 +349,7 @@ class Window(W.QMainWindow):
         if summary.exists():
             rows = json.loads(summary.read_text(encoding="utf8"))["criteria"]
             fill(s.m_rules, [(r["id"], r["found"], r["result"]) for r in rows], {(i, 2): OK if r["result"] == "pass" else BAD for i, r in enumerate(rows)})
-        g.addWidget(pane("Stage 3a results, five networks", s.m_rules, note="This store is a study. The agent living on the other screens does not use it." + ("" if summary.exists() else " No finished results were found.")), 2, 1, 1, 2)
+        g.addWidget(pane("Stage 3a results, five networks", s.m_rules, note=("This store is a study, kept apart from the living agent's own memory." if s.mind.visits else "This store is a study. The agent living on the other screens does not use it.") + ("" if summary.exists() else " No finished results were found.")), 2, 1, 1, 2)
         g.setColumnStretch(0, 4); g.setColumnStretch(1, 3); g.setColumnStretch(2, 3); g.setRowStretch(1, 3); g.setRowStretch(2, 2)
         s.show_place()
         return g
@@ -364,7 +408,7 @@ class Window(W.QMainWindow):
         if summary.exists():
             rows = json.loads(summary.read_text(encoding="utf8"))["criteria"]
             fill(s.c_rules, [(r["id"], r["found"], r["result"]) for r in rows], {(i, 2): OK if r["result"] == "pass" else BAD for i, r in enumerate(rows)})
-        g.addWidget(pane("Stage 3b results, five networks", s.c_rules, note="These claims are a study. The agent living on the other screens does not use them." + ("" if summary.exists() else " No finished results were found.")), 2, 1, 1, 2)
+        g.addWidget(pane("Stage 3b results, five networks", s.c_rules, note=("These claims are a study, kept apart from the living agent's own memory." if s.mind.visits else "These claims are a study. The agent living on the other screens does not use them.") + ("" if summary.exists() else " No finished results were found.")), 2, 1, 1, 2)
         g.setColumnStretch(0, 5); g.setColumnStretch(1, 3); g.setColumnStretch(2, 3); g.setRowStretch(1, 1); g.setRowStretch(2, 1)
         s.show_claims()
         return g
@@ -447,13 +491,17 @@ class Window(W.QMainWindow):
         def b(t, f, name=""): x = W.QPushButton(t); x.setObjectName(name); x.clicked.connect(lambda: (f(), s.refresh())); return x
         def saved(): s.mind.save(); s.mind.save(f"checkpoint_{s.mind.steps}.pt"); s.c_out.setText(f"Saved at step {s.mind.steps:,}.")
         def back(): s.pause(); s.mind.restore(); s.track.clear(); s.c_out.setText(f"Restored the last saved state, step {s.mind.steps:,}. Later records were removed from the journal.")
-        def fresh(): s.mind.world.reset(); s.mind.h, s.mind.obs = s.mind.core.start(1), s.mind.world.observe(); s.mind.lives += 1; s.c_out.setText("A new life began in a new valley. Identity and journal are kept.")
+        def fresh(): s.mind.new_life(); s.c_out.setText("A new visit began." if s.mind.visits else "A new life began in a new valley. Identity and journal are kept.")
         def halt(): s.clock.stop(); s.c_out.setText("Stopped at once. Nothing was saved after the last checkpoint.")
         r1, r2, r3 = W.QHBoxLayout(), W.QHBoxLayout(), W.QHBoxLayout()
         for x in (b("Start", s.start), b("Pause", s.pause), b("One step", s.advance), b("Emergency stop", halt, "stop")): r1.addWidget(x)
         for x in (b("Save checkpoint", saved), b("Restore last save", back), b("Start a new life", fresh)): r2.addWidget(x)
         f = W.QFormLayout(); f.setSpacing(12); f.addRow(label("Steps a second", "dim"), s.speed); f.addRow(label("Processor threads", "dim"), s.threads); r3.addLayout(f); r3.addStretch()
-        v = W.QVBoxLayout(); v.setSpacing(14); v.addWidget(pane("Running", r1, note="Closing the window saves the state. AWARE continues from there next time.")); v.addWidget(pane("State", r2)); v.addWidget(pane("Limits", r3, note="The running agent uses the processor only. It has no access to files, the internet or other programs.")); v.addWidget(s.c_out); v.addStretch()
+        v = W.QVBoxLayout(); v.setSpacing(14); v.addWidget(pane("Running", r1, note="Closing the window saves the state. AWARE continues from there next time.")); v.addWidget(pane("State", r2))
+        s.c_memory = None
+        if s.mind.visits:
+            s.c_memory = W.QCheckBox("Use memory at the start of each visit"); s.c_memory.setChecked(s.mind.visits.on); s.c_memory.toggled.connect(lambda on: (s.mind.use_memory(on), s.refresh()))
+            v.addWidget(pane("Memory", s.c_memory, note="The off switch. It takes effect at the next visit. Meals are still kept while it is off.")); v.addWidget(pane("Limits", r3, note="The running agent uses the processor only. It has no access to files, the internet or other programs.")); v.addWidget(s.c_out); v.addStretch()
         return v
 
     # --- refreshing: only the visible screen is redrawn
@@ -465,8 +513,13 @@ class Window(W.QMainWindow):
         m, L, i = s.mind, s.mind.last, s.pages.currentIndex()
         if i == 0:
             r = m.recent(); s.d_state.setText("Running" if s.clock.isActive() else "Paused"); s.d_steps.setText(f"{m.steps:,}"); s.d_meals.setText(f"{r['fed']} of {r['meals']}"); s.d_hit.setText(f"{r['cells']:.0%}")
-            s.d_info.setText(f"{m.identity['name']}, born {m.identity['born'][:10]}\nLife {m.lives:,}\nObjective: none of its own. It was trained to gain energy.\nLanguage model: {s.face.model.name}\nOpen for {int(time.time() - s.t0) // 60} min")
+            memory = f"\nMemory {'on' if m.visits.on else 'off'}: {len(m.visits.places)} places, {len(m.visits.memory.store)} meals" if m.visits else ""
+            s.d_info.setText(f"{m.identity['name']}, born {m.identity['born'][:10]}\nLife {m.lives:,}{memory}\nObjective: none of its own. It was trained to gain energy.\nLanguage model: {s.face.model.name}\nOpen for {int(time.time() - s.t0) // 60} min")
+            s.fill_parts()
             if s.track: s.d_line.setData([t[0] for t in s.track], [t[5] for t in s.track])
+        if i == 5 and m.visits: s.show_own()
+        if i == 7 and s.c_memory: s.c_memory.blockSignals(True); s.c_memory.setChecked(m.visits.on); s.c_memory.blockSignals(False)
+        if i == 3 and m.visits: s.v_place.setText(s.place_line())
         if i == 1: s.t_model.setText(f"Language model: {s.face.model.name}. " + ("Replies are AWARE's facts, unedited." if s.face.model.name == "none" else "It may reword AWARE's facts, which are shown under each reply."))
         if i == 2 and L:
             for im, x in zip(s.maps, (L["perception"], L["state"])): t = torch.tensor(x); w = 16; im.setImage(t.reshape(-1, w).numpy(), levels=(-1, 1))
@@ -486,28 +539,34 @@ class Window(W.QMainWindow):
 def html(t): return t.replace("&", "&amp;").replace("<", "&lt;").replace("\n", "<br>")
 
 
-def shots(app, win, folder, model):
+def shots(app, win, folder, model, visits=0):
     """Real screenshots of the running program, taken by the program itself."""
     folder = pathlib.Path(folder); folder.mkdir(parents=True, exist_ok=True)
     def wait(f, most=90):
         t = time.time()
         while not f() and time.time() - t < most: app.processEvents(); time.sleep(.02)
+    while win.mind.visits and win.mind.lives <= visits: win.advance()
     for _ in range(330): win.advance()
     win.start(); wait(lambda: False, 5)
     if model:
         win.list_models(); wait(lambda: win.l_model.count() > 0, 10); win.l_model.setCurrentText(model); win.l_help.setChecked(True); win.connect(); wait(lambda: win.face.model.name == model or "Not connected" in win.l_out.text(), 120)
     for q in ("Which berry should you eat right now?", "Why did you make that last move?", "Are you conscious?", "What is the capital of France?"): win.ask(q); wait(lambda: win.send.isEnabled(), 120)
     for i, n in ((0, "01-dashboard"), (1, "02-communication"), (2, "03-neural-activity"), (3, "04-virtual-environment"), (4, "11-experiment-results"), (5, "15-memory"), (6, "13-language-settings"), (7, "14-system-controls")):
-        win.menu.setCurrentRow(i); wait(lambda: win.m_done, 30); wait(lambda: False, 1.5); win.grab().save(str(folder / f"{n}.png"))
+        win.menu.setCurrentRow(i)
+        if i == 5 and win.mind.visits: win.m_tabs.setCurrentIndex(win.claims_tab - 1)  # 15 shows the stage 3a study; the agent's own memory is 17
+        wait(lambda: win.m_done, 30); wait(lambda: False, 1.5); win.grab().save(str(folder / f"{n}.png"))
+    # the memory screen's first tab is the agent's own when it has memory; the two studies follow
     if hasattr(win, "c_go"):
-        win.menu.setCurrentRow(5); win.m_tabs.setCurrentIndex(1); wait(lambda: win.c_done, 60); wait(lambda: False, 1.5); win.grab().save(str(folder / "16-claims.png"))
+        win.menu.setCurrentRow(5); win.m_tabs.setCurrentIndex(win.claims_tab); wait(lambda: win.c_done, 60); wait(lambda: False, 1.5); win.grab().save(str(folder / "16-claims.png"))
+    if win.mind.visits:
+        win.menu.setCurrentRow(5); win.m_tabs.setCurrentIndex(0); wait(lambda: False, 1.5); win.grab().save(str(folder / "17-own-memory.png"))
     (folder / "chat.txt").write_text(win.chat.toPlainText(), encoding="utf8")
     win.close()
 
 
 def memory_shot(app, win, path, place):
     """One real screenshot of the memory screen, taken by the program itself."""
-    win.menu.setCurrentRow(5)
+    win.menu.setCurrentRow(5); win.m_tabs.setCurrentIndex(win.claims_tab - 1)
     if hasattr(win, "m_place"): win.m_place.setValue(place); win.show_place()
     t = time.time()
     while (not win.m_done or time.time() - t < 2) and time.time() - t < 90: app.processEvents(); time.sleep(.02)
@@ -517,7 +576,7 @@ def memory_shot(app, win, path, place):
 
 def claims_shot(app, win, path, region, place, after):
     """One real screenshot of the claims screen, taken by the program itself."""
-    win.menu.setCurrentRow(5); win.m_tabs.setCurrentIndex(1)
+    win.menu.setCurrentRow(5); win.m_tabs.setCurrentIndex(win.claims_tab)
     if hasattr(win, "c_go"):
         win.c_region.setValue(region); win.c_place.setValue(place); win.c_when.setCurrentIndex(win.c_when.findData(after)); win.show_claims()
     t = time.time()
@@ -530,13 +589,16 @@ def claims_shot(app, win, path, region, place, after):
 
 def main():
     p = argparse.ArgumentParser(); root = pathlib.Path(__file__).resolve().parents[1]
-    p.add_argument("--mind", default=root / "mind_state"); p.add_argument("--core", default=root / "results" / "mind_stage1" / "core.pt"); p.add_argument("--results", default=root / "results" / "mind_stage1"); p.add_argument("--shots"); p.add_argument("--model", default=""); p.add_argument("--memory", default=root / "results" / "mind_stage3"); p.add_argument("--memory-shot"); p.add_argument("--place", type=int, default=0)
+    p.add_argument("--mind", default=root / "mind_state_b"); p.add_argument("--core", default=root / "results" / "mind_stage1b" / "core.pt"); p.add_argument("--results", default=root / "results" / "mind_stage1"); p.add_argument("--shots"); p.add_argument("--model", default=""); p.add_argument("--memory", default=root / "results" / "mind_stage3"); p.add_argument("--memory-shot"); p.add_argument("--place", type=int, default=0)
     p.add_argument("--claims", default=root / "results" / "mind_stage3b"); p.add_argument("--claims-shot"); p.add_argument("--region", type=int, default=0); p.add_argument("--after", type=int, default=-1)
+    p.add_argument("--place-reader", default=root / "results" / "mind_stage3" / "reader_11.pt"); p.add_argument("--fact-reader", default=root / "results" / "mind_stage3b" / "reader_11.pt"); p.add_argument("--no-memory", action="store_true"); p.add_argument("--visits", type=int, default=0)
     a = p.parse_args(); app = W.QApplication(sys.argv[:1]); app.setApplicationName(f"AWARE Cognitive Laboratory {VERSION}"); pg.setConfigOptions(antialias=True, foreground=DIM); torch.set_num_threads(2)
-    win = Window(Mind(a.mind, a.core), a.results, a.memory, a.claims); win.show()
+    readers = (a.place_reader, a.fact_reader)
+    if a.no_memory or not all(pathlib.Path(f).exists() for f in readers): readers = None
+    win = Window(Mind(a.mind, a.core, readers=readers), a.results, a.memory, a.claims); win.show()
     if a.claims_shot: claims_shot(app, win, a.claims_shot, a.region, a.place, a.after); return
     if a.memory_shot: memory_shot(app, win, a.memory_shot, a.place); return
-    if a.shots: shots(app, win, a.shots, a.model); return
+    if a.shots: shots(app, win, a.shots, a.model, a.visits); return
     sys.exit(app.exec())
 
 

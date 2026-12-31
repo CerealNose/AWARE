@@ -45,3 +45,9 @@
 **22. Stage 3e stopped before anything was built.** On noisy, brief visits with changes on a regular timetable, one forgetting speed (half-life 4 visits) came within 6.8 points of each condition's best; the stop rule was 8. The rule compared only fixed speeds, so it could not say what a rule that changed speed within a life might gain.
 
 **23. Stage 3f stopped at its check.** With changes at unpredictable times, an exact observer that could only forget beat the best single half-life by 4.8 points (4.1 on the changing conditions); the stop rule was 8. The planned learned rule would very likely have missed its own 5-point pass mark. [Both records](STOPS_3E_3F.md).
+
+**24. Place memory added nothing once both memories ran together.** In the scored round, facts only did as well as both (84.9% against 84.6% on returns, 84.7% against 84.7% at new places). The risk was noted before practice. A region's facts already cover a place seen before.
+
+**25. The chooser did harm after a rule reversal.** It prefers a place's old meals, so in visits 13 to 16 after the reversal, returns were right 37.0% of the time with both memories and 84.0% with facts only. Stated before scoring, reported without a pass mark and not changed. [Results](RESULTS_TOGETHER.md).
+
+**26. No test built the program's window.** A layout edit left an indentation error that stopped the program opening, and every test still passed; only the screenshot run caught it. A test that opens the window on every page was added. An earlier screenshot run had shown a sentence that stopped being true once the agent visits places (that the good berry can change without warning), corrected before anything was published.

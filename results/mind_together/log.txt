@@ -1,0 +1,32 @@
+02:01:50 card before starting: NVIDIA GeForce RTX 3060, 0% busy, 930 MB in use
+02:01:50 memory together, scored round, on NVIDIA GeForce RTX 3060, torch 2.14.1+cu126; files [('configs/mind_together.json', 'aa644e8daa07'), ('aware_mind/world.py', 'e4035e2e343e'), ('aware_mind/core.py', '8281ce8f59e7'), ('aware_mind/learn.py', '40aa241c5326'), ('aware_mind/memory.py', '7002388b0509'), ('aware_mind/semantic.py', '4f200e84d2af'), ('aware_mind/together.py', '01253f3650bd'), ('aware_mind/together_run.py', '557a9389526b')]
+02:06:20 seed 11 done in 4.5 min: first meal right with both memories 82.5% on returns, 83.6% at new places; none 50.4%; wrong 49.7%
+02:10:48 seed 12 done in 4.5 min: first meal right with both memories 85.3% on returns, 83.6% at new places; none 50.0%; wrong 50.2%
+02:15:15 seed 13 done in 4.4 min: first meal right with both memories 83.6% on returns, 81.6% at new places; none 49.3%; wrong 49.9%
+02:19:38 seed 14 done in 4.4 min: first meal right with both memories 81.1% on returns, 82.2% at new places; none 50.3%; wrong 49.7%
+02:23:56 seed 15 done in 4.3 min: first meal right with both memories 90.5% on returns, 92.3% at new places; none 50.0%; wrong 49.3%
+02:25:20 seed 11 reloaded: 122880 figures, largest difference 0
+02:26:40 seed 12 reloaded: 122880 figures, largest difference 0
+02:27:59 seed 13 reloaded: 122880 figures, largest difference 0
+02:29:19 seed 14 reloaded: 122880 figures, largest difference 0
+02:30:39 seed 15 reloaded: 122880 figures, largest difference 0
+02:30:40 P1 first meal right on return visits: PASS 84.6% [80.1%, 89.1%]
+02:30:40 P2 first meal right at new places: PASS 84.7% [79.2%, 90.1%]
+02:30:40 P3 first meal right with no memory: PASS 50.0% [49.5%, 50.5%]
+02:30:40 P4 first meal right with the wrong memory: PASS 49.8% [49.3%, 50.2%]
+02:30:40 P5 early energy, both memories minus none: PASS +0.30 [+0.24, +0.35]
+02:30:40 both: first meal right 84.6% on returns, 84.7% at new places; energy 44.09 a visit, 10.87 in the first 50 steps
+02:30:40 none: first meal right 50.0% on returns, 50.0% at new places; energy 43.59 a visit, 10.58 in the first 50 steps
+02:30:40 wrong: first meal right 50.2% on returns, 49.3% at new places; energy 43.35 a visit, 10.21 in the first 50 steps
+02:30:40 place: first meal right 84.0% on returns, 50.2% at new places; energy 43.75 a visit, 10.73 in the first 50 steps
+02:30:40 facts: first meal right 84.9% on returns, 84.7% at new places; energy 44.29 a visit, 10.85 in the first 50 steps
+02:30:40 a plain rule reading the same memory, returns: right 100.0%, says something in 100.0%
+02:30:40 a plain rule reading the same memory, new: right 100.0%, says something in 100.0%
+02:30:40 a plain rule reading the same memory, all: right 100.0%, says something in 100.0%
+02:30:40 both memories, by earlier visits to the region: 49.4% 61.1% 69.2% 75.9% 80.5% 84.3% 82.7% 83.2% 83.6% 83.2% 86.0% 83.9% 83.6% 86.1% 85.0% 83.5%
+02:30:40 after the reversal, both, in blocks of 4 visits to a region: returns 19.9% 25.9% 32.3% 37.0%; new 36.2% 56.2% 72.8% 82.9%
+02:30:40 after the reversal, facts, in blocks of 4 visits to a region: returns 40.4% 56.0% 75.0% 84.0%; new 36.5% 55.0% 72.3% 82.8%
+02:30:40 after the reversal, place, in blocks of 4 visits to a region: returns 20.5% 26.3% 33.2% 37.2%; new 49.5% 49.8% 50.9% 49.5%
+02:30:40 restart check: largest difference 0.0
+02:30:40 all pass marks met: True
+02:30:40 scored round finished

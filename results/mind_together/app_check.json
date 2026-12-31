@@ -1,0 +1,23 @@
+{
+  "visits": 100,
+  "files": {
+    "results/mind_stage1b/core.pt": "2772576fe2d7",
+    "results/mind_stage3/reader_11.pt": "cbc11a441167",
+    "results/mind_stage3b/reader_11.pt": "ec11c6dad1af"
+  },
+  "starts_identical": 100,
+  "actions_and_energies_identical": 100,
+  "starts_from": {
+    "nothing": 4,
+    "this place's meals": 51,
+    "its region's facts": 45
+  },
+  "kept_rows_identical": true,
+  "meals_kept": 5223,
+  "places": 50,
+  "reopened_state_identical": true,
+  "actions_after_reopening_identical": true,
+  "memory_after_reopening_identical": true,
+  "passed": true,
+  "torch": "2.14.1+cu126"
+}
