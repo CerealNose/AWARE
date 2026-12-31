@@ -2,7 +2,7 @@
 
 <!--dashboard-->
 
-[![Research dashboard. Combined memory passed. Odd places stopped on the first try and met all six practice targets on the second.](docs/mind-progress/figures/research-dashboard.svg?v=60c4034110)](https://cerealnose.github.io/AWARE/#dashboard)
+[![Research dashboard. Combined memory passed. The first odd-places design stopped in practice; the retrained reader passed all six criteria when scored.](docs/mind-progress/figures/research-dashboard.svg?v=41e273af24)](https://cerealnose.github.io/AWARE/#dashboard)
 
 <!--/dashboard-->
 <!--badges-->
@@ -38,7 +38,7 @@ AWARE tests that question with controlled interventions in language models. A se
 
 ## When should AWARE trust a place over a regional rule?
 
-31 December 2026 · Combined memory passed all five formal criteria. The first odd-places design stopped in practice. Its replacement met all six practice targets and still needs a formal score.
+31 December 2026 · Combined memory passed all five formal criteria. The first odd-places design stopped in practice. With one component retrained, the second design narrowly passed all six criteria on its one scored round.
 
 Before tasting a berry, the agent can recall meals from this particular place or use facts gathered across the region. Each of five frozen networks ran 64 individuals for 256 visits each. Every individual built its own memory from what it ate.
 
@@ -58,41 +58,41 @@ Old meals could mislead the agent. On returns during visits 13–16 after a rule
 
 [Combined study](https://github.com/CerealNose/AWARE/blob/0a7b243c46a00b5eccfe6f8eaf328cef2b115721/docs/mind/RESULTS_TOGETHER.md) · [Published rules](https://github.com/CerealNose/AWARE/blob/0a7b243c46a00b5eccfe6f8eaf328cef2b115721/docs/mind/TOGETHER.md)
 
-### Odd places · Two practice rounds
+### Odd places · Scored results
 
 One in eight places breaks the regional rule and keeps its berry when the rule flips. An unseen exception is unpredictable, so the new-place target covers only places that follow the rule. Return visits include exceptions.
 
-| First-meal measure | Target | First design | Retrained reader |
+| First-meal measure | Target | First design (practice) | Retrained reader (scored) |
 | --- | --- | --- | --- |
-| Returns | ≥80% | 66.3% | 82.5% |
-| New, rule-following | ≥80% | 59.2% | 81.0% |
-| No memory | 45–55% | 50.0% | 49.9% |
+| Returns | ≥80% | 66.3% | 82.1% |
+| New, rule-following | ≥80% | 59.2% | 80.7% |
+| No memory | 45–55% | 50.0% | 50.4% |
 | Wrong memory | 45–55% | 49.7% | 51.2% |
-| Gain over facts on returns | Lower 95% bound > 0 | +8.2 pts (lower +6.8) | +8.5 pts (lower +7.6) |
-| Gain over app after reversal¹ | ≥20 pts | +14.9 pts | +25.3 pts |
+| Gain over facts on returns | Lower 95% bound > 0 | +8.2 pts (lower +6.8) | +7.9 pts (lower +6.3) |
+| Gain over app after reversal¹ | ≥20 pts | +14.9 pts | +26.0 pts |
 | Criteria met | 6 of 6 | 3 of 6 | 6 of 6 |
 
-¹ Return visits in the final four visits of the 16-visit reversal test. Each column reports its own practice round. Neither column is a formal result.
+¹ Return visits in the final four visits of the 16-visit reversal test. The first design was never scored. The retrained reader’s practice figures are in the protocol.
 
 The first design changed how the agent chose between memories and slowed forgetting. It missed both accuracy targets and the reversal target. A counting rule still got 98.8% of returns right. That prompted Stage 3g, which retrained only the component that turns regional facts into the agent’s starting state.
 
-[![Familiar exceptions in practice. Both 81.3%, facts alone 20.1%.](docs/memory/exceptions.svg)](docs/memory/exceptions.svg)
+[![Familiar exceptions, scored. Both 80.3%, facts alone 20.0%, previous app 83.4%.](docs/memory/exceptions.svg)](docs/memory/exceptions.svg)
 
 ### Why this matters
 
-When every place followed its region, remembering individual places added no measurable benefit. At familiar exceptions, both memories beat regional facts alone by 61.2 percentage points in the second practice round. The rules for choosing and forgetting are still programmed.
+When every place followed its region, remembering individual places added no measurable benefit. Exceptions change that: at odd places seen before, both memories were right 80.3% of the time, against 20.0% for regional facts alone.
 
-There is a trade-off. The retrained system beat the current app at new rule-following places (81.0% versus 66.9%) but trailed on returns (82.5% versus 84.6%). Both accuracy intervals extend below 80%, and individual networks missed the target.
+The pass is narrow. New rule-following places averaged 80.7% against a target of 80%, and three of five networks fell below it. The new system beat the previous app there (80.7% versus 66.9%) but trailed on returns (82.1% versus 84.4%).
 
 ### What happens next
 
-The published protocol calls for one scored round on unused seeds starting at 8,700,000. All six criteria must pass before the app changes. The current app already uses both memories with the earlier reader.
+All six criteria passed, so the app now uses the retrained reader and the new chooser. This was tested with one odd place in eight and no other rate. Choosing and forgetting are still programmed, and learned forgetting remains a separate future experiment.
 
-[First practice report](https://github.com/CerealNose/AWARE/blob/0a7b243c46a00b5eccfe6f8eaf328cef2b115721/docs/mind/RESULTS_CHOOSER.md) · [Retraining, practice and formal protocol](https://github.com/CerealNose/AWARE/blob/0a7b243c46a00b5eccfe6f8eaf328cef2b115721/docs/mind/CHOOSER2.md)
+[First practice report](https://github.com/CerealNose/AWARE/blob/0a7b243c46a00b5eccfe6f8eaf328cef2b115721/docs/mind/RESULTS_CHOOSER.md) · [Retraining, practice and formal protocol](https://github.com/CerealNose/AWARE/blob/0a7b243c46a00b5eccfe6f8eaf328cef2b115721/docs/mind/CHOOSER2.md) · [Scored results](https://github.com/CerealNose/AWARE/blob/b22d3268a8a755d88d6654d219f97c47c0bb66ed/docs/mind/RESULTS_CHOOSER2.md)
 
 ### Inside the app · Both memories enabled
 
-Across 100 visits the app matched the study code on starting states, actions, energy and all 5,223 stored meals. Restarting mid-visit reproduced the uninterrupted run. The screens show one individual’s journal in a world without reversals. Its counts are separate from the study scores.
+Across 100 visits, 14 of them to odd places, the app matched the study code on starting states, actions, energy and all 5,204 stored meals. Restarting mid-visit reproduced the uninterrupted run. The screens show one individual’s journal in a world without reversals. Its counts are separate from the study scores.
 
 [![How the agent started this visit and its first-meal history](docs/memory/17-own-memory.png)](docs/memory/17-own-memory.png)
 
