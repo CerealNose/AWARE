@@ -167,7 +167,8 @@ def test_a_place_that_agreed_with_its_region_goes_by_the_region_and_one_that_did
 
 
 def test_second_study_adds_one_comparison_and_keeps_the_marks():
-    import json, pathlib
+    import json
+    import pathlib
     from aware_mind import chooser_run
     root = pathlib.Path(__file__).resolve().parents[1] / "configs"
     first, second = (json.loads((root / f).read_text()) for f in ("mind_chooser.json", "mind_chooser2.json"))

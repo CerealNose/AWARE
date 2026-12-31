@@ -4,12 +4,16 @@ reopened and compared with one that was never closed. A check of the program, no
 
     python tools/check_app.py [--visits 100]
 """
-import argparse, hashlib, json, pathlib, sys, tempfile
+import argparse
+import hashlib
+import json
+import pathlib
+import sys
+import tempfile
 
 import torch
 
-root = pathlib.Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(root))
+sys.path.insert(0, str(root := pathlib.Path(__file__).resolve().parents[1]))
 
 from aware_mind import learn, life
 from aware_mind.semantic import NO_SWAP

@@ -15,8 +15,8 @@ import time
 
 import torch
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT := pathlib.Path(__file__).resolve().parents[1]))
+
 from aware_mind import learn
 from aware_mind.core import Core
 from aware_mind.forget import new_places, noisy
