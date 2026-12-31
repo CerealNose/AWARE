@@ -1,0 +1,15 @@
+{
+  "stage": "3f",
+  "seeds": [11, 12, 13, 14, 15],
+  "network": "results/mind_stage1b/B_{seed}.pt",
+  "reliability": 0.75,
+  "meals": 3,
+  "life": 60,
+  "rates": [0, 0.0625, 0.16666666666666666],
+  "unseen_rate": 0.1,
+  "visits": 48,
+  "checkpoint_every": 4,
+  "new_per_region": 16,
+  "half_lives": [0.5, 1, 2, 4, 8, 16, 32, null],
+  "check": {"network_seed": 11, "regions": 256, "seed": 2300000, "gain": 0.08, "other_rates": [0.03, 0.0625, 0.1, 0.16666666666666666, 0.25, 0.35, 0.5]}
+}

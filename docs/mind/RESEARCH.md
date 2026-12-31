@@ -67,6 +67,19 @@ Stage 3 used neither a learned external memory nor a longer-context model. The p
 | Forgetting by a fixed discount | [Garivier and Moulines 2008](https://doi.org/10.48550/arXiv.0805.3415): older rewards count for less, so changes can be followed | the same kind of discount as the two-visit half-life, which was set by hand |
 | Learning how fast to forget | [Nassar et al. 2010](https://doi.org/10.1523/JNEUROSCI.0822-10.2010); [Behrens et al. 2007](https://doi.org/10.1038/nn1954) (not read in full): people raise their learning rate when the world changes | candidate for a separate experiment |
 
+## Forgetting when changes are unannounced, added for stages 3e and 3f
+
+| Question | Prior work | What this project takes from it |
+|---|---|---|
+| The best possible rule | [Adams and MacKay 2007](https://doi.org/10.48550/arXiv.0710.3742): exact online inference over the time since the last change, when what follows a change is independent of what came before | stage 3f's ceiling is this model, cut down to six possible rules per region. A change here swaps the berries, so a rule that knew that could do better still; that figure is reported beside it |
+| Learning how often changes come | [Wilson et al. 2010](https://doi.org/10.1162/NECO_a_00007): the rate of change is itself inferred from the data | not used by stage 3f's observer, which is given the rate |
+| What should move the rate of forgetting | [Nassar et al. 2010](https://doi.org/10.1523/JNEUROSCI.0822-10.2010): a cut-down ideal observer sets its learning rate from how surprising an outcome is and how long things have been stable | the planned learned rule was to be shown surprise and how much count it holds; it was not built |
+| Whether a network can learn this | [Genewein et al. 2023](https://doi.org/10.48550/arXiv.2302.03067): networks trained on coin flips whose bias switches nearly matched the Bayes-optimal predictor, and when the switches came at regular intervals they learned the intervals and did as well as one told them; some were less robust off the training distribution | changes in stage 3f come at irregular times, so that a timetable cannot be learned |
+| Learned forgetting gates | [Gers et al. 2000](https://doi.org/10.1162/089976600300015015), read as the 1999 technical report: a network can learn when to clear its own memory | the general idea; the planned rule was to set how much of a count table to keep, not a cell's contents |
+| Mixing several forgetting speeds | [Herbster and Warmuth 1998](https://doi.org/10.1023/A:1007424614876) (not read in full): follow whichever expert has done best lately | the planned untrained rival in stage 3f, not built |
+
+Stage 3e, which came before 3f, asked whether one fixed forgetting speed was enough on noisy, brief visits with changes on a regular timetable. Its stop rule fired (one speed came within 6.8 points of each condition's best; the limit was 8), so no forgetting rule was built there. Stage 3f's check stopped too: with changes at irregular times, an exact observer that could only forget was 4.8 points ahead of the best single speed, under the 8 required. [Both records](STOPS_3E_3F.md).
+
 ## Coverage
 
 This is the review needed to choose stage 1, with the memory work for stage 3 added later. It is not the full review in the master specification. Developmental robotics, artificial life, open-ended learning and meta-learning beyond recurrent agents still need proper reading.

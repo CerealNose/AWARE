@@ -12,6 +12,10 @@ A small agent that learns by experience in a simulated valley. It has no languag
 
 More screens: [dashboard](docs/screenshots/01-dashboard.png), [neural activity](docs/screenshots/03-neural-activity.png), [language model](docs/screenshots/13-language-settings.png), [controls](docs/screenshots/14-system-controls.png). All are from the running Windows program. They show the standard core, seed 1, which is **not validated**. Replies were reworded by llava:7b, with AWARE's own facts beneath.
 
+### Stages 3e and 3f in brief
+
+Could a rule learn how fast to forget from noisy evidence? **Both stages stopped at their early check, so no forgetting rule was built or scored.** In stage 3e one fixed speed came within 6.8 points of each condition's best. In stage 3f, with changes at unpredictable times, an exact observer that could only forget beat the best single speed by 4.8 points, under the 8 required. [The record](docs/mind/STOPS_3E_3F.md).
+
 ### Stage 3d in brief
 
 Does rehearsing stored lives that include random moves keep more of the first world? **Stage 3d passed all three pass rules on its one scored round.** Networks kept 92% [91, 94] of their first-world energy and reached 106% [103, 109] of it in the mirrored world, and kept 8 points [2, 15] more than the same networks rehearsing their own moves. Those comparison networks also cleared both 80% marks on average this time, so the marks alone do not show that the random moves were needed. The method needs lives stored before the change; nothing here is learned forgetting. [Full results](docs/mind/RESULTS_3D.md) and [rules](docs/mind/STAGE3D.md).

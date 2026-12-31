@@ -1,0 +1,14 @@
+{
+  "stage": "3e",
+  "seeds": [11, 12, 13, 14, 15],
+  "network": "results/mind_stage1b/B_{seed}.pt",
+  "reliability": 0.75,
+  "meals": 3,
+  "life": 60,
+  "periods": [0, 16, 6],
+  "visits": 48,
+  "checkpoint_every": 4,
+  "new_per_region": 16,
+  "half_lives": [0.5, 1, 2, 4, 8, 16, 32, null],
+  "feasibility": {"network_seed": 11, "regions": 256, "seed": 2100000, "within": 0.08}
+}

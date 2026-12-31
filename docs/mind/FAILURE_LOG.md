@@ -42,3 +42,6 @@
 
 **21. One re-measured figure in 330 did not agree.** A difference in the sixth decimal place of a starting state changed one action, and the shared random stream carried it to other places. Single lives are not reproducible across implementations.
 
+**22. Stage 3e stopped before anything was built.** On noisy, brief visits with changes on a regular timetable, one forgetting speed (half-life 4 visits) came within 6.8 points of each condition's best; the stop rule was 8. The rule compared only fixed speeds, so it could not say what a rule that changed speed within a life might gain.
+
+**23. Stage 3f stopped at its check.** With changes at unpredictable times, an exact observer that could only forget beat the best single half-life by 4.8 points (4.1 on the changing conditions); the stop rule was 8. The planned learned rule would very likely have missed its own 5-point pass mark. [Both records](STOPS_3E_3F.md).

@@ -1,0 +1,9 @@
+00:47:35 card before starting: NVIDIA GeForce RTX 3060, 3% busy, 922 MB in use
+00:47:44 same meals as the check: largest difference from its figures 3.9e-09
+00:47:44 best single half-life on average: 2
+00:47:44 changes never: that half-life 87.7%, the condition's own best fixed one 96.2%, told when changes happen 96.2%
+00:47:44 changes every 16: that half-life 69.8%, the condition's own best fixed one 71.6%, told when changes happen 82.1%
+00:47:44 changes every 6: that half-life 49.6%, the condition's own best fixed one 54.9%, told when changes happen 65.6%
+00:47:44 averaged over conditions, gain over the single half-life: picking each condition's best +5.2 points; told when changes happen +12.2 points
+00:47:45 the stop figure was 6.8 points (stops at 8 or less); resampling regions 95% of draws fall between 6.2 and 7.7, and 1% are over the line
+finished with code 0 

@@ -1,0 +1,17 @@
+00:32:47 torch 2.14.1+cu126; cards ['NVIDIA GeForce RTX 3060', 'NVIDIA GeForce RTX 4060']
+00:32:47 card before starting: NVIDIA GeForce RTX 3060, 3% busy, 894 MB in use
+00:32:47 making the data on the 3060
+00:34:04 3060 run 1: 600 updates in 70 s, loss 0.7635 to 0.5395
+00:35:06 3060 run 2: 600 updates in 62 s, loss 0.7635 to 0.5395
+00:35:35 4060 run 1: 600 updates in 29 s, loss 0.7635 to 0.5396
+00:36:04 4060 run 2: 600 updates in 29 s, loss 0.7635 to 0.5396
+00:36:05 training compared: {'same_card_3060': '0.00e+00', 'same_card_4060': '0.00e+00', 'between_cards_early': '1.19e-07', 'between_cards_late': '1.00e-04', 'between_cards_unseen': '6.59e-05'}
+00:36:05 repeated arithmetic on the 4060 for 5 minutes
+00:37:06   1 min: 3250 products, 0 wrong, last 50 took 0.93 s
+00:38:06   2 min: 6500 products, 0 wrong, last 50 took 0.93 s
+00:39:06   3 min: 9700 products, 0 wrong, last 50 took 0.93 s
+00:40:06   4 min: 12900 products, 0 wrong, last 50 took 0.93 s
+00:41:06   5 min: 16150 products, 0 wrong, last 50 took 0.93 s
+00:41:06   {'products': 16150, 'wrong': 0, 'gap_to_processor': 2.60084034784845e-06, 'first_tenth_seconds': 0.9269445613026619, 'last_tenth_seconds': 0.9319996982812881}
+00:41:06 PASSED
+finished with code 0 
