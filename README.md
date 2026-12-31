@@ -1,6 +1,6 @@
 # AWARE
 
-> **Development branch `artificial-mind`.** Two separate lines of work live here. The published research on self-monitoring in language models (release v0.1.0) is unchanged and starts at [Language model research](#language-model-research). This first part describes **AWARE-Mind**, a new experiment whose first stage, a follow-up to it, two memory studies and a test of both memories together have finished. The program now uses both memories. A follow-up on how it chooses between them failed in practice and was stopped. A second try, with one reader retrained, met all six of its marks, and the program now uses it.
+> **Development branch `artificial-mind`.** Two separate lines of work live here. The published research on self-monitoring in language models (release v0.1.0) is unchanged and starts at [Language model research](#language-model-research). This first part describes **AWARE-Mind**, a new experiment whose first stage, a follow-up to it, two memory studies and a test of both memories together have finished. The program now uses both memories. A follow-up on how it chooses between them failed in practice and was stopped. A second try, with one reader retrained, met all six of its marks, and the program now uses it. Looking ahead before moving was stopped at its first check: there was too little to gain.
 
 ## AWARE-Mind
 
@@ -25,6 +25,10 @@ Does one individual that fills its own memory still choose well? **All five pass
 ### Odd places and a new chooser, in brief
 
 Can place memory earn its keep if some places break their region's rule? **Practice missed three of six pass marks, so the experiment stopped before scoring.** The new design, a new chooser with slower forgetting, was right 66.3% of the time on returns, against 84.1% for the one in use. A plain rule reading the same memory was right 98.8%, so what failed is turning region facts into a starting state. The program was not changed then. These are practice figures. [Results](docs/mind/RESULTS_CHOOSER.md) and [design](docs/mind/CHOOSER.md).
+
+### Stage 4 in brief
+
+Does looking ahead before moving beat acting on habit? **Stage 4 stopped at its first check, so no planner was built or scored.** Given true knowledge of each move's result and of the way to a good berry in view, the agent gained 2.0% in energy at best, where 10% was needed to go on. Helpers added afterwards, with no ban on harmful moves, reached 8.4%. This is about one small world, not about planning in general. [Results](docs/mind/RESULTS_4.md).
 
 ### Stages 3e and 3f in brief
 
@@ -77,6 +81,7 @@ Training the network to predict slowed learning to act. With twice the training 
 | Using a named place's past meals on a later visit | Measured: stage 3a criteria met; used by the living agent; with the facts below it added nothing until some places broke their region's rule |
 | Using facts about traits at places never visited | Measured: stage 3b criteria met; used by the living agent, with a reader retrained for places that break the rule; forgetting is a fixed setting, not learned |
 | Learning mirrored moves without losing the first world | Measured: stage 3c criteria not met; stage 3d criteria met, with lives stored before the change; a study, the living agent does not use it |
+| Looking ahead before moving | Checked only: with true knowledge it added at most 8.4% in this world; stage 4 stopped, nothing built |
 | Semantic concepts formed by the agent, learned forgetting, self-model, metacognition, curiosity, own goals, internet research, voice, images | Planned, not built |
 
 Criteria were fixed before the runs: [hypotheses](docs/mind/HYPOTHESES.md). See also the [results](docs/mind/RESULTS.md), [research review](docs/mind/RESEARCH.md), [architecture](docs/mind/ARCHITECTURE.md), [language interface](docs/mind/LANGUAGE_INTERFACE.md), [roadmap](docs/mind/ROADMAP.md), [decisions](docs/mind/DECISIONS.md) and [failure log](docs/mind/FAILURE_LOG.md).

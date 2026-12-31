@@ -1,0 +1,11 @@
+{
+  "stage": "4",
+  "first_seed": 11,
+  "seeds": [11, 12, 13, 14, 15],
+  "network": "results/mind_stage1b/B_{seed}.pt",
+  "lives": 1024,
+  "ceiling_seed": 4100000,
+  "criteria": {
+    "ceiling_gain": 0.1
+  }
+}

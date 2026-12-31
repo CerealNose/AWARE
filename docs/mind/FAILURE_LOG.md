@@ -64,3 +64,6 @@
 
 **32. The check that the graphics card is free looked at the wrong card.** It reads the card `nvidia-smi` lists first, the RTX 4060, while the work ran on the RTX 3060. The load of the RTX 3060 before the retraining, practice and scored runs of the second try was not recorded. It is not fixed yet.
 
+**33. Stage 4 stopped at its first check.** Given true knowledge of each move's result and of the way to a good berry in view, the stage 1b agent gained 2.0% in energy at best, where 10% was needed to go on. A version of the helpers added afterwards, with no ban on harmful moves, gained 8.4%. No planner was built. [Results](RESULTS_4.md).
+
+**34. Entry 12 gave too narrow a cause.** It put the harm done by vetoing down to unreliable predictions. In the training world, version B forbidden to take harmful moves, with no forbidding ever wrong, also lost energy: 10.9%, against a gain of 2.4% without the ban. Entry 12's figures are unchanged.
