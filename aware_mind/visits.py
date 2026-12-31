@@ -1,23 +1,36 @@
 """The living agent's places and memory. Each life is a visit to a place. What it eats there is kept by place and counted by trait
 within the place's region, and a visit starts from whichever of the two the chooser picks (together.Recall). The places are built
-as in docs/mind/TOGETHER.md: the good berry never changes during a visit and every place follows its region's rule. Unlike that
-study, visits have no end and no rule is ever reversed. Nothing is trained here, and the chooser is a programmed rule."""
+as in docs/mind/CHOOSER2.md: the good berry never changes during a visit, and a place follows its region's rule unless it is odd.
+Unlike that study, visits have no end, no rule is ever reversed and a new place is odd by chance, not exactly one in eight.
+Nothing is trained here, and the chooser is a programmed rule.
+
+The facts reader decides the world and the chooser an individual is born with: those it was tested with. The stage 3g reader,
+trained where some places are odd, brings odd places, slower forgetting and the chooser of CHOOSER2.md. The stage 3b reader brings
+what the program did before."""
 import torch
 
 from .memory import load_reader, save_reader
-from .semantic import TRAITS, good
+from .memory import knows
+from .semantic import TRAITS, Claims, evidence, good, rule_of_thumb
 from .semantic import load_reader as load_fact_reader
 from .semantic import rules as draw_rules
 from .semantic import save_reader as save_fact_reader
-from .together import Memory, Recall
+from .together import HALF_LIFE, Memory, Recall
 
 REGIONS = 4
 RETURN = .5  # chance that a visit goes back to a place already seen, once its region has one
 
 
+def settings(extra):
+    """The chooser and world that go with a facts reader, from what was saved with it."""
+    if not extra.get("odd_one_in"): return dict(half_life=HALF_LIFE, by_agreement=False), 0
+    return dict(half_life=extra["half_life"], by_agreement=True), extra["odd_one_in"]
+
+
 class Visits:
     def __init__(s, place_reader, fact_reader, extras):
-        s.recall, s.extras = Recall(place_reader, fact_reader), extras
+        chooser, s.odd_one_in = settings(extras[1])
+        s.recall, s.extras, s._stood = Recall(place_reader, fact_reader, **chooser), extras, (None, {})
 
     @classmethod
     def begin(cls, files, training, size, seed):
@@ -42,12 +55,37 @@ class Visits:
         else:
             place = len(s.places)
             s.places.append(dict(region=region, traits=torch.randint(0, 2, (TRAITS,), generator=s.rng)))
+            if s.odd_one_in: s.places[place]["odd"] = int(torch.randint(s.odd_one_in, (1,), generator=s.rng)) == 0
         at = s._at(place, region)
         h, route, says = s.recall.start(s.memory, at["place"], at["region"], at["traits"], use_place=s.on, use_facts=s.on)
-        s.here = dict(place=place, region=region, returned=back, route=int(route), says=int(says), visit=s.count[region], good=int(good(s.rule, at["region"], at["traits"])))
+        s.here = dict(place=place, region=region, returned=back, route=int(route), says=int(says), visit=s.count[region], good=s.good_at(place))
         s.count[region] += 1
         s.ate, s.r = [], []
         return h, s.here["good"]
+
+    def good_at(s, place):
+        """The good berry at a place: the one its region's rule gives, or at an odd place the other one."""
+        p = s.places[place]
+        ruled = int(good(s.rule, torch.tensor([p["region"]]), p["traits"][None]))
+        return 5 - ruled if p.get("odd") else ruled
+
+    def standing(s, place):
+        """What the kept meals say of a place: whether, at the last visit at which something was eaten there, the latest meal showed
+        what a count of the region's meals had led one to expect. None where there was nothing to compare. It is the test the
+        chooser of CHOOSER2.md applies. It reads only what was eaten: the agent is never told which places are odd."""
+        rows = s.memory.claims.rows
+        if s._stood[0] != len(s.memory.claims): s._stood = (len(s.memory.claims), {})
+        if place not in s._stood[1]:
+            mine, out = rows["place"] == place, None
+            if mine.any():
+                region = s.places[place]["region"]
+                before = (rows["region"] == region) & (rows["visit"] < rows["visit"][mine].max())
+                then = Claims({k: v[before] for k, v in rows.items()})
+                said = int(rule_of_thumb(evidence(then.counts(REGIONS, s.recall.half_life), torch.tensor([region]), s.places[place]["traits"][None])))
+                showed = int(knows(s.memory.store.recent(torch.tensor([place]), s.recall.place_reader.k)))
+                if said and showed: out = said == showed
+            s._stood[1][place] = out
+        return s._stood[1][place]
 
     def _at(s, place, region): return dict(place=torch.tensor([place]), region=torch.tensor([region]), traits=s.places[place]["traits"][None])
 

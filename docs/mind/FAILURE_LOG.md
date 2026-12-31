@@ -57,3 +57,10 @@
 **28. A setting was chosen from a simulation that left out the trained reader.** Half-life 8 was proposed because counting alone said new places needed it. With the reader, new places did worse (59.2% against 67.2% at half-life 2, on the same practice lives). The plan noted the risk, and it was not tested before the setting was proposed.
 
 **29. Two table columns were cut off on Windows** in published screenshots: the network's weight counts and the claim numbers of stage 1. Both were given fixed widths. The longest text in the "Needed" column is still shortened.
+
+**30. One retrained reader fell short where there are no odd places.** Network 12's got 75.1% of first meals right at new places there, against 85.7% with its earlier reader, and 82.7% with odd places. The stop rule applied to network 11's reader, which passed. Network 12's was kept and reported.
+
+**31. The pass in the second try is narrow.** At new places the mean was 80.7% where 80% was needed. Three of five networks were below 80% there, and without network 15 the other four average 78.5%. [Results](RESULTS_CHOOSER2.md).
+
+**32. The check that the graphics card is free looked at the wrong card.** It reads the card `nvidia-smi` lists first, the RTX 4060, while the work ran on the RTX 3060. The load of the RTX 3060 before the retraining, practice and scored runs of the second try was not recorded. It is not fixed yet.
+

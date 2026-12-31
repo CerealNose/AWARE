@@ -1,18 +1,22 @@
 # AWARE
 
-> **Development branch `artificial-mind`.** Two separate lines of work live here. The published research on self-monitoring in language models (release v0.1.0) is unchanged and starts at [Language model research](#language-model-research). This first part describes **AWARE-Mind**, a new experiment whose first stage, a follow-up to it, two memory studies and a test of both memories together have finished. The program now uses both memories. A follow-up on how it chooses between them failed in practice and was stopped.
+> **Development branch `artificial-mind`.** Two separate lines of work live here. The published research on self-monitoring in language models (release v0.1.0) is unchanged and starts at [Language model research](#language-model-research). This first part describes **AWARE-Mind**, a new experiment whose first stage, a follow-up to it, two memory studies and a test of both memories together have finished. The program now uses both memories. A follow-up on how it chooses between them failed in practice and was stopped. A second try, with one reader retrained, met all six of its marks, and the program now uses it.
 
 ## AWARE-Mind
 
 A small agent that learns by experience in a simulated valley. It has no language model inside. A replaceable language interface lets you ask it questions, and the AWARE Cognitive Laboratory shows what it does. It is a study of adaptive behaviour. It is not conscious, and nothing here claims that it is.
 
-![The memory screen: what this visit started from, and first meals so far](docs/screenshots_together/17-own-memory.png)
+![The memory screen: what this visit started from, and first meals so far](docs/screenshots_chooser2/17-own-memory.png)
 
-![The laboratory, showing the valley and the last decision](docs/screenshots_together/04-virtual-environment.png)
+![The laboratory, showing the valley and the last decision](docs/screenshots_chooser2/04-virtual-environment.png)
 
-![Asking it questions](docs/screenshots_together/02-communication.png)
+![Asking it questions](docs/screenshots_chooser2/02-communication.png)
 
-More screens: [dashboard](docs/screenshots_together/01-dashboard.png), [neural activity](docs/screenshots_together/03-neural-activity.png), [controls and the memory off switch](docs/screenshots_together/14-system-controls.png). All are from the running Windows program as it now opens: version B, seed 11, with both memories. No language model was connected, so the replies are AWARE's own facts, unedited. The counts on the memory screen come from one individual's own journal and are not a test. [Earlier screens](docs/screenshots) show the program before memory, with the standard core, seed 1, which is **not validated**.
+More screens: [dashboard](docs/screenshots_chooser2/01-dashboard.png), [neural activity](docs/screenshots_chooser2/03-neural-activity.png), [controls and the memory off switch](docs/screenshots_chooser2/14-system-controls.png). All are from the running Windows program as it now opens: version B, seed 11, with both memories. No language model was connected, so the replies are AWARE's own facts, unedited. The counts on the memory screen come from one individual's own journal and are not a test. [Earlier screens](docs/screenshots) show the program before memory, with the standard core, seed 1, which is **not validated**.
+
+### Odd places, second try, in brief
+
+The facts reader was retrained in a world where one place in 8 breaks its region's rule. Nothing else changed from the first try. **All six pass marks were met on the one scored round, narrowly.** The first meal was right 82.1% of the time [75.6, 88.7] on return visits and 80.7% [73.4, 87.9] at new places, where 80% was needed, and three of the five networks were below 80% at new places. At odd places seen before it was right 80.3% of the time, against 20.0% with facts alone, so place memory now has a job. The earlier arrangement was still better on return visits (84.4%), and a plain counting rule reading the same memory was right 98.5% of the time. [Full results](docs/mind/RESULTS_CHOOSER2.md) and [rules](docs/mind/CHOOSER2.md).
 
 ### Both memories together, in brief
 
@@ -20,7 +24,7 @@ Does one individual that fills its own memory still choose well? **All five pass
 
 ### Odd places and a new chooser, in brief
 
-Can place memory earn its keep if some places break their region's rule? **Practice missed three of six pass marks, so the experiment stopped before scoring.** The new design, a new chooser with slower forgetting, was right 66.3% of the time on returns, against 84.1% for the one in use. A plain rule reading the same memory was right 98.8%, so what failed is turning region facts into a starting state. The program is unchanged. These are practice figures. [Results](docs/mind/RESULTS_CHOOSER.md) and [design](docs/mind/CHOOSER.md).
+Can place memory earn its keep if some places break their region's rule? **Practice missed three of six pass marks, so the experiment stopped before scoring.** The new design, a new chooser with slower forgetting, was right 66.3% of the time on returns, against 84.1% for the one in use. A plain rule reading the same memory was right 98.8%, so what failed is turning region facts into a starting state. The program was not changed then. These are practice figures. [Results](docs/mind/RESULTS_CHOOSER.md) and [design](docs/mind/CHOOSER.md).
 
 ### Stages 3e and 3f in brief
 
@@ -70,8 +74,8 @@ Training the network to predict slowed learning to act. With twice the training 
 | Adapting within a life to a hidden change | Measured: criterion met, also in seven unseen versions of the valley |
 | Identity, journal, exact restart | Implemented, covered by automated tests |
 | Language interface | Implemented, covered by automated tests; recognises 58% of test messages with keywords, no better with the two local models tried |
-| Using a named place's past meals on a later visit | Measured: stage 3a criteria met; used by the living agent; with the facts below also present it added nothing |
-| Using facts about traits at places never visited | Measured: stage 3b criteria met; used by the living agent; forgetting is a fixed setting, not learned |
+| Using a named place's past meals on a later visit | Measured: stage 3a criteria met; used by the living agent; with the facts below it added nothing until some places broke their region's rule |
+| Using facts about traits at places never visited | Measured: stage 3b criteria met; used by the living agent, with a reader retrained for places that break the rule; forgetting is a fixed setting, not learned |
 | Learning mirrored moves without losing the first world | Measured: stage 3c criteria not met; stage 3d criteria met, with lives stored before the change; a study, the living agent does not use it |
 | Semantic concepts formed by the agent, learned forgetting, self-model, metacognition, curiosity, own goals, internet research, voice, images | Planned, not built |
 
@@ -88,7 +92,9 @@ python -m aware_mind.stage3b       # facts about traits: needs the stage 1b netw
 python -m aware_mind.stage3c       # rehearsal and weight penalty: needs the stage 1b networks
 python -m aware_mind.stage3d --networks   # wider stored lives, new networks; then --practice, then no option
 python -m aware_mind.together_run  # both memories together: needs stage 1b, 3 and 3b files
-python -m aware_mind.gui           # open the laboratory: version B, seed 11, with both memories
+python -m aware_mind.stage3g       # the facts reader retrained on odd places; then --rest for the other four
+python -m aware_mind.chooser_run --config configs/mind_chooser2.json   # odd places, second try: --practice, then no option
+python -m aware_mind.gui           # open the laboratory: version B, seed 11, with both memories (needs stage 1b, 3 and 3g files)
 python -m aware_mind.gui --mind mind_plain --no-memory   # a new individual with one valley and no memory
 python -m aware_mind.check         # test that the language interface changes nothing
 ```

@@ -16,8 +16,10 @@ import torch
 sys.path.insert(0, str(root := pathlib.Path(__file__).resolve().parents[1]))
 
 from aware_mind import learn, life
-from aware_mind.semantic import NO_SWAP
-from aware_mind.together import ROUTES, Memory
+from aware_mind.memory import load_reader
+from aware_mind.semantic import NO_SWAP, good
+from aware_mind.semantic import load_reader as load_fact_reader
+from aware_mind.together import ROUTES, Memory, Recall
 from aware_mind.world import ACTIONS, Places
 
 
@@ -28,12 +30,14 @@ def same(a, b): return all(torch.equal(a[k], b[k]) for k in a)
 
 
 def main():
-    p = argparse.ArgumentParser(); p.add_argument("--visits", type=int, default=100); p.add_argument("--out", default=root / "results" / "mind_together" / "app_check.json")
+    p = argparse.ArgumentParser(); p.add_argument("--visits", type=int, default=100); p.add_argument("--out", default=root / "results" / "mind_chooser2" / "app_check.json")
     a = p.parse_args(); torch.set_num_threads(2)
     core = root / "results" / "mind_stage1b" / "core.pt"
-    readers = (root / "results" / "mind_stage3" / "reader_11.pt", root / "results" / "mind_stage3b" / "reader_11.pt")
+    readers = (root / "results" / "mind_stage3" / "reader_11.pt", root / "results" / "mind_stage3g" / "reader_11.pt")
+    c = json.loads((root / "configs" / "mind_chooser2.json").read_text(encoding="utf-8"))
+    study_recall = Recall(load_reader(readers[0])[0], load_fact_reader(readers[1])[0], half_life=c["half_life"], by_agreement=True)  # the study's chooser, built here, not taken from the app
     out = dict(visits=a.visits, files={f.relative_to(root).as_posix(): digest(f) for f in (core, *readers)},
-               starts_identical=0, actions_and_energies_identical=0, starts_from={r: 0 for r in ROUTES})
+               starts_identical=0, actions_and_energies_identical=0, good_berry_as_built=0, visits_to_odd_places=0, starts_from={r: 0 for r in ROUTES})
     with tempfile.TemporaryDirectory() as tmp:
         tmp = pathlib.Path(tmp)
         m = life.Mind(tmp / "a", core, seed=0, readers=readers)
@@ -42,7 +46,10 @@ def main():
             at = m.visits.here
             place, region = torch.tensor([at["place"]]), torch.tensor([at["region"]])
             traits = m.visits.places[at["place"]]["traits"][None]
-            h, route, _ = m.visits.recall.start(study, place, region, traits)
+            h, route, _ = study_recall.start(study, place, region, traits)
+            odd, ruled = bool(m.visits.places[at["place"]]["odd"]), int(good(m.visits.rule, region, traits))
+            out["good_berry_as_built"] += int(at["good"] == (5 - ruled if odd else ruled) == int(m.world.good[0]))
+            out["visits_to_odd_places"] += int(odd)
             out["starts_identical"] += int(torch.equal(h, m.h) and int(route) == at["route"])
             out["starts_from"][ROUTES[int(route)]] += 1
             world = Places(1, NO_SWAP)
@@ -56,6 +63,7 @@ def main():
             study.add(dict(place=place, region=region, visit=torch.tensor([at["visit"]]), traits=traits), lived, visit)
         out["kept_rows_identical"] = same(study.store.rows, m.visits.memory.store.rows) and same(study.claims.rows, m.visits.memory.claims.rows)
         out["meals_kept"], out["places"] = len(m.visits.memory.store), len(m.visits.places)
+        out["odd_places"] = sum(p["odd"] for p in m.visits.places)
 
         # close in the middle of a visit, reopen, and compare with an individual that lived straight through
         for _ in range(100): m.tick()
@@ -70,7 +78,7 @@ def main():
         out["memory_after_reopening_identical"] = bool(same(again.visits.memory.store.rows, straight.visits.memory.store.rows)
                                                        and same(again.visits.memory.claims.rows, straight.visits.memory.claims.rows))
         again.close(); straight.close()
-    out["passed"] = bool(out["starts_identical"] == out["actions_and_energies_identical"] == a.visits and all(out["starts_from"].values())
+    out["passed"] = bool(out["starts_identical"] == out["actions_and_energies_identical"] == out["good_berry_as_built"] == a.visits and all(out["starts_from"].values()) and out["odd_places"] > 0
                          and all(out[k] for k in ("kept_rows_identical", "reopened_state_identical", "actions_after_reopening_identical", "memory_after_reopening_identical")))
     out["torch"] = torch.__version__
     pathlib.Path(a.out).parent.mkdir(parents=True, exist_ok=True)

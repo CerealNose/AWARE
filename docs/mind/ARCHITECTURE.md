@@ -31,7 +31,9 @@ The predictions do not feed into the choice. Whether they should is a question f
 
 ## Memory between visits
 
-Each life of the continuing individual is a visit to a place in one of four regions. The program keeps what was eaten there, by place, and counts it by the place's traits within its region. A visit starts from this place's meals if there are any, otherwise from its region's facts, otherwise blank. A small learned reader turns either one into the 192 units of the starting state; the core's weights are not changed. The choice between the two, and halving old facts every 2 visits to a region, are fixed rules. An off switch starts every visit blank. [Measured results](RESULTS_TOGETHER.md).
+Each life of the continuing individual is a visit to a place in one of four regions. The program keeps what was eaten there, by place, and counts it by the place's traits within its region. About one place in 8 is odd and breaks its region's rule, and the agent is never told which. A visit starts from the region's facts at a new place, and at a place that last showed what those facts had led one to expect. Another visited place starts from its own meals. With nothing to go on, the start is blank. A small learned reader turns meals or facts into the 192 units of the starting state; the core's weights are not changed. The choice between the two, and halving old facts every 8 visits to a region, are fixed rules. An off switch starts every visit blank. [Measured results](RESULTS_CHOOSER2.md).
+
+An individual saved by the earlier program keeps its earlier rules: no odd places, this place's meals if there are any and otherwise its region's facts, and facts halved every 2 visits ([results](RESULTS_TOGETHER.md)).
 
 ## Rules that tests enforce
 

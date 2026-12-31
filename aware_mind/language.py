@@ -43,7 +43,7 @@ class Reply:
 def visit_fact(mind):
     """Where an agent with places is now, and what it started the visit from."""
     h = mind.visits.here
-    start = ("I started it with nothing remembered.", "I started it from the meals I had at this place.", "I started it from what I ate at other places in this region.")[h["route"]]
+    start = ("I started it with nothing remembered.", "I started it from the meals I had at this place.", "I started it from what I have eaten in this region.")[h["route"]]
     return Fact(f"This visit is to place {h['place'] + 1} in region {h['region'] + 1}, {'where I have been before' if h['returned'] else 'which is new to me'}. {start}", "observed")
 
 

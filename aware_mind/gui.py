@@ -59,6 +59,7 @@ def parts(mind):
     if not v: return PARTS
     state = "Working" if v.on else "Switched off"
     used = {"Episodic memory, kept by place": "starts a return visit; reader from stage 3a", "Semantic memory": "starts a visit to a new place; reader from stage 3b"}
+    if v.recall.by_agreement: used = {"Episodic memory, kept by place": "for places unlike their region; stage 3a", "Semantic memory": "for new and typical places; stage 3g"}
     return [(name, state, used[name]) if name in used else (name, status, note) for name, status, note in PARTS]
 
 
@@ -314,10 +315,13 @@ class Window(W.QMainWindow):
         g = W.QGridLayout(); g.setSpacing(14)
         s.o_now, s.o_size = label("", "", True), label("", "dim", True)
         s.o_by = table(["How the visit started", "Visits with a meal", "First meal fed it"], 0)
-        s.o_visits = table(["Visit", "Place", "Region", "Been there", "Started from", "Meals", "First meal", "Energy"], 4)
+        s.o_visits = table(["Visit", "Place", "Region", "Been there", "Started from", "Meals", "First meal", "Energy", "Like its region"], 4)
+        picks = ("A programmed rule picks what a visit starts from. A place that last showed what its region led one to expect starts from the region's meals, another visited place from its own, a new place from its region's. About one place in 8 is odd and breaks its region's rule; AWARE is never told which."
+                 if s.mind.visits.recall.by_agreement else "A programmed rule picks what a visit starts from: this place's meals if it has any, otherwise what was eaten elsewhere in its region.")
+        kept = " Only what was eaten and what each meal did is kept, never the hidden rule. Like its region: whether the place's latest meal was what the region's meals had led one to expect, as known now."
         g.addWidget(pane("Now", s.o_now, s.o_size), 0, 0)
         g.addWidget(pane("First meals, by how the visit started", s.o_by, note="Counted from this individual's own journal. It is not a controlled test."), 0, 1)
-        g.addWidget(pane("Latest finished visits", s.o_visits, note="A programmed rule picks what a visit starts from: this place's meals if it has any, otherwise what was eaten elsewhere in its region. Only what was eaten and what each meal did is kept, never the hidden rule."), 1, 0, 1, 2)
+        g.addWidget(pane("Latest finished visits", s.o_visits, note=picks + kept), 1, 0, 1, 2)
         g.setColumnStretch(0, 2); g.setColumnStretch(1, 3); g.setRowStretch(0, 2); g.setRowStretch(1, 5)
         return g
 
@@ -326,8 +330,10 @@ class Window(W.QMainWindow):
         s.o_now.setText(s.place_line()); s.o_size.setText(f"{len(v.places)} places visited, {len(v.memory.store)} meals kept.")
         by = m.first_meals_by_start()
         fill(s.o_by, [(ROUTES[k].capitalize(), n, f"{fed} ({fed / n:.0%})" if n else "-") for k, (n, fed) in sorted(by.items())])
-        fill(s.o_visits, [(life, place + 1, region + 1, "yes" if back else "no", ROUTES[start], meals, "-" if first is None else "fed" if first > 0 else "harmed", f"{energy:+.1f}") for life, place, region, back, start, meals, first, energy in m.visits_made()],
-             {(i, 6): OK if row[6] is not None and row[6] > 0 else BAD for i, row in enumerate(m.visits_made()) if row[6] is not None})
+        made = m.visits_made()
+        like = [v.standing(row[1]) for row in made]
+        fill(s.o_visits, [(life, place + 1, region + 1, "yes" if back else "no", ROUTES[start], meals, "-" if first is None else "fed" if first > 0 else "harmed", f"{energy:+.1f}", "-" if same is None else "yes" if same else "no") for (life, place, region, back, start, meals, first, energy), same in zip(made, like)],
+             {**{(i, 6): OK if row[6] is not None and row[6] > 0 else BAD for i, row in enumerate(made) if row[6] is not None}, **{(i, 8): BAD for i, same in enumerate(like) if same is False}})
 
     def place_line(s):
         v = s.mind.visits; h = v.here
@@ -534,7 +540,8 @@ class Window(W.QMainWindow):
             s.v_see.show_cells(L["view"], VIEW, (R, R)); s.v_guess.show_cells(L["foreseen"], VIEW, (R, R), wrong=[a != b for a, b in zip(L["foreseen"], L["after"])]); s.v_next.show_cells(L["after"], VIEW, (R, R))
             s.v_text.setText(f"Step {L['moment']} of life {L['life']}: {L['action']}. " + (f"Ate {L['ate']}, energy {L['energy']:+.1f}." if L["ate"] else "Ate nothing."))
             s.v_bars.show_rows([(a, (L["chances"][k], L["outcomes"][k][2], L["outcomes"][k][0]), a == L["action"]) for k, a in enumerate(ACTIONS)])
-            s.v_rule.setText(f"Hidden from AWARE: berry {'A' if int(w.good[0]) == 2 else 'B'} feeds it now, the other harms it."); t = list(s.track)
+            odd = " This place is odd: its region's rule says otherwise." if m.visits and m.visits.places[m.visits.here["place"]].get("odd") else ""
+            s.v_rule.setText(f"Hidden from AWARE: berry {'A' if int(w.good[0]) == 2 else 'B'} feeds it now, the other harms it.{odd}"); t = list(s.track)
             if t:
                 x = [k[0] for k in t]; s.v_a.setData(x, [k[1] for k in t]); s.v_b.setData(x, [k[2] for k in t])
                 for k in s.v_marks: s.v_expect.removeItem(k)
@@ -597,7 +604,7 @@ def main():
     p = argparse.ArgumentParser(); root = pathlib.Path(__file__).resolve().parents[1]
     p.add_argument("--mind", default=root / "mind_state_b"); p.add_argument("--core", default=root / "results" / "mind_stage1b" / "core.pt"); p.add_argument("--results", default=root / "results" / "mind_stage1"); p.add_argument("--shots"); p.add_argument("--model", default=""); p.add_argument("--memory", default=root / "results" / "mind_stage3"); p.add_argument("--memory-shot"); p.add_argument("--place", type=int, default=0)
     p.add_argument("--claims", default=root / "results" / "mind_stage3b"); p.add_argument("--claims-shot"); p.add_argument("--region", type=int, default=0); p.add_argument("--after", type=int, default=-1)
-    p.add_argument("--place-reader", default=root / "results" / "mind_stage3" / "reader_11.pt"); p.add_argument("--fact-reader", default=root / "results" / "mind_stage3b" / "reader_11.pt"); p.add_argument("--no-memory", action="store_true"); p.add_argument("--visits", type=int, default=0)
+    p.add_argument("--place-reader", default=root / "results" / "mind_stage3" / "reader_11.pt"); p.add_argument("--fact-reader", default=root / "results" / "mind_stage3g" / "reader_11.pt"); p.add_argument("--no-memory", action="store_true"); p.add_argument("--visits", type=int, default=0)
     a = p.parse_args(); app = W.QApplication(sys.argv[:1]); app.setApplicationName(f"AWARE Cognitive Laboratory {VERSION}"); pg.setConfigOptions(antialias=True, foreground=DIM); torch.set_num_threads(2)
     readers = (a.place_reader, a.fact_reader)
     if a.no_memory or not all(pathlib.Path(f).exists() for f in readers): readers = None

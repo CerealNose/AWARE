@@ -1,0 +1,26 @@
+{
+  "visits": 100,
+  "files": {
+    "results/mind_stage1b/core.pt": "2772576fe2d7",
+    "results/mind_stage3/reader_11.pt": "cbc11a441167",
+    "results/mind_stage3g/reader_11.pt": "a9b125bc4075"
+  },
+  "starts_identical": 100,
+  "actions_and_energies_identical": 100,
+  "good_berry_as_built": 100,
+  "visits_to_odd_places": 14,
+  "starts_from": {
+    "nothing": 4,
+    "this place's meals": 13,
+    "its region's facts": 83
+  },
+  "kept_rows_identical": true,
+  "meals_kept": 5204,
+  "places": 43,
+  "odd_places": 7,
+  "reopened_state_identical": true,
+  "actions_after_reopening_identical": true,
+  "memory_after_reopening_identical": true,
+  "passed": true,
+  "torch": "2.14.1+cu126"
+}
