@@ -1,0 +1,57 @@
+20:55:08 stage 4b on NVIDIA GeForce RTX 3060, torch 2.14.1+cu126; files [('configs/mind_stage4b.json', '0ce183265c3e'), ('aware_mind/world.py', 'e4035e2e343e'), ('aware_mind/maze.py', '7ef3df19df23'), ('aware_mind/core.py', '8281ce8f59e7'), ('aware_mind/learn.py', '40aa241c5326'), ('aware_mind/baselines.py', '84f6cf276701'), ('aware_mind/stage4.py', '3ec0d56ab722'), ('aware_mind/stage4b.py', '737be2796ea7')]
+20:55:08 straight, seed 11: training, 1200 updates
+20:56:30 straight, seed 11: update 50, energy 4.4, good choices 49%
+20:57:48 straight, seed 11: update 100, energy 9.5, good choices 51%
+20:59:06 straight, seed 11: update 150, energy 10.1, good choices 51%
+21:00:22 straight, seed 11: update 200, energy 10.6, good choices 51%
+21:01:36 straight, seed 11: update 250, energy 10.2, good choices 50%
+21:02:52 straight, seed 11: update 300, energy 11.2, good choices 52%
+21:04:08 straight, seed 11: update 350, energy 13.5, good choices 63%
+21:05:23 straight, seed 11: update 400, energy 16.5, good choices 73%
+21:06:38 straight, seed 11: update 450, energy 17.5, good choices 76%
+21:07:53 straight, seed 11: update 500, energy 18.6, good choices 81%
+21:09:09 straight, seed 11: update 550, energy 19.4, good choices 83%
+21:10:24 straight, seed 11: update 600, energy 20.5, good choices 84%
+21:11:39 straight, seed 11: update 650, energy 21.1, good choices 85%
+21:12:52 straight, seed 11: update 700, energy 21.6, good choices 86%
+21:14:06 straight, seed 11: update 750, energy 21.9, good choices 86%
+21:15:22 straight, seed 11: update 800, energy 22.5, good choices 87%
+21:16:38 straight, seed 11: update 850, energy 22.6, good choices 88%
+21:17:53 straight, seed 11: update 900, energy 22.4, good choices 87%
+21:19:08 straight, seed 11: update 950, energy 22.7, good choices 87%
+21:20:22 straight, seed 11: update 1000, energy 23.1, good choices 88%
+21:21:38 straight, seed 11: update 1050, energy 23.1, good choices 89%
+21:22:54 straight, seed 11: update 1100, energy 23.1, good choices 88%
+21:24:09 straight, seed 11: update 1150, energy 23.4, good choices 88%
+21:25:25 straight, seed 11: update 1200, energy 23.8, good choices 89%
+21:25:25 straight, seed 11: trained in 30.3 min
+21:25:37 straight, seed 11: habit 23.4, rule 8.8, last updates added +1.8%; possible gain in view +5.8%, remembering +17.3%
+21:25:37 corner, seed 11: training, 1200 updates
+21:26:52 corner, seed 11: update 50, energy 3.5, good choices 50%
+21:28:07 corner, seed 11: update 100, energy 8.0, good choices 49%
+21:29:23 corner, seed 11: update 150, energy 9.0, good choices 50%
+21:30:39 corner, seed 11: update 200, energy 9.7, good choices 51%
+21:31:56 corner, seed 11: update 250, energy 9.1, good choices 51%
+21:33:12 corner, seed 11: update 300, energy 12.5, good choices 61%
+21:34:28 corner, seed 11: update 350, energy 15.0, good choices 73%
+21:35:44 corner, seed 11: update 400, energy 16.3, good choices 77%
+21:36:59 corner, seed 11: update 450, energy 17.4, good choices 79%
+21:38:16 corner, seed 11: update 500, energy 18.4, good choices 82%
+21:39:31 corner, seed 11: update 550, energy 18.4, good choices 83%
+21:40:46 corner, seed 11: update 600, energy 19.1, good choices 85%
+21:42:01 corner, seed 11: update 650, energy 19.1, good choices 85%
+21:43:15 corner, seed 11: update 700, energy 19.6, good choices 85%
+21:44:30 corner, seed 11: update 750, energy 20.2, good choices 85%
+21:45:45 corner, seed 11: update 800, energy 20.2, good choices 86%
+21:47:00 corner, seed 11: update 850, energy 20.1, good choices 86%
+21:48:15 corner, seed 11: update 900, energy 20.9, good choices 86%
+21:49:30 corner, seed 11: update 950, energy 20.4, good choices 86%
+21:50:43 corner, seed 11: update 1000, energy 20.2, good choices 85%
+21:51:59 corner, seed 11: update 1050, energy 20.5, good choices 86%
+21:53:16 corner, seed 11: update 1100, energy 20.7, good choices 86%
+21:54:29 corner, seed 11: update 1150, energy 20.9, good choices 86%
+21:55:45 corner, seed 11: update 1200, energy 21.0, good choices 87%
+21:55:45 corner, seed 11: trained in 30.1 min
+21:55:58 corner, seed 11: habit 20.7, rule 7.6, last updates added +1.9%; possible gain in view +7.6%, remembering +19.4%
+21:55:58 screen: no valley has room for planning: stop
+21:55:58 stage 4b checks: finished

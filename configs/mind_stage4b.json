@@ -1,0 +1,18 @@
+{
+  "stage": "4b",
+  "worlds": {
+    "straight": {"shape": "straight", "walls": 6},
+    "corner": {"shape": "corner", "walls": 4}
+  },
+  "first_seed": 11,
+  "seeds": [11, 12, 13, 14, 15],
+  "variant": "standard",
+  "learning": {"updates": 1200, "worlds": 256, "balance_meals": true},
+  "longer": 2400,
+  "window": 50,
+  "back": 200,
+  "lives": 1024,
+  "check_seed": 5100000,
+  "card": "3060",
+  "criteria": {"most_growth": 0.03, "possible_gain": 0.1}
+}

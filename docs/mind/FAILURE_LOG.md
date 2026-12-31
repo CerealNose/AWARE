@@ -67,3 +67,7 @@
 **33. Stage 4 stopped at its first check.** Given true knowledge of each move's result and of the way to a good berry in view, the stage 1b agent gained 2.0% in energy at best, where 10% was needed to go on. A version of the helpers added afterwards, with no ban on harmful moves, gained 8.4%. No planner was built. [Results](RESULTS_4.md).
 
 **34. Entry 12 gave too narrow a cause.** It put the harm done by vetoing down to unreliable predictions. In the training world, version B forbidden to take harmful moves, with no forbidding ever wrong, also lost energy: 10.9%, against a gain of 2.4% without the ban. Entry 12's figures are unchanged.
+
+**35. The card check in stage 4b did not see the card either.** It was written to look for the RTX 3060 by name, but `nvidia-smi` listed only the RTX 4060 that evening, so it found no line to judge and let the run start. The training ran on the RTX 3060, as PyTorch reported. That card's load before the run was not recorded. It is not fixed yet: a check that cannot see its card should stop.
+
+**36. Stage 4b stopped at its first check.** Walls were added so that the way to a berry would matter. The helper with true knowledge gained 5.8% with straight walls and 7.6% with corners, where 10% was needed; in the open valley it had gained 8.4%, over five networks against one here. The guess that these walls would give looking ahead more to do was not borne out. No planner was built. [Results](RESULTS_4B.md).
