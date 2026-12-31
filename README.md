@@ -2,7 +2,7 @@
 
 <!--dashboard-->
 
-[![1b Foundational learning — Validated · 3a Episodic memory — Passed · 3b Semantic memory — Passed · 3c Catastrophic forgetting — Did not pass · 3d Diversified rehearsal — Passed](docs/mind-progress/figures/research-dashboard.svg?v=b5ca193e64)](https://cerealnose.github.io/AWARE/#dashboard)
+[![1b Foundational learning — Validated · 3a Episodic memory — Passed · 3b Semantic memory — Passed · 3c Catastrophic forgetting — Did not pass · 3d Diversified rehearsal — Passed · 3e and 3f — Stopped early](docs/mind-progress/figures/research-dashboard.svg?v=fafb2b1de9)](https://cerealnose.github.io/AWARE/#dashboard)
 
 [![Formal scoring · 100.0% · 18,000 / 18,000 updates · 15 / 15 runs evaluated · Passed · 30 Dec 23:11 UTC](docs/mind-progress/figures/stage3d-progress.svg?v=4871fa9e10)](https://cerealnose.github.io/AWARE/#stage3d)
 
@@ -37,6 +37,63 @@ In a five-sentence task, a language model located a signal removal **68.5%** of 
 AWARE tests that question with controlled interventions in language models. A separate project, AWARE-Mind, studies how an agent learns when its environment changes. Neither track establishes consciousness or subjective experience.
 
 **Help test the findings.** [Report a replication or propose a stronger control](https://github.com/CerealNose/AWARE/issues/new). Include the experiment, commit, seed and observed result. Failed replications are especially useful.
+
+<!--stage3ef-->
+## Stages 3e and 3f · When should old evidence count less?
+
+31 December 2026 · Both stages stopped at their feasibility checks. No learned forgetting rule was built, trained or scored. The stop criteria were set before each check and published afterwards. Stage 3d remains a pass.
+
+A berry follows the local rule only 75% of the time. One bad meal can be noise. How much would it help to change the weight of older meals as the evidence changes? The checks used frozen Stage 1b network 11 and 256 practice regions per condition. Scores show correct first choices at new places.
+
+### Stage 3e · Would one fixed rate work across different schedules?
+
+A half-life of four visits means a meal counts half as much after four visits. Stage 3b had used a two-visit half-life. Here the team compared the four-visit setting with the best fixed rate for each schedule. The plan called for a stop if one setting came within eight percentage points of the best in every condition.
+
+| Changes | Best fixed half-life | Half-life 4 |
+| --- | --- | --- |
+| never | 96.2% (32 visits) | 93.4% |
+| every 16 visits | 71.6% (1 visit) | 65.0% |
+| every 6 visits | 54.9% (0.5 visits) | 48.1% |
+
+![Four-visit gaps of 2.8, 6.6 and 6.8 percentage points all fell within the eight-point limit.](docs/mind-progress/figures/stage3e-check.svg?v=0a63109a53)
+
+Stage 3e stopped because the largest gap was 6.8 points. One fixed rate met the rule even though the best rate varied widely. That left a question open. Could an agent do better by noticing a change as it happened?
+
+### Stage 3f · Would detecting an unexpected change help?
+
+This time the rule could change before any visit. The table shows the chance per visit. The observer knew the probability of a change and had to infer when it happened. After a suspected change it treated all six rules as equally likely. Two extra comparisons supplied more information, either how the berries swapped or exactly when the rule changed.
+
+| Changes | Single half-life 4 | Observer that only forgets | Observer that knows a change swaps the berries | Told the change times |
+| --- | --- | --- | --- | --- |
+| never | 93.6% | 97.6% | 97.6% | 96.3% |
+| 1 in 16 | 73.6% | 79.2% | 83.9% | 84.4% |
+| 1 in 6 | 61.0% | 65.6% | 70.8% | 72.6% |
+
+### How much did the observer gain?
+
+The plan required an average gain of at least eight points to proceed. It left open whether to include stable regions, so both readings are shown. Each uses the best single fixed rate for that group.
+
+| Average over | Best single half-life | Gain of the observer that only forgets | 95% of resamples |
+| --- | --- | --- | --- |
+| all three conditions | 4 | 4.8 points | 4.4 to 5.2 |
+| the two changing ones | 2 | 4.1 points | 3.6 to 4.6 |
+
+![The observer gained 4.8 points overall and 4.1 in changing regions, both below eight.](docs/mind-progress/figures/stage3f-check.svg?v=5c10ee624c)
+
+Stage 3f stopped because neither average reached eight points. The second reading was added after a small rehearsal and before the trained-network check. The ranges show the middle 95% of results when regions were resampled.
+
+### Why this matters
+
+Stage 3d showed that varied practice helped preserve an old skill. These checks asked a different question. When does old evidence become misleading? The observer that knew how the berries swapped gained 8.0 points overall. Giving it the change times instead yielded 8.4 points. Those comparisons were for context only.
+
+The observer that could only forget also knew the possible rules and how noisy meals were. Its gain cannot be attributed entirely to forgetting, and it sets no hard ceiling on what a learned method could do.
+
+### What happens next?
+
+The 3f plan is closed. A possible next experiment would separate recognising that a change occurred from predicting what replaced the old rule. For example, compare two agents given the same meals, one that discounts old evidence and one that can infer a berry swap. This is an open research question. No new scored round has been announced.
+
+[Published stop record](https://github.com/CerealNose/AWARE/blob/70cdf0be8fcfc7102d3fda7afbdf159949298574/docs/mind/STOPS_3E_3F.md) · [3e data](https://github.com/CerealNose/AWARE/blob/70cdf0be8fcfc7102d3fda7afbdf159949298574/results/mind_stage3e/feasibility.json) · [3e exploratory check](https://github.com/CerealNose/AWARE/blob/70cdf0be8fcfc7102d3fda7afbdf159949298574/results/mind_stage3e/headroom.json) · [3f data](https://github.com/CerealNose/AWARE/blob/70cdf0be8fcfc7102d3fda7afbdf159949298574/results/mind_stage3f/check.json)
+<!--/stage3ef-->
 
 <!--stage3d-->
 
@@ -106,14 +163,6 @@ The agent had to learn reversed movement controls without losing its original sk
 The agent also seemed less likely to confuse the two worlds. In the original world, its predictions fit the mirrored controls in 6% of test lives, down from 15%. That offers a possible explanation for the gain, though the experiment did not establish the cause.
 
 Both rehearsal methods cleared the two 80% targets on average. Training directly in both worlds was less consistent. Two of five networks reached only about 1% in the mirrored world. The researchers chose the random moves and told the agent when the controls changed. The agent still had to learn the new skill, but it never had to decide when an old memory had become unreliable.
-
-### What comes next? Learned forgetting
-
-Imagine a berry that has been safe for weeks. After one bad meal, should the agent avoid it? One bad outcome could be a fluke. Several in a row might mean the local rule has changed.
-
-Stage 3b used a fixed rule that halved the weight of old meal evidence every two visits. The proposed next experiment asks whether the agent can learn how much weight to give that evidence from the outcomes it observes.
-
-The plan is to compare a learned rate, the fixed two-visit rule and no decay across regions where the rules stay stable or change at different speeds. The key question is whether the agent can recover faster after a genuine change while still making good choices when the rule stays the same.
 
 <!--/stage3d-->
 
@@ -268,7 +317,7 @@ The difference between correct and shuffled facts shows that matching evidence t
 
 ### What comes after Stage 3b?
 
-Adaptive forgetting is a proposed follow-up. Can the reader learn when to discount old evidence? Compare a learned rate with fixed decay and no decay in stable regions and in regions that change at different speeds.
+Stages 3e and 3f later checked whether this task could distinguish learned forgetting from a fixed rate. Both stopped before training.
 
 Stage 3b kept the network weights frozen. Stages 3c and 3d tested a different question by changing the weights during training and measuring how much of the original movement skill survived.
 
