@@ -80,7 +80,7 @@ The first design changed how the agent chose between memories and slowed forgett
 
 ### Why this matters
 
-When every place followed its region, remembering individual places added no measurable benefit. Exceptions change that: at odd places seen before, both memories were right 80.3% of the time, against 20.0% for regional facts alone.
+When every place followed its region, remembering individual places added no measurable benefit. Exceptions change that: at odd places seen before, both memories were right 80.3% of the time, against 20.0% for regional facts alone. The previous app did slightly better there, at 83.4%.
 
 The pass is narrow. New rule-following places averaged 80.7% against a target of 80%, and three of five networks fell below it. The new system beat the previous app there (80.7% versus 66.9%) but trailed on returns (82.1% versus 84.4%).
 
