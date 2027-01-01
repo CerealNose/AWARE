@@ -1,0 +1,29 @@
+{
+  "stage": "3h",
+  "worlds": {
+    "straight": {"shape": "straight", "walls": 6},
+    "corner": {"shape": "corner", "walls": 4}
+  },
+  "stage4b_networks": "results/mind_stage4b/{world}_11_1200.pt",
+  "first_seed": 11,
+  "seeds": [11, 12, 13, 14, 15],
+  "variant": "standard",
+  "learning": {"updates": 1200, "worlds": 256, "balance_meals": true},
+  "longer": 2400,
+  "window": 50,
+  "back": 200,
+  "lives": 1024,
+  "check_seed": 5100000,
+  "pair_seed": 6100000,
+  "score_seed": 7200000,
+  "card": "3060",
+  "most_used_gib": 4,
+  "criteria": {"helper_gain": 0.1, "most_growth": 0.03, "pair_gain": 0.05, "pass_gain": 0.05},
+  "settings": {
+    "as trained": {},
+    "other walls": {"other": true},
+    "more walls": {"walls": {"straight": 9, "corner": 6}},
+    "larger": {"size": 13, "berries": 4, "walls": {"straight": 8, "corner": 6}},
+    "two changes": {"changes": [[40, 80], [110, 150]]}
+  }
+}
