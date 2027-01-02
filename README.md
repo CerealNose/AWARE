@@ -1,6 +1,6 @@
 # AWARE
 
-> **Development branch `artificial-mind`.** Two separate lines of work live here. The published research on self-monitoring in language models (release v0.1.0) is unchanged and starts at [Language model research](#language-model-research). This first part describes **AWARE-Mind**, a new experiment whose first stage, a follow-up to it, two memory studies and a test of both memories together have finished. The program now uses both memories. A follow-up on how it chooses between them failed in practice and was stopped. A second try, with one reader retrained, met all six of its marks, and the program now uses it. Looking ahead before moving was stopped at its first check, in the open valley and again with walls: there was too little to gain.
+> **Development branch `artificial-mind`.** Two separate lines of work live here. The published research on self-monitoring in language models (release v0.1.0) is unchanged and starts at [Language model research](#language-model-research). This first part describes **AWARE-Mind**, a new experiment whose first stage, a follow-up to it, two memory studies and a test of both memories together have finished. The program now uses both memories. A follow-up on how it chooses between them failed in practice and was stopped. A second try, with one reader retrained, met all six of its marks, and the program now uses it. Looking ahead before moving was stopped at its first check, in the open valley and again with walls: there was too little to gain. In a separate study, agents given a map of what they had seen, written by code, earned about a tenth more in a walled valley; the program does not use it.
 
 ## AWARE-Mind
 
@@ -13,6 +13,10 @@ A small agent that learns by experience in a simulated valley. It has no languag
 ![Asking it questions](docs/screenshots_chooser2/02-communication.png)
 
 More screens: [dashboard](docs/screenshots_chooser2/01-dashboard.png), [neural activity](docs/screenshots_chooser2/03-neural-activity.png), [controls and the memory off switch](docs/screenshots_chooser2/14-system-controls.png). All are from the running Windows program as it now opens: version B, seed 11, with both memories. No language model was connected, so the replies are AWARE's own facts, unedited. The counts on the memory screen come from one individual's own journal and are not a test. [Earlier screens](docs/screenshots) show the program before memory, with the standard core, seed 1, which is **not validated**.
+
+### Stage 3h in brief
+
+Can an agent earn more with a map of what it has seen? **All three pass rules were met on the one scored round.** In a walled valley, agents with the map earned 10.4% more energy than twins whose map held only the current view [9.0, 11.8], and all five pairs were ahead. The map is written by code: this is not a memory the agent learned to write. With two rule changes one network did worse than its twin, and in a larger valley a hand-written rule reading the map beat the trained agents. [Full results](docs/mind/RESULTS_3H.md) and [rules](docs/mind/STAGE3H.md).
 
 ### Odd places, second try, in brief
 
@@ -86,6 +90,7 @@ Training the network to predict slowed learning to act. With twice the training 
 | Using facts about traits at places never visited | Measured: stage 3b criteria met; used by the living agent, with a reader retrained for places that break the rule; forgetting is a fixed setting, not learned |
 | Learning mirrored moves without losing the first world | Measured: stage 3c criteria not met; stage 3d criteria met, with lives stored before the change; a study, the living agent does not use it |
 | Looking ahead before moving | Checked only: hand-made helpers with true knowledge added 8.4% in the open valley and under 8% with walls; stages 4 and 4b stopped, nothing built |
+| Using a map of what it has seen | Measured: stage 3h criteria met in a walled valley, with a map written by code; a study, the living agent does not use it |
 | Semantic concepts formed by the agent, learned forgetting, self-model, metacognition, curiosity, own goals, internet research, voice, images | Planned, not built |
 
 Criteria were fixed before the runs: [hypotheses](docs/mind/HYPOTHESES.md). See also the [results](docs/mind/RESULTS.md), [research review](docs/mind/RESEARCH.md), [architecture](docs/mind/ARCHITECTURE.md), [language interface](docs/mind/LANGUAGE_INTERFACE.md), [roadmap](docs/mind/ROADMAP.md), [decisions](docs/mind/DECISIONS.md) and [failure log](docs/mind/FAILURE_LOG.md).
@@ -102,6 +107,7 @@ python -m aware_mind.stage3c       # rehearsal and weight penalty: needs the sta
 python -m aware_mind.stage3d --networks   # wider stored lives, new networks; then --practice, then no option
 python -m aware_mind.together_run  # both memories together: needs stage 1b, 3 and 3b files
 python -m aware_mind.stage3g       # the facts reader retrained on odd places; then --rest for the other four
+python -m aware_mind.stage3h run   # a map of seen cells: needs the stage 4b networks; then score
 python -m aware_mind.chooser_run --config configs/mind_chooser2.json   # odd places, second try: --practice, then no option
 python -m aware_mind.gui           # open the laboratory: version B, seed 11, with both memories (needs stage 1b, 3 and 3g files)
 python -m aware_mind.gui --mind mind_plain --no-memory   # a new individual with one valley and no memory

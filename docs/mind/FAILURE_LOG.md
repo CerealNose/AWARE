@@ -71,3 +71,9 @@
 **35. The card check in stage 4b did not see the card either.** It was written to look for the RTX 3060 by name, but `nvidia-smi` listed only the RTX 4060 that evening, so it found no line to judge and let the run start. The training ran on the RTX 3060, as PyTorch reported. That card's load before the run was not recorded. It is not fixed yet: a check that cannot see its card should stop.
 
 **36. Stage 4b stopped at its first check.** Walls were added so that the way to a berry would matter. The helper with true knowledge gained 5.8% with straight walls and 7.6% with corners, where 10% was needed; in the open valley it had gained 8.4%, over five networks against one here. The guess that these walls would give looking ahead more to do was not borne out. No planner was built. [Results](RESULTS_4B.md).
+
+**37. The planned fix for the card check would not have worked.** Stage 3h's plan was to read the card's free memory through PyTorch. Under Windows that reading leaves out other programs: with 6 GB held by a second process it showed 1.0 GB and let the run start. The stage 3h program now uses Windows' own counter, and stops if it cannot tell. Earlier stage programs keep the check of entries 32 and 35.
+
+**38. A rehearsal played the scored round's lives.** The tiny run-through before stage 3h's training used the scoring seeds (7,100,000 onward), with untrained networks. Nothing was chosen from it. Scoring moved to 7,200,000 before the protocol was published, and the rehearsal now has seeds of its own.
+
+**39. Stage 3h passed, with weak spots outside its training setting.** In the larger valley a hand-written rule reading the map earned 10.6% more than the trained map agents. With two rule changes one network of five earned 8.5% less than its twin, and the interval for the five includes zero. No pass mark applied to either, and neither cause was tested. [Results](RESULTS_3H.md).

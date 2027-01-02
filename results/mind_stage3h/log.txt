@@ -1,0 +1,593 @@
+01:15:16 stage 3h run on NVIDIA GeForce RTX 3060, 1.5 GB in use before starting, torch 2.14.1+cu126; files [('configs/mind_stage3h.json', 'd5d1879dec62'), ('aware_mind/world.py', 'e4035e2e343e'), ('aware_mind/maze.py', '7ef3df19df23'), ('aware_mind/core.py', '8281ce8f59e7'), ('aware_mind/learn.py', '40aa241c5326'), ('aware_mind/stage3.py', '90a8443823df'), ('aware_mind/stage4.py', '3ec0d56ab722'), ('aware_mind/stage4b.py', '737be2796ea7'), ('aware_mind/mapmemory.py', '66bbd1b4960d'), ('aware_mind/stage3h.py', '56c642b26706')]
+01:15:36 straight valley: unaided 23.4, fair helper 26.1 (+11.6%); stage 4b's helper, which knew more, 27.5
+01:15:57 corner valley: unaided 20.7, fair helper 23.6 (+14.1%); stage 4b's helper, which knew more, 24.7
+01:15:57 helper: the corner valley goes on
+01:15:57 map agent, corner valley, seed 11: training, 1200 updates
+01:18:57 map agent, seed 11: update 50, energy 1.9, good choices 50%
+01:21:51 map agent, seed 11: update 100, energy 7.6, good choices 50%
+01:24:48 map agent, seed 11: update 150, energy 8.6, good choices 49%
+01:27:44 map agent, seed 11: update 200, energy 10.1, good choices 51%
+01:30:36 map agent, seed 11: update 250, energy 9.7, good choices 50%
+01:33:28 map agent, seed 11: update 300, energy 10.2, good choices 51%
+01:36:20 map agent, seed 11: update 350, energy 10.7, good choices 51%
+01:39:15 map agent, seed 11: update 400, energy 10.9, good choices 52%
+01:42:07 map agent, seed 11: update 450, energy 12.3, good choices 57%
+01:45:00 map agent, seed 11: update 500, energy 15.7, good choices 73%
+01:47:52 map agent, seed 11: update 550, energy 18.4, good choices 78%
+01:50:45 map agent, seed 11: update 600, energy 19.4, good choices 82%
+01:53:38 map agent, seed 11: update 650, energy 20.1, good choices 83%
+01:56:31 map agent, seed 11: update 700, energy 21.1, good choices 85%
+01:59:27 map agent, seed 11: update 750, energy 20.6, good choices 85%
+02:02:17 map agent, seed 11: update 800, energy 21.8, good choices 86%
+02:05:07 map agent, seed 11: update 850, energy 22.1, good choices 86%
+02:07:59 map agent, seed 11: update 900, energy 22.1, good choices 86%
+02:10:49 map agent, seed 11: update 950, energy 22.2, good choices 87%
+02:13:41 map agent, seed 11: update 1000, energy 22.3, good choices 88%
+02:16:32 map agent, seed 11: update 1050, energy 23.1, good choices 88%
+02:19:24 map agent, seed 11: update 1100, energy 23.5, good choices 89%
+02:22:15 map agent, seed 11: update 1150, energy 23.2, good choices 90%
+02:25:06 map agent, seed 11: update 1200, energy 23.8, good choices 89%
+02:25:06 map agent, seed 11: trained in 69.2 min
+02:25:08 twin agent, corner valley, seed 11: training, 1200 updates
+02:27:59 twin agent, seed 11: update 50, energy 2.5, good choices 50%
+02:30:48 twin agent, seed 11: update 100, energy 7.8, good choices 50%
+02:33:40 twin agent, seed 11: update 150, energy 9.2, good choices 51%
+02:36:31 twin agent, seed 11: update 200, energy 9.6, good choices 51%
+02:39:24 twin agent, seed 11: update 250, energy 10.0, good choices 51%
+02:42:13 twin agent, seed 11: update 300, energy 8.9, good choices 49%
+02:45:06 twin agent, seed 11: update 350, energy 9.9, good choices 51%
+02:47:57 twin agent, seed 11: update 400, energy 9.7, good choices 51%
+02:50:49 twin agent, seed 11: update 450, energy 11.5, good choices 56%
+02:53:40 twin agent, seed 11: update 500, energy 13.6, good choices 64%
+02:56:33 twin agent, seed 11: update 550, energy 14.2, good choices 70%
+02:59:25 twin agent, seed 11: update 600, energy 16.7, good choices 76%
+03:02:18 twin agent, seed 11: update 650, energy 18.0, good choices 80%
+03:05:09 twin agent, seed 11: update 700, energy 18.1, good choices 81%
+03:08:00 twin agent, seed 11: update 750, energy 18.6, good choices 82%
+03:10:51 twin agent, seed 11: update 800, energy 19.3, good choices 83%
+03:13:43 twin agent, seed 11: update 850, energy 20.5, good choices 83%
+03:16:34 twin agent, seed 11: update 900, energy 19.7, good choices 84%
+03:19:25 twin agent, seed 11: update 950, energy 20.2, good choices 84%
+03:22:14 twin agent, seed 11: update 1000, energy 20.7, good choices 85%
+03:25:03 twin agent, seed 11: update 1050, energy 20.7, good choices 85%
+03:27:53 twin agent, seed 11: update 1100, energy 20.8, good choices 85%
+03:30:44 twin agent, seed 11: update 1150, energy 21.0, good choices 85%
+03:33:35 twin agent, seed 11: update 1200, energy 20.9, good choices 86%
+03:33:35 twin agent, seed 11: trained in 68.5 min
+03:33:37 pair 11: map 23.6, twin 21.0, ahead +12.6%; last updates added +4.3% and +3.2%
+03:33:37 map agent, corner valley, seed 11: training, 2400 updates
+03:36:26 map agent, seed 11: update 50, energy 2.4, good choices 52%
+03:39:17 map agent, seed 11: update 100, energy 8.2, good choices 50%
+03:42:08 map agent, seed 11: update 150, energy 9.0, good choices 50%
+03:45:00 map agent, seed 11: update 200, energy 9.6, good choices 50%
+03:47:49 map agent, seed 11: update 250, energy 9.8, good choices 50%
+03:50:39 map agent, seed 11: update 300, energy 10.8, good choices 53%
+03:53:29 map agent, seed 11: update 350, energy 14.5, good choices 70%
+03:56:18 map agent, seed 11: update 400, energy 16.2, good choices 76%
+03:59:09 map agent, seed 11: update 450, energy 18.6, good choices 79%
+04:02:03 map agent, seed 11: update 500, energy 19.7, good choices 82%
+04:04:56 map agent, seed 11: update 550, energy 21.6, good choices 85%
+04:07:49 map agent, seed 11: update 600, energy 21.7, good choices 88%
+04:10:42 map agent, seed 11: update 650, energy 22.1, good choices 88%
+04:13:36 map agent, seed 11: update 700, energy 21.7, good choices 87%
+04:16:30 map agent, seed 11: update 750, energy 22.7, good choices 89%
+04:19:24 map agent, seed 11: update 800, energy 22.3, good choices 88%
+04:22:16 map agent, seed 11: update 850, energy 23.2, good choices 89%
+04:25:11 map agent, seed 11: update 900, energy 23.5, good choices 89%
+04:28:04 map agent, seed 11: update 950, energy 23.7, good choices 90%
+04:30:56 map agent, seed 11: update 1000, energy 23.3, good choices 90%
+04:33:49 map agent, seed 11: update 1050, energy 23.1, good choices 89%
+04:36:42 map agent, seed 11: update 1100, energy 23.7, good choices 90%
+04:39:35 map agent, seed 11: update 1150, energy 23.9, good choices 90%
+04:42:28 map agent, seed 11: update 1200, energy 23.6, good choices 89%
+04:45:20 map agent, seed 11: update 1250, energy 23.5, good choices 91%
+04:48:15 map agent, seed 11: update 1300, energy 25.0, good choices 91%
+04:51:05 map agent, seed 11: update 1350, energy 24.6, good choices 91%
+04:53:57 map agent, seed 11: update 1400, energy 24.7, good choices 92%
+04:56:49 map agent, seed 11: update 1450, energy 25.0, good choices 92%
+04:59:41 map agent, seed 11: update 1500, energy 25.2, good choices 92%
+05:02:33 map agent, seed 11: update 1550, energy 25.0, good choices 92%
+05:05:28 map agent, seed 11: update 1600, energy 25.0, good choices 92%
+05:08:20 map agent, seed 11: update 1650, energy 25.1, good choices 93%
+05:11:11 map agent, seed 11: update 1700, energy 25.0, good choices 93%
+05:14:04 map agent, seed 11: update 1750, energy 25.1, good choices 92%
+05:16:58 map agent, seed 11: update 1800, energy 25.0, good choices 93%
+05:19:51 map agent, seed 11: update 1850, energy 25.4, good choices 93%
+05:22:45 map agent, seed 11: update 1900, energy 25.5, good choices 92%
+05:25:38 map agent, seed 11: update 1950, energy 25.5, good choices 93%
+05:28:34 map agent, seed 11: update 2000, energy 25.6, good choices 92%
+05:31:26 map agent, seed 11: update 2050, energy 25.7, good choices 93%
+05:34:19 map agent, seed 11: update 2100, energy 26.0, good choices 93%
+05:37:13 map agent, seed 11: update 2150, energy 25.9, good choices 93%
+05:40:08 map agent, seed 11: update 2200, energy 25.6, good choices 93%
+05:43:03 map agent, seed 11: update 2250, energy 25.4, good choices 92%
+05:45:56 map agent, seed 11: update 2300, energy 25.9, good choices 93%
+05:48:50 map agent, seed 11: update 2350, energy 25.9, good choices 93%
+05:51:44 map agent, seed 11: update 2400, energy 26.4, good choices 93%
+05:51:44 map agent, seed 11: trained in 138.1 min
+05:51:46 twin agent, corner valley, seed 11: training, 2400 updates
+05:54:39 twin agent, seed 11: update 50, energy 3.0, good choices 51%
+05:57:33 twin agent, seed 11: update 100, energy 7.4, good choices 49%
+06:00:25 twin agent, seed 11: update 150, energy 9.0, good choices 50%
+06:03:16 twin agent, seed 11: update 200, energy 9.5, good choices 50%
+06:06:10 twin agent, seed 11: update 250, energy 9.8, good choices 51%
+06:09:04 twin agent, seed 11: update 300, energy 10.4, good choices 52%
+06:11:56 twin agent, seed 11: update 350, energy 12.0, good choices 57%
+06:14:47 twin agent, seed 11: update 400, energy 13.8, good choices 67%
+06:17:39 twin agent, seed 11: update 450, energy 16.3, good choices 76%
+06:20:32 twin agent, seed 11: update 500, energy 17.3, good choices 80%
+06:23:26 twin agent, seed 11: update 550, energy 17.9, good choices 80%
+06:26:20 twin agent, seed 11: update 600, energy 18.5, good choices 82%
+06:29:11 twin agent, seed 11: update 650, energy 18.7, good choices 84%
+06:32:04 twin agent, seed 11: update 700, energy 20.1, good choices 86%
+06:34:57 twin agent, seed 11: update 750, energy 20.3, good choices 86%
+06:37:52 twin agent, seed 11: update 800, energy 20.5, good choices 86%
+06:40:45 twin agent, seed 11: update 850, energy 21.0, good choices 86%
+06:43:40 twin agent, seed 11: update 900, energy 20.5, good choices 86%
+06:46:35 twin agent, seed 11: update 950, energy 20.8, good choices 87%
+06:49:29 twin agent, seed 11: update 1000, energy 20.6, good choices 86%
+06:52:23 twin agent, seed 11: update 1050, energy 20.9, good choices 88%
+06:55:14 twin agent, seed 11: update 1100, energy 21.1, good choices 88%
+06:58:07 twin agent, seed 11: update 1150, energy 21.8, good choices 88%
+07:01:00 twin agent, seed 11: update 1200, energy 21.2, good choices 87%
+07:03:50 twin agent, seed 11: update 1250, energy 22.2, good choices 88%
+07:06:45 twin agent, seed 11: update 1300, energy 21.9, good choices 87%
+07:09:38 twin agent, seed 11: update 1350, energy 21.7, good choices 87%
+07:12:30 twin agent, seed 11: update 1400, energy 21.7, good choices 88%
+07:15:23 twin agent, seed 11: update 1450, energy 22.1, good choices 87%
+07:18:16 twin agent, seed 11: update 1500, energy 22.0, good choices 87%
+07:21:09 twin agent, seed 11: update 1550, energy 22.3, good choices 87%
+07:23:59 twin agent, seed 11: update 1600, energy 22.4, good choices 87%
+07:26:50 twin agent, seed 11: update 1650, energy 23.0, good choices 88%
+07:29:44 twin agent, seed 11: update 1700, energy 22.4, good choices 87%
+07:32:37 twin agent, seed 11: update 1750, energy 22.0, good choices 87%
+07:35:29 twin agent, seed 11: update 1800, energy 22.9, good choices 88%
+07:38:22 twin agent, seed 11: update 1850, energy 22.7, good choices 88%
+07:41:14 twin agent, seed 11: update 1900, energy 22.3, good choices 88%
+07:44:07 twin agent, seed 11: update 1950, energy 22.5, good choices 88%
+07:46:59 twin agent, seed 11: update 2000, energy 22.8, good choices 88%
+07:49:53 twin agent, seed 11: update 2050, energy 22.6, good choices 87%
+07:52:47 twin agent, seed 11: update 2100, energy 22.8, good choices 89%
+07:55:40 twin agent, seed 11: update 2150, energy 23.2, good choices 88%
+07:58:33 twin agent, seed 11: update 2200, energy 22.6, good choices 87%
+08:01:24 twin agent, seed 11: update 2250, energy 22.6, good choices 87%
+08:04:17 twin agent, seed 11: update 2300, energy 22.6, good choices 88%
+08:07:10 twin agent, seed 11: update 2350, energy 23.2, good choices 88%
+08:10:02 twin agent, seed 11: update 2400, energy 23.5, good choices 88%
+08:10:02 twin agent, seed 11: trained in 138.3 min
+08:10:04 pair 11: map 26.1, twin 23.2, ahead +12.5%; last updates added +1.1% and +0.3%
+08:10:04 first pair: continue
+08:10:04 map agent, corner valley, seed 12: training, 2400 updates
+08:12:59 map agent, seed 12: update 50, energy 2.0, good choices 50%
+08:15:53 map agent, seed 12: update 100, energy 7.3, good choices 49%
+08:18:48 map agent, seed 12: update 150, energy 9.5, good choices 50%
+08:21:43 map agent, seed 12: update 200, energy 9.5, good choices 50%
+08:24:36 map agent, seed 12: update 250, energy 9.5, good choices 50%
+08:27:31 map agent, seed 12: update 300, energy 9.7, good choices 50%
+08:30:23 map agent, seed 12: update 350, energy 10.0, good choices 50%
+08:33:17 map agent, seed 12: update 400, energy 11.7, good choices 57%
+08:36:08 map agent, seed 12: update 450, energy 14.7, good choices 70%
+08:39:02 map agent, seed 12: update 500, energy 17.9, good choices 78%
+08:41:55 map agent, seed 12: update 550, energy 20.0, good choices 84%
+08:44:46 map agent, seed 12: update 600, energy 21.2, good choices 87%
+08:47:40 map agent, seed 12: update 650, energy 21.7, good choices 88%
+08:50:34 map agent, seed 12: update 700, energy 21.8, good choices 88%
+08:53:28 map agent, seed 12: update 750, energy 22.7, good choices 88%
+08:56:23 map agent, seed 12: update 800, energy 22.2, good choices 89%
+08:59:18 map agent, seed 12: update 850, energy 22.6, good choices 88%
+09:02:11 map agent, seed 12: update 900, energy 22.5, good choices 89%
+09:05:06 map agent, seed 12: update 950, energy 23.3, good choices 89%
+09:08:01 map agent, seed 12: update 1000, energy 23.4, good choices 89%
+09:11:02 map agent, seed 12: update 1050, energy 23.7, good choices 90%
+09:13:56 map agent, seed 12: update 1100, energy 23.3, good choices 89%
+09:16:51 map agent, seed 12: update 1150, energy 23.5, good choices 90%
+09:19:44 map agent, seed 12: update 1200, energy 23.8, good choices 90%
+09:22:37 map agent, seed 12: update 1250, energy 24.1, good choices 90%
+09:25:30 map agent, seed 12: update 1300, energy 23.5, good choices 89%
+09:28:23 map agent, seed 12: update 1350, energy 24.1, good choices 90%
+09:31:20 map agent, seed 12: update 1400, energy 24.3, good choices 90%
+09:34:11 map agent, seed 12: update 1450, energy 24.5, good choices 90%
+09:36:59 map agent, seed 12: update 1500, energy 23.9, good choices 90%
+09:39:47 map agent, seed 12: update 1550, energy 24.4, good choices 90%
+09:42:36 map agent, seed 12: update 1600, energy 25.0, good choices 91%
+09:45:24 map agent, seed 12: update 1650, energy 24.5, good choices 90%
+09:48:13 map agent, seed 12: update 1700, energy 24.1, good choices 90%
+09:51:02 map agent, seed 12: update 1750, energy 25.1, good choices 90%
+09:53:50 map agent, seed 12: update 1800, energy 24.2, good choices 90%
+09:56:38 map agent, seed 12: update 1850, energy 25.1, good choices 91%
+09:59:23 map agent, seed 12: update 1900, energy 24.6, good choices 91%
+10:02:10 map agent, seed 12: update 1950, energy 25.2, good choices 90%
+10:04:58 map agent, seed 12: update 2000, energy 24.6, good choices 91%
+10:07:48 map agent, seed 12: update 2050, energy 25.3, good choices 92%
+10:10:35 map agent, seed 12: update 2100, energy 25.1, good choices 92%
+10:13:21 map agent, seed 12: update 2150, energy 25.4, good choices 92%
+10:16:07 map agent, seed 12: update 2200, energy 25.2, good choices 92%
+10:18:57 map agent, seed 12: update 2250, energy 25.9, good choices 93%
+10:21:45 map agent, seed 12: update 2300, energy 25.9, good choices 93%
+10:24:35 map agent, seed 12: update 2350, energy 25.6, good choices 93%
+10:27:22 map agent, seed 12: update 2400, energy 26.1, good choices 92%
+10:27:22 map agent, seed 12: trained in 137.3 min
+10:27:24 twin agent, corner valley, seed 12: training, 2400 updates
+10:30:13 twin agent, seed 12: update 50, energy 2.2, good choices 49%
+10:33:01 twin agent, seed 12: update 100, energy 7.3, good choices 50%
+10:35:49 twin agent, seed 12: update 150, energy 9.1, good choices 50%
+10:38:36 twin agent, seed 12: update 200, energy 9.5, good choices 50%
+10:41:25 twin agent, seed 12: update 250, energy 9.5, good choices 50%
+10:44:13 twin agent, seed 12: update 300, energy 10.2, good choices 50%
+10:47:00 twin agent, seed 12: update 350, energy 10.1, good choices 51%
+10:49:46 twin agent, seed 12: update 400, energy 13.0, good choices 62%
+10:52:33 twin agent, seed 12: update 450, energy 15.3, good choices 73%
+10:55:19 twin agent, seed 12: update 500, energy 16.7, good choices 78%
+10:58:06 twin agent, seed 12: update 550, energy 18.5, good choices 80%
+11:00:52 twin agent, seed 12: update 600, energy 18.5, good choices 81%
+11:03:39 twin agent, seed 12: update 650, energy 18.2, good choices 82%
+11:06:25 twin agent, seed 12: update 700, energy 19.3, good choices 84%
+11:09:13 twin agent, seed 12: update 750, energy 20.3, good choices 85%
+11:12:01 twin agent, seed 12: update 800, energy 20.0, good choices 85%
+11:14:50 twin agent, seed 12: update 850, energy 20.6, good choices 86%
+11:17:40 twin agent, seed 12: update 900, energy 20.7, good choices 87%
+11:20:29 twin agent, seed 12: update 950, energy 21.4, good choices 87%
+11:23:18 twin agent, seed 12: update 1000, energy 21.3, good choices 88%
+11:26:07 twin agent, seed 12: update 1050, energy 21.3, good choices 88%
+11:28:55 twin agent, seed 12: update 1100, energy 21.6, good choices 88%
+11:31:44 twin agent, seed 12: update 1150, energy 21.8, good choices 89%
+11:34:36 twin agent, seed 12: update 1200, energy 22.3, good choices 89%
+11:37:21 twin agent, seed 12: update 1250, energy 21.9, good choices 89%
+11:40:06 twin agent, seed 12: update 1300, energy 21.9, good choices 89%
+11:43:00 twin agent, seed 12: update 1350, energy 22.2, good choices 89%
+11:45:48 twin agent, seed 12: update 1400, energy 22.2, good choices 89%
+11:48:38 twin agent, seed 12: update 1450, energy 22.2, good choices 89%
+11:51:28 twin agent, seed 12: update 1500, energy 22.3, good choices 89%
+11:54:30 twin agent, seed 12: update 1550, energy 22.7, good choices 89%
+11:57:20 twin agent, seed 12: update 1600, energy 22.9, good choices 90%
+12:00:13 twin agent, seed 12: update 1650, energy 23.1, good choices 90%
+12:03:03 twin agent, seed 12: update 1700, energy 23.0, good choices 90%
+12:05:53 twin agent, seed 12: update 1750, energy 22.9, good choices 90%
+12:08:43 twin agent, seed 12: update 1800, energy 23.0, good choices 90%
+12:11:32 twin agent, seed 12: update 1850, energy 23.1, good choices 90%
+12:14:21 twin agent, seed 12: update 1900, energy 22.8, good choices 90%
+12:17:08 twin agent, seed 12: update 1950, energy 23.2, good choices 90%
+12:19:55 twin agent, seed 12: update 2000, energy 22.4, good choices 89%
+12:22:41 twin agent, seed 12: update 2050, energy 23.1, good choices 90%
+12:25:28 twin agent, seed 12: update 2100, energy 23.9, good choices 90%
+12:28:15 twin agent, seed 12: update 2150, energy 22.8, good choices 90%
+12:31:02 twin agent, seed 12: update 2200, energy 22.7, good choices 89%
+12:33:48 twin agent, seed 12: update 2250, energy 23.5, good choices 90%
+12:36:35 twin agent, seed 12: update 2300, energy 23.1, good choices 90%
+12:39:20 twin agent, seed 12: update 2350, energy 23.3, good choices 90%
+12:42:05 twin agent, seed 12: update 2400, energy 23.7, good choices 90%
+12:42:05 twin agent, seed 12: trained in 134.7 min
+12:42:07 pair 12: map 26.0, twin 23.8, ahead +9.6%; last updates added +1.1% and +1.1%
+12:42:07 map agent, corner valley, seed 13: training, 2400 updates
+12:44:58 map agent, seed 13: update 50, energy 1.4, good choices 48%
+12:47:50 map agent, seed 13: update 100, energy 7.6, good choices 50%
+12:50:41 map agent, seed 13: update 150, energy 9.3, good choices 50%
+12:53:29 map agent, seed 13: update 200, energy 9.9, good choices 50%
+12:56:15 map agent, seed 13: update 250, energy 9.5, good choices 50%
+12:59:01 map agent, seed 13: update 300, energy 9.8, good choices 50%
+13:01:50 map agent, seed 13: update 350, energy 11.0, good choices 51%
+13:04:38 map agent, seed 13: update 400, energy 10.4, good choices 51%
+13:07:26 map agent, seed 13: update 450, energy 12.2, good choices 57%
+13:10:13 map agent, seed 13: update 500, energy 16.0, good choices 73%
+13:12:58 map agent, seed 13: update 550, energy 18.8, good choices 80%
+13:15:43 map agent, seed 13: update 600, energy 20.1, good choices 84%
+13:18:35 map agent, seed 13: update 650, energy 21.2, good choices 85%
+13:21:28 map agent, seed 13: update 700, energy 20.9, good choices 86%
+13:24:19 map agent, seed 13: update 750, energy 21.5, good choices 87%
+13:27:04 map agent, seed 13: update 800, energy 21.6, good choices 87%
+13:29:49 map agent, seed 13: update 850, energy 22.7, good choices 88%
+13:32:38 map agent, seed 13: update 900, energy 22.8, good choices 88%
+13:35:29 map agent, seed 13: update 950, energy 22.3, good choices 88%
+13:38:15 map agent, seed 13: update 1000, energy 23.7, good choices 90%
+13:41:02 map agent, seed 13: update 1050, energy 23.9, good choices 90%
+13:43:48 map agent, seed 13: update 1100, energy 23.1, good choices 90%
+13:46:34 map agent, seed 13: update 1150, energy 24.3, good choices 91%
+13:49:20 map agent, seed 13: update 1200, energy 24.0, good choices 90%
+13:52:06 map agent, seed 13: update 1250, energy 24.2, good choices 91%
+13:54:52 map agent, seed 13: update 1300, energy 23.9, good choices 91%
+13:57:36 map agent, seed 13: update 1350, energy 23.7, good choices 90%
+14:00:23 map agent, seed 13: update 1400, energy 24.2, good choices 91%
+14:03:10 map agent, seed 13: update 1450, energy 25.2, good choices 92%
+14:06:02 map agent, seed 13: update 1500, energy 24.9, good choices 92%
+14:08:53 map agent, seed 13: update 1550, energy 25.1, good choices 91%
+14:11:44 map agent, seed 13: update 1600, energy 24.9, good choices 92%
+14:14:32 map agent, seed 13: update 1650, energy 24.9, good choices 92%
+14:17:26 map agent, seed 13: update 1700, energy 25.2, good choices 92%
+14:20:21 map agent, seed 13: update 1750, energy 25.2, good choices 93%
+14:23:13 map agent, seed 13: update 1800, energy 25.7, good choices 93%
+14:26:03 map agent, seed 13: update 1850, energy 25.2, good choices 92%
+14:28:53 map agent, seed 13: update 1900, energy 25.5, good choices 92%
+14:31:42 map agent, seed 13: update 1950, energy 25.3, good choices 92%
+14:34:32 map agent, seed 13: update 2000, energy 26.2, good choices 93%
+14:37:20 map agent, seed 13: update 2050, energy 25.3, good choices 93%
+14:40:07 map agent, seed 13: update 2100, energy 25.8, good choices 93%
+14:42:56 map agent, seed 13: update 2150, energy 25.7, good choices 93%
+14:45:49 map agent, seed 13: update 2200, energy 26.1, good choices 92%
+14:48:40 map agent, seed 13: update 2250, energy 25.3, good choices 93%
+14:51:31 map agent, seed 13: update 2300, energy 25.9, good choices 92%
+14:54:20 map agent, seed 13: update 2350, energy 26.4, good choices 93%
+14:57:14 map agent, seed 13: update 2400, energy 25.3, good choices 92%
+14:57:14 map agent, seed 13: trained in 135.1 min
+14:57:16 twin agent, corner valley, seed 13: training, 2400 updates
+15:00:07 twin agent, seed 13: update 50, energy 1.4, good choices 50%
+15:02:57 twin agent, seed 13: update 100, energy 5.9, good choices 50%
+15:05:47 twin agent, seed 13: update 150, energy 8.1, good choices 50%
+15:08:35 twin agent, seed 13: update 200, energy 9.0, good choices 50%
+15:11:25 twin agent, seed 13: update 250, energy 9.6, good choices 50%
+15:14:10 twin agent, seed 13: update 300, energy 9.3, good choices 50%
+15:16:54 twin agent, seed 13: update 350, energy 10.3, good choices 53%
+15:19:42 twin agent, seed 13: update 400, energy 13.5, good choices 68%
+15:22:27 twin agent, seed 13: update 450, energy 15.2, good choices 74%
+15:25:15 twin agent, seed 13: update 500, energy 16.1, good choices 77%
+15:28:02 twin agent, seed 13: update 550, energy 17.2, good choices 79%
+15:30:49 twin agent, seed 13: update 600, energy 17.4, good choices 80%
+15:33:35 twin agent, seed 13: update 650, energy 19.0, good choices 83%
+15:36:23 twin agent, seed 13: update 700, energy 19.3, good choices 83%
+15:39:11 twin agent, seed 13: update 750, energy 19.0, good choices 84%
+15:41:57 twin agent, seed 13: update 800, energy 19.9, good choices 85%
+15:44:44 twin agent, seed 13: update 850, energy 20.8, good choices 86%
+15:47:30 twin agent, seed 13: update 900, energy 20.2, good choices 86%
+15:50:18 twin agent, seed 13: update 950, energy 21.1, good choices 87%
+15:53:05 twin agent, seed 13: update 1000, energy 21.0, good choices 87%
+15:55:51 twin agent, seed 13: update 1050, energy 21.6, good choices 88%
+15:58:38 twin agent, seed 13: update 1100, energy 20.5, good choices 88%
+16:01:24 twin agent, seed 13: update 1150, energy 22.1, good choices 89%
+16:04:10 twin agent, seed 13: update 1200, energy 21.7, good choices 90%
+16:06:55 twin agent, seed 13: update 1250, energy 22.1, good choices 89%
+16:09:40 twin agent, seed 13: update 1300, energy 22.2, good choices 89%
+16:12:28 twin agent, seed 13: update 1350, energy 22.0, good choices 89%
+16:15:17 twin agent, seed 13: update 1400, energy 21.8, good choices 89%
+16:18:05 twin agent, seed 13: update 1450, energy 22.8, good choices 89%
+16:20:53 twin agent, seed 13: update 1500, energy 22.9, good choices 90%
+16:23:39 twin agent, seed 13: update 1550, energy 22.3, good choices 89%
+16:26:27 twin agent, seed 13: update 1600, energy 23.0, good choices 90%
+16:29:17 twin agent, seed 13: update 1650, energy 23.0, good choices 90%
+16:32:06 twin agent, seed 13: update 1700, energy 23.2, good choices 90%
+16:34:53 twin agent, seed 13: update 1750, energy 22.9, good choices 90%
+16:37:39 twin agent, seed 13: update 1800, energy 23.0, good choices 89%
+16:40:26 twin agent, seed 13: update 1850, energy 23.0, good choices 90%
+16:43:13 twin agent, seed 13: update 1900, energy 23.3, good choices 90%
+16:46:02 twin agent, seed 13: update 1950, energy 22.8, good choices 89%
+16:48:51 twin agent, seed 13: update 2000, energy 23.1, good choices 90%
+16:51:40 twin agent, seed 13: update 2050, energy 23.3, good choices 90%
+16:54:28 twin agent, seed 13: update 2100, energy 22.7, good choices 90%
+16:57:15 twin agent, seed 13: update 2150, energy 23.0, good choices 90%
+17:00:02 twin agent, seed 13: update 2200, energy 23.9, good choices 90%
+17:02:50 twin agent, seed 13: update 2250, energy 22.9, good choices 90%
+17:05:38 twin agent, seed 13: update 2300, energy 23.2, good choices 90%
+17:08:23 twin agent, seed 13: update 2350, energy 23.7, good choices 90%
+17:11:08 twin agent, seed 13: update 2400, energy 22.8, good choices 90%
+17:11:08 twin agent, seed 13: trained in 133.9 min
+17:11:10 pair 13: map 25.7, twin 23.4, ahead +9.6%; last updates added +1.2% and +1.2%
+17:11:10 map agent, corner valley, seed 14: training, 2400 updates
+17:13:54 map agent, seed 14: update 50, energy 2.0, good choices 48%
+17:16:45 map agent, seed 14: update 100, energy 7.8, good choices 50%
+17:19:38 map agent, seed 14: update 150, energy 9.3, good choices 50%
+17:22:24 map agent, seed 14: update 200, energy 9.7, good choices 50%
+17:25:10 map agent, seed 14: update 250, energy 9.8, good choices 50%
+17:27:54 map agent, seed 14: update 300, energy 10.5, good choices 51%
+17:30:41 map agent, seed 14: update 350, energy 10.3, good choices 52%
+17:33:32 map agent, seed 14: update 400, energy 14.0, good choices 69%
+17:36:22 map agent, seed 14: update 450, energy 16.2, good choices 76%
+17:39:12 map agent, seed 14: update 500, energy 18.0, good choices 79%
+17:41:59 map agent, seed 14: update 550, energy 19.9, good choices 82%
+17:44:46 map agent, seed 14: update 600, energy 20.8, good choices 84%
+17:47:38 map agent, seed 14: update 650, energy 21.7, good choices 85%
+17:50:31 map agent, seed 14: update 700, energy 21.9, good choices 86%
+17:53:20 map agent, seed 14: update 750, energy 21.9, good choices 88%
+17:56:10 map agent, seed 14: update 800, energy 22.3, good choices 89%
+17:58:57 map agent, seed 14: update 850, energy 22.3, good choices 89%
+18:01:44 map agent, seed 14: update 900, energy 23.4, good choices 90%
+18:04:30 map agent, seed 14: update 950, energy 23.8, good choices 90%
+18:07:17 map agent, seed 14: update 1000, energy 23.6, good choices 90%
+18:10:10 map agent, seed 14: update 1050, energy 23.9, good choices 90%
+18:13:02 map agent, seed 14: update 1100, energy 23.6, good choices 90%
+18:15:50 map agent, seed 14: update 1150, energy 23.6, good choices 91%
+18:18:42 map agent, seed 14: update 1200, energy 24.4, good choices 91%
+18:21:33 map agent, seed 14: update 1250, energy 24.1, good choices 91%
+18:24:23 map agent, seed 14: update 1300, energy 25.1, good choices 92%
+18:27:16 map agent, seed 14: update 1350, energy 24.3, good choices 92%
+18:30:05 map agent, seed 14: update 1400, energy 24.3, good choices 92%
+18:32:54 map agent, seed 14: update 1450, energy 25.5, good choices 93%
+18:35:51 map agent, seed 14: update 1500, energy 24.5, good choices 92%
+18:38:44 map agent, seed 14: update 1550, energy 24.5, good choices 92%
+18:41:40 map agent, seed 14: update 1600, energy 25.5, good choices 92%
+18:44:34 map agent, seed 14: update 1650, energy 25.8, good choices 93%
+18:47:26 map agent, seed 14: update 1700, energy 24.7, good choices 92%
+18:50:18 map agent, seed 14: update 1750, energy 25.2, good choices 92%
+18:53:08 map agent, seed 14: update 1800, energy 25.3, good choices 92%
+18:56:01 map agent, seed 14: update 1850, energy 25.6, good choices 93%
+18:58:56 map agent, seed 14: update 1900, energy 26.0, good choices 93%
+19:01:48 map agent, seed 14: update 1950, energy 25.4, good choices 92%
+19:04:37 map agent, seed 14: update 2000, energy 25.5, good choices 93%
+19:07:32 map agent, seed 14: update 2050, energy 25.6, good choices 92%
+19:10:29 map agent, seed 14: update 2100, energy 25.4, good choices 92%
+19:13:18 map agent, seed 14: update 2150, energy 25.9, good choices 92%
+19:16:05 map agent, seed 14: update 2200, energy 25.9, good choices 93%
+19:18:52 map agent, seed 14: update 2250, energy 25.7, good choices 93%
+19:21:39 map agent, seed 14: update 2300, energy 25.8, good choices 93%
+19:24:28 map agent, seed 14: update 2350, energy 25.8, good choices 93%
+19:27:16 map agent, seed 14: update 2400, energy 25.8, good choices 93%
+19:27:16 map agent, seed 14: trained in 136.1 min
+19:27:18 twin agent, corner valley, seed 14: training, 2400 updates
+19:30:07 twin agent, seed 14: update 50, energy 2.1, good choices 50%
+19:32:58 twin agent, seed 14: update 100, energy 7.8, good choices 50%
+19:35:47 twin agent, seed 14: update 150, energy 8.4, good choices 49%
+19:38:35 twin agent, seed 14: update 200, energy 9.8, good choices 51%
+19:41:26 twin agent, seed 14: update 250, energy 8.8, good choices 49%
+19:44:15 twin agent, seed 14: update 300, energy 9.7, good choices 50%
+19:47:03 twin agent, seed 14: update 350, energy 10.2, good choices 52%
+19:49:52 twin agent, seed 14: update 400, energy 12.9, good choices 63%
+19:52:42 twin agent, seed 14: update 450, energy 14.8, good choices 74%
+19:55:30 twin agent, seed 14: update 500, energy 16.9, good choices 78%
+19:58:20 twin agent, seed 14: update 550, energy 18.0, good choices 81%
+20:01:10 twin agent, seed 14: update 600, energy 19.0, good choices 83%
+20:04:01 twin agent, seed 14: update 650, energy 20.1, good choices 84%
+20:06:54 twin agent, seed 14: update 700, energy 19.2, good choices 85%
+20:09:44 twin agent, seed 14: update 750, energy 19.7, good choices 85%
+20:12:35 twin agent, seed 14: update 800, energy 20.1, good choices 85%
+20:15:26 twin agent, seed 14: update 850, energy 21.0, good choices 86%
+20:18:17 twin agent, seed 14: update 900, energy 20.8, good choices 86%
+20:21:07 twin agent, seed 14: update 950, energy 21.4, good choices 87%
+20:23:58 twin agent, seed 14: update 1000, energy 21.0, good choices 87%
+20:26:54 twin agent, seed 14: update 1050, energy 20.9, good choices 87%
+20:29:45 twin agent, seed 14: update 1100, energy 21.8, good choices 88%
+20:32:37 twin agent, seed 14: update 1150, energy 21.7, good choices 88%
+20:35:32 twin agent, seed 14: update 1200, energy 21.4, good choices 88%
+20:38:39 twin agent, seed 14: update 1250, energy 22.1, good choices 88%
+20:41:35 twin agent, seed 14: update 1300, energy 22.0, good choices 88%
+20:44:31 twin agent, seed 14: update 1350, energy 21.5, good choices 88%
+20:47:25 twin agent, seed 14: update 1400, energy 21.9, good choices 88%
+20:50:21 twin agent, seed 14: update 1450, energy 22.2, good choices 88%
+20:53:18 twin agent, seed 14: update 1500, energy 22.1, good choices 87%
+20:56:13 twin agent, seed 14: update 1550, energy 22.2, good choices 88%
+20:59:03 twin agent, seed 14: update 1600, energy 22.3, good choices 88%
+21:01:53 twin agent, seed 14: update 1650, energy 22.5, good choices 88%
+21:04:48 twin agent, seed 14: update 1700, energy 22.3, good choices 88%
+21:07:40 twin agent, seed 14: update 1750, energy 22.4, good choices 89%
+21:10:29 twin agent, seed 14: update 1800, energy 22.6, good choices 88%
+21:13:22 twin agent, seed 14: update 1850, energy 22.5, good choices 89%
+21:16:18 twin agent, seed 14: update 1900, energy 22.6, good choices 88%
+21:19:09 twin agent, seed 14: update 1950, energy 22.9, good choices 89%
+21:21:59 twin agent, seed 14: update 2000, energy 23.0, good choices 89%
+21:24:50 twin agent, seed 14: update 2050, energy 23.3, good choices 89%
+21:27:40 twin agent, seed 14: update 2100, energy 22.6, good choices 89%
+21:30:32 twin agent, seed 14: update 2150, energy 23.2, good choices 90%
+21:33:23 twin agent, seed 14: update 2200, energy 23.0, good choices 89%
+21:36:13 twin agent, seed 14: update 2250, energy 23.5, good choices 89%
+21:39:01 twin agent, seed 14: update 2300, energy 23.1, good choices 89%
+21:41:49 twin agent, seed 14: update 2350, energy 23.4, good choices 89%
+21:44:39 twin agent, seed 14: update 2400, energy 23.5, good choices 90%
+21:44:39 twin agent, seed 14: trained in 137.4 min
+21:44:41 pair 14: map 26.1, twin 23.5, ahead +11.1%; last updates added +0.9% and +2.0%
+21:44:41 map agent, corner valley, seed 15: training, 2400 updates
+21:47:39 map agent, seed 15: update 50, energy 1.5, good choices 50%
+21:50:33 map agent, seed 15: update 100, energy 7.0, good choices 49%
+21:53:23 map agent, seed 15: update 150, energy 9.0, good choices 50%
+21:56:14 map agent, seed 15: update 200, energy 9.9, good choices 51%
+21:59:07 map agent, seed 15: update 250, energy 9.5, good choices 50%
+22:02:01 map agent, seed 15: update 300, energy 9.5, good choices 50%
+22:04:47 map agent, seed 15: update 350, energy 12.5, good choices 60%
+22:07:32 map agent, seed 15: update 400, energy 13.7, good choices 67%
+22:10:17 map agent, seed 15: update 450, energy 17.4, good choices 75%
+22:13:02 map agent, seed 15: update 500, energy 19.4, good choices 82%
+22:15:50 map agent, seed 15: update 550, energy 20.1, good choices 84%
+22:18:36 map agent, seed 15: update 600, energy 21.2, good choices 86%
+22:21:24 map agent, seed 15: update 650, energy 21.3, good choices 87%
+22:24:14 map agent, seed 15: update 700, energy 21.7, good choices 87%
+22:27:01 map agent, seed 15: update 750, energy 22.2, good choices 88%
+22:29:53 map agent, seed 15: update 800, energy 22.8, good choices 88%
+22:32:45 map agent, seed 15: update 850, energy 22.8, good choices 88%
+22:35:36 map agent, seed 15: update 900, energy 23.4, good choices 89%
+22:38:31 map agent, seed 15: update 950, energy 22.9, good choices 89%
+22:41:22 map agent, seed 15: update 1000, energy 22.9, good choices 89%
+22:44:13 map agent, seed 15: update 1050, energy 23.1, good choices 90%
+22:47:02 map agent, seed 15: update 1100, energy 23.3, good choices 90%
+22:49:54 map agent, seed 15: update 1150, energy 23.9, good choices 89%
+22:52:42 map agent, seed 15: update 1200, energy 23.3, good choices 90%
+22:55:29 map agent, seed 15: update 1250, energy 23.8, good choices 90%
+22:58:15 map agent, seed 15: update 1300, energy 24.0, good choices 90%
+23:01:01 map agent, seed 15: update 1350, energy 24.1, good choices 90%
+23:04:02 map agent, seed 15: update 1400, energy 23.9, good choices 90%
+23:06:57 map agent, seed 15: update 1450, energy 24.0, good choices 91%
+23:09:50 map agent, seed 15: update 1500, energy 24.2, good choices 91%
+23:12:41 map agent, seed 15: update 1550, energy 25.1, good choices 92%
+23:15:40 map agent, seed 15: update 1600, energy 24.7, good choices 91%
+23:18:48 map agent, seed 15: update 1650, energy 24.4, good choices 91%
+23:21:45 map agent, seed 15: update 1700, energy 24.7, good choices 91%
+23:24:39 map agent, seed 15: update 1750, energy 25.5, good choices 92%
+23:27:32 map agent, seed 15: update 1800, energy 25.2, good choices 92%
+23:30:23 map agent, seed 15: update 1850, energy 25.2, good choices 92%
+23:33:21 map agent, seed 15: update 1900, energy 26.1, good choices 92%
+23:36:16 map agent, seed 15: update 1950, energy 25.5, good choices 92%
+23:39:08 map agent, seed 15: update 2000, energy 26.3, good choices 93%
+23:41:58 map agent, seed 15: update 2050, energy 26.2, good choices 93%
+23:44:49 map agent, seed 15: update 2100, energy 25.6, good choices 92%
+23:47:37 map agent, seed 15: update 2150, energy 25.7, good choices 92%
+23:50:26 map agent, seed 15: update 2200, energy 25.9, good choices 92%
+23:53:16 map agent, seed 15: update 2250, energy 26.0, good choices 93%
+23:56:05 map agent, seed 15: update 2300, energy 25.9, good choices 92%
+23:59:00 map agent, seed 15: update 2350, energy 26.0, good choices 93%
+00:01:58 map agent, seed 15: update 2400, energy 25.6, good choices 93%
+00:01:58 map agent, seed 15: trained in 137.3 min
+00:02:00 twin agent, corner valley, seed 15: training, 2400 updates
+00:04:54 twin agent, seed 15: update 50, energy 1.8, good choices 52%
+00:07:52 twin agent, seed 15: update 100, energy 7.0, good choices 52%
+00:10:47 twin agent, seed 15: update 150, energy 8.4, good choices 50%
+00:13:40 twin agent, seed 15: update 200, energy 9.6, good choices 50%
+00:16:34 twin agent, seed 15: update 250, energy 9.8, good choices 50%
+00:19:29 twin agent, seed 15: update 300, energy 10.0, good choices 51%
+00:22:23 twin agent, seed 15: update 350, energy 10.1, good choices 52%
+00:25:18 twin agent, seed 15: update 400, energy 11.6, good choices 58%
+00:28:09 twin agent, seed 15: update 450, energy 14.4, good choices 73%
+00:30:59 twin agent, seed 15: update 500, energy 15.7, good choices 75%
+00:33:50 twin agent, seed 15: update 550, energy 17.1, good choices 77%
+00:36:59 twin agent, seed 15: update 600, energy 17.8, good choices 81%
+00:40:07 twin agent, seed 15: update 650, energy 18.8, good choices 82%
+00:43:18 twin agent, seed 15: update 700, energy 18.6, good choices 82%
+00:46:25 twin agent, seed 15: update 750, energy 19.8, good choices 84%
+00:49:33 twin agent, seed 15: update 800, energy 20.1, good choices 85%
+00:52:42 twin agent, seed 15: update 850, energy 20.8, good choices 86%
+00:55:51 twin agent, seed 15: update 900, energy 20.5, good choices 85%
+00:59:02 twin agent, seed 15: update 950, energy 20.7, good choices 87%
+01:02:06 twin agent, seed 15: update 1000, energy 21.7, good choices 87%
+01:05:28 twin agent, seed 15: update 1050, energy 20.8, good choices 87%
+01:08:50 twin agent, seed 15: update 1100, energy 21.5, good choices 87%
+01:12:02 twin agent, seed 15: update 1150, energy 21.8, good choices 88%
+01:15:15 twin agent, seed 15: update 1200, energy 21.7, good choices 88%
+01:18:18 twin agent, seed 15: update 1250, energy 21.5, good choices 89%
+01:21:14 twin agent, seed 15: update 1300, energy 22.0, good choices 89%
+01:24:22 twin agent, seed 15: update 1350, energy 22.4, good choices 88%
+01:27:22 twin agent, seed 15: update 1400, energy 22.6, good choices 89%
+01:30:20 twin agent, seed 15: update 1450, energy 22.0, good choices 89%
+01:33:14 twin agent, seed 15: update 1500, energy 22.8, good choices 90%
+01:36:04 twin agent, seed 15: update 1550, energy 22.6, good choices 90%
+01:39:00 twin agent, seed 15: update 1600, energy 22.2, good choices 90%
+01:41:56 twin agent, seed 15: update 1650, energy 22.6, good choices 89%
+01:44:53 twin agent, seed 15: update 1700, energy 22.4, good choices 89%
+01:47:50 twin agent, seed 15: update 1750, energy 22.8, good choices 89%
+01:50:45 twin agent, seed 15: update 1800, energy 22.4, good choices 89%
+01:53:43 twin agent, seed 15: update 1850, energy 22.2, good choices 89%
+01:56:36 twin agent, seed 15: update 1900, energy 22.8, good choices 90%
+01:59:31 twin agent, seed 15: update 1950, energy 23.0, good choices 89%
+02:02:23 twin agent, seed 15: update 2000, energy 23.7, good choices 90%
+02:05:16 twin agent, seed 15: update 2050, energy 23.3, good choices 90%
+02:08:07 twin agent, seed 15: update 2100, energy 23.1, good choices 90%
+02:10:57 twin agent, seed 15: update 2150, energy 23.4, good choices 90%
+02:13:47 twin agent, seed 15: update 2200, energy 23.5, good choices 90%
+02:16:39 twin agent, seed 15: update 2250, energy 23.3, good choices 90%
+02:19:31 twin agent, seed 15: update 2300, energy 23.4, good choices 91%
+02:22:24 twin agent, seed 15: update 2350, energy 23.5, good choices 90%
+02:25:18 twin agent, seed 15: update 2400, energy 23.7, good choices 90%
+02:25:18 twin agent, seed 15: trained in 143.3 min
+02:25:21 pair 15: map 25.9, twin 23.6, ahead +10.1%; last updates added +1.6% and +1.3%
+02:25:21 five pairs on practice lives: +10.6% [+9.0%, +12.1%]
+02:25:21 stage 3h run: finished
+08:01:36 stage 3h score on NVIDIA GeForce RTX 3060, 1.7 GB in use before starting, torch 2.14.1+cu126; files [('configs/mind_stage3h.json', '17b358aa515f'), ('aware_mind/world.py', 'e4035e2e343e'), ('aware_mind/maze.py', '7ef3df19df23'), ('aware_mind/core.py', '8281ce8f59e7'), ('aware_mind/learn.py', '40aa241c5326'), ('aware_mind/stage3.py', '90a8443823df'), ('aware_mind/stage4.py', '3ec0d56ab722'), ('aware_mind/stage4b.py', '737be2796ea7'), ('aware_mind/mapmemory.py', '66bbd1b4960d'), ('aware_mind/stage3h.py', 'f707e3d36144')]
+08:02:03 as trained, seed 11: map 26.0, twin 23.2, other map 7.9, rule 13.0
+08:02:25 as trained, seed 12: map 25.8, twin 23.5, other map 7.3, rule 12.9
+08:02:46 as trained, seed 13: map 25.7, twin 23.2, other map 8.0, rule 12.5
+08:03:07 as trained, seed 14: map 25.9, twin 23.6, other map 7.3, rule 12.7
+08:03:28 as trained, seed 15: map 25.9, twin 23.7, other map 7.6, rule 12.8
+08:03:48 other walls, seed 11: map 27.4, twin 24.6, other map 8.1, rule 13.5
+08:04:09 other walls, seed 12: map 27.2, twin 25.1, other map 7.2, rule 13.4
+08:04:29 other walls, seed 13: map 27.3, twin 25.0, other map 7.5, rule 13.6
+08:04:50 other walls, seed 14: map 27.3, twin 25.1, other map 7.1, rule 13.3
+08:05:11 other walls, seed 15: map 27.1, twin 25.3, other map 7.3, rule 13.4
+08:05:35 more walls, seed 11: map 21.0, twin 18.6, other map 7.2, rule 11.4
+08:05:58 more walls, seed 12: map 20.9, twin 18.8, other map 6.4, rule 11.3
+08:06:22 more walls, seed 13: map 21.1, twin 18.9, other map 7.2, rule 11.4
+08:06:46 more walls, seed 14: map 20.9, twin 18.7, other map 6.5, rule 11.3
+08:07:11 more walls, seed 15: map 20.8, twin 18.8, other map 6.8, rule 11.5
+08:07:33 larger, seed 11: map 20.0, twin 18.3, other map 7.7, rule 22.2
+08:07:55 larger, seed 12: map 20.0, twin 18.9, other map 6.9, rule 22.1
+08:08:17 larger, seed 13: map 20.5, twin 18.4, other map 8.1, rule 22.2
+08:08:39 larger, seed 14: map 20.1, twin 18.6, other map 6.9, rule 22.2
+08:09:02 larger, seed 15: map 19.8, twin 19.0, other map 7.2, rule 22.3
+08:09:22 two changes, seed 11: map 22.9, twin 19.5, other map 7.0, rule 14.0
+08:09:45 two changes, seed 12: map 21.9, twin 18.7, other map 6.6, rule 13.6
+08:10:06 two changes, seed 13: map 21.7, twin 18.1, other map 6.6, rule 13.9
+08:10:28 two changes, seed 14: map 24.0, twin 19.9, other map 6.3, rule 13.8
+08:10:49 two changes, seed 15: map 18.9, twin 20.6, other map 6.0, rule 13.8
+08:10:49 scored round: pass; map agents at least 5% ahead: met; lower 95% limit above zero: met; another world's map gains nothing: met
+08:10:49 stage 3h score: finished
